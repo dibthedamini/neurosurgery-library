@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-anatomy">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/anatomy.html">Surgical Anatomy of the Brain</a><span class="sep">/</span>Lesson 20</p>
+  <div class="read-meta">LESSON 20 OF 21 <span class="dot">·</span> SURGICAL ANATOMY OF THE BRAIN <span class="dot">·</span> ~12 MIN READ <span class="dot">·</span> SURGICAL ANATOMY OF THE BRAIN HANDOUT · SESSION 5 OF 6</div>
+  <h1 class="read-title">Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<h5>7. Imaging Correlation</h5>
+<ul>
+<li>Sylvian triangle → insular anatomy + depth mapping of the basal ganglia</li>
+<li>M-point → posterior insula + Heschl's gyrus + thalamic atrium/pulvinar</li>
+<li>Basal vein "frog leg sign" → spatial mapping of ICA–uncus–midbrain</li>
+<li>Calcarine fissure:
+<ul>
+<li>anterior → calcar avis (atrial prominence)</li>
+<li>posterior → primary visual cortex</li>
+</ul>
+</li>
+</ul>
+<h5>8. Surgical Approaches &amp; Operative Pearls</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Approach</th><th>Exposure</th><th>Key landmarks</th><th>Advantages</th><th>Risks</th><th>Structures at risk</th><th>Pearls</th></tr></thead>
+<tbody>
+<tr><td>Transsylvian</td><td>ICA–MCA–AChA</td><td>Sylvian fissure, limen insulae</td><td>Deep vascular access</td><td>Perforators</td><td>M1, basal veins</td><td>Preserve the Sylvian vein</td></tr>
+<tr><td>Interhemispheric</td><td>ACA A2–A5</td><td>Falx, pericallosal artery</td><td>Midline lesions</td><td>Bridging veins</td><td>Sagittal sinus</td><td>Follow the pericallosal artery</td></tr>
+<tr><td>Subtemporal</td><td>PCA P2–P3</td><td>Tentorial edge</td><td>Mesial temporal access</td><td>Vein of Labbé</td><td>Temporal veins</td><td>Avoid sacrificing the vein</td></tr>
+<tr><td>Orbitofrontal</td><td>ICA–APS</td><td>Olfactory tract</td><td>APS access</td><td>Perforators</td><td>Heubner artery</td><td>Follow the olfactory tract posteriorly</td></tr>
+</tbody>
+</table></div>
+<p><b>Arterial territory map</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Vessel</th><th>Territory</th><th>Deep target</th></tr></thead>
+<tbody>
+<tr><td>ACA</td><td>Medial hemisphere</td><td>APS, corpus callosum</td></tr>
+<tr><td>MCA</td><td>Lateral cortex</td><td>Internal capsule, basal ganglia</td></tr>
+<tr><td>PCA</td><td>Occipital + mesial temporal</td><td>Thalamus, midbrain</td></tr>
+</tbody>
+</table></div>
+<p><b>Perforator origin matrix</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Artery</th><th>Perforation target</th></tr></thead>
+<tbody>
+<tr><td>ACA</td><td>Medial APS</td></tr>
+<tr><td>MCA</td><td>Lateral APS</td></tr>
+<tr><td>ICA</td><td>Optic apparatus + hypothalamus</td></tr>
+<tr><td>PCA</td><td>Thalamus + midbrain</td></tr>
+</tbody>
+</table></div>
+<div class="pearls"><h5>10. Board Pearls</h5>
+<ul>
+<li>APS = <b>central perforator confluence zone (highest surgical risk)</b></li>
+<li>M1 segment = <b>deep sensorimotor capsule vulnerability</b></li>
+<li>AChA injury = <b>hemiplegia + hemianopia triad</b></li>
+<li>Basal vein injury = <b>often catastrophic deep venous infarct</b></li>
+<li>The calcarine artery defines <b>upper/lower bank mapping of the visual cortex</b></li>
+</ul>
+</div>
+<h5>11. Memory Optimization Layer</h5>
+<ul>
+<li>"APS = perforator hub" • "P2A = uncus–optic tract–midbrain triangle"</li>
+<li>"M1 = motor capsule corridor" • "Basal vein = uncus-to-Galen bridge"</li>
+<li>"Sylvian fissure = arterial–venous highway separation plane"</li>
+</ul>
+<h5>12. Potential Misconception Points</h5>
+<ul>
+<li>The MCA bifurcation is not always at the insular level (often before the limen)</li>
+<li>AChA is not merely choroidal; it is a principal deep motor supply</li>
+<li>PComA is not merely communicating; it is a principal perforator source</li>
+<li>The basal vein is not symmetric; drainage is highly variable</li>
+<li>The calcarine artery supplies only the visual cortex, not the whole occipital lobe</li>
+</ul>
+<h5>13. Red Flags &amp; Exam Alerts</h5>
+<ul>
+<li>AChA infarct = irreversible visual + deep motor deficit</li>
+<li>M1 perforator injury = dense hemiplegia</li>
+<li>Vein of Labbé injury = temporal lobe venous infarct</li>
+<li>Deep Sylvian vein injury = insular venous infarct</li>
+<li>AComA perforator injury = hypothalamic dysregulation</li>
+</ul>
+<h5>14. Ultra-Condensed Board Abstraction Table</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Structure/Region</th><th>Key relationship</th><th>Surgical significance</th><th>Clinical correlation</th><th>Imaging clue</th></tr></thead>
+<tbody>
+<tr><td>ICA</td><td>Origin of AChA–PComA–ACA–MCA</td><td>Perforator hub</td><td>Multi-territory strokes</td><td>Carotid bifurcation on MRI</td></tr>
+<tr><td>MCA M1</td><td>Lenticulostriates → APS</td><td>Motor capsule risk</td><td>Hemiplegia</td><td>Angiographic insular segment</td></tr>
+<tr><td>ACA A2–A5</td><td>Pericallosal course</td><td>Interhemispheric surgery</td><td>Leg weakness</td><td>Midline pericallosal artery</td></tr>
+<tr><td>PCA P2</td><td>Uncus + midbrain</td><td>Temporal surgery</td><td>Visual syndromes</td><td>Ambient cistern vessel</td></tr>
+<tr><td>Basal vein</td><td>Uncus → Galen</td><td>Deep venous drainage</td><td>Venous infarct</td><td>Frog-leg angiographic sign</td></tr>
+<tr><td>APS</td><td>Perforator convergence</td><td>Highest-risk zone</td><td>Basal ganglia stroke</td><td>ICA bifurcation zone</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h4>Block 7 — Surgical Neuroanatomy of the Posterior Fossa (Occipital Bone → Brainstem → Cerebellum → Fourth Ventricle)</h4>
+<h5>A. Bony Landmarks (Occipital Bone)</h5>
+<p><b>Components</b></p>
+<ul>
+<li>Basilar part</li>
+<li>Condylar parts (×2)</li>
+<li>Squamous part</li>
+</ul>
+<p><b>Key external landmarks</b></p>
+<ul>
+<li>Inion (external occipital protuberance)</li>
+<li>Nuchal lines: supreme → superior → inferior</li>
+<li>Occipital crest</li>
+<li>Venous confluence landmark</li>
+</ul>
+<p><b>Inion ↔ confluence of:</b></p>
+<ul>
+<li>Superior sagittal sinus</li>
+<li>Transverse sinus</li>
+<li>Occipital sinus</li>
+</ul>
+<p><b>Surgical landmark junctions</b></p>
+<ul>
+<li>Asterion (λ junction): parietomastoid + lambdoid + occipitomastoid ≈ transverse–sigmoid sinus transition</li>
+<li>Squamosal + parietomastoid junction → sigmoid sinus</li>
+</ul>
+<h5>B. Muscle Layers (Posterior Fossa Exposure)</h5>
+<p><b>Superficial → deep:</b></p>
+<ol>
+<li>SCM (sternocleidomastoid)</li>
+<li>Trapezius</li>
+<li>Splenius capitis</li>
+<li>Semispinalis</li>
+<li>Suboccipital group</li>
+</ol>
+<p><b>Suboccipital triangle (critical neurovascular space)</b></p>
+<p><b>Boundaries:</b></p>
+<ul>
+<li>Rectus capitis posterior major</li>
+<li>Superior oblique</li>
+<li>Inferior oblique</li>
+</ul>
+<p><b>Contents:</b></p>
+<ul>
+<li>Vertebral artery (V3 segment)</li>
+<li>Dorsal ramus of C1 (suboccipital nerve)</li>
+<li>Venous plexus</li>
+<li>Posterior arch of C1</li>
+</ul>
+<h5>C. Brainstem Organization ("Rule of Three")</h5>
+<ul>
+<li>Midbrain / pons / medulla</li>
+<li>Cerebellar surfaces: petrosal / tentorial / suboccipital</li>
+<li>Cerebellar peduncles: superior / middle / inferior</li>
+<li>Fissures: cerebellomesencephalic / CP / cerebellomedullary</li>
+<li>Arteries: SCA / AICA / PICA</li>
+<li>Venous groups: petrosal / galenic / tentorial</li>
+</ul>
+<h5>D. Surface Anatomy of the Brainstem</h5>
+<p><b>Midbrain</b></p>
+<ul>
+<li>Cerebral crus (anterior)</li>
+<li>Tegmentum (middle)</li>
+<li>Tectum (posterior colliculi)</li>
+<li>CN III exits from the interpeduncular fossa</li>
+<li>CN IV exits from the inferior colliculus (dorsal exit)</li>
+</ul>
+<p><b>Pons</b></p>
+<ul>
+<li>Basilar sulcus → basilar artery groove</li>
+<li>Lateral expansion of the middle cerebellar peduncle</li>
+</ul>
+<p><b>Medulla</b></p>
+<ul>
+<li>Pyramid (corticospinal tract)</li>
+<li>Olive (landmark of the inferior olivary nucleus)</li>
+<li>Preolivary sulcus → CN XII (motor)</li>
+<li>Postolivary sulcus → CN IX, X, XI (mixed sensorimotor)</li>
+</ul>
+<p><b>Cranial nerve exit logic</b></p>
+<ul>
+<li>CN VI–VIII → pontomedullary junction (upper triangle)</li>
+<li>CN IX–XI → postolivary sulcus (lower triangle)</li>
+<li>CN V exit = marker of the pontomesencephalic boundary</li>
+</ul>
+<p><b>Floor of the fourth ventricle (upper)</b> [appears as a heading in the source]</p>
+<h5>E. Cerebellum + Fourth Ventricle</h5>
+<p><b>Cerebellar surfaces</b></p>
+<ul>
+<li>Petrosal: CP angle interface</li>
+<li>Tentorial: superior cerebellar contact</li>
+<li>Suboccipital: inferior exposure surface</li>
+</ul>
+<p><b>Key fissures</b></p>
+<ul>
+<li>Great horizontal fissure (peripheral)</li>
+<li>Cerebellomedullary fissure (fourth-ventricle access corridor)</li>
+<li>Primary fissure (lobular division)</li>
+</ul>
+<h5>F. Fourth Ventricle Architecture</h5>
+<p><b>Roof (two-layer concept)</b></p>
+<ul>
+<li>Superior: superior medullary velum; superior cerebellar peduncles; lingula</li>
+<li>Inferior: tela choroidea; choroid plexus; inferior medullary velum; uvula + nodule</li>
+</ul>
+<p><b>Floor (rhomboid)</b></p>
+<ul>
+<li>Divisions: pontine triangle (superior); medullary triangle (inferior)</li>
+<li>Median sulcus (midline divider)</li>
+<li>Sulcus limitans (motor–sensory boundary)</li>
+</ul>
+<h5>Posterior Fossa Sinus Landmarks</h5>
+<ul>
+<li>Inion = venous confluence landmark</li>
+<li>Asterion ≈ transverse–sigmoid junction (high variability risk)</li>
+</ul>
+<h5>Cranial Nerve Exit Mapping</h5>
+<ul>
+<li>CN III: interpeduncular fossa</li>
+<li>CN IV: dorsal midbrain exit (the only cranial nerve with a dorsal exit)</li>
+<li>CN V: lateral pons</li>
+<li>CN VI: pontomedullary junction (medial)</li>
+<li>CN VII/VIII: CP angle, lateral pontomedullary</li>
+<li>CN IX–XI: postolivary sulcus</li>
+<li>CN XII: preolivary sulcus</li>
+</ul>
+<h5>Arterial System (Posterior Fossa Triad)</h5>
+<ul>
+<li>SCA → superior cerebellum + tentorial surface</li>
+<li>AICA → lateral pons + CP angle + flocculus</li>
+<li>PICA → medulla + inferior cerebellum + tonsil</li>
+</ul>
+<h5>Venous Drainage Groups</h5>
+<ul>
+<li>Petrosal system → CP angle drainage</li>
+<li>Galenic system → deep cerebellar + vermian drainage</li>
+<li>Tentorial system → hemispheric cerebellum</li>
+</ul>
+<h5>Suboccipital Triangle Contents</h5>
+<ul>
+<li>Vertebral artery V3 (atlantoaxial loop)</li>
+<li>C1 nerve (purely motor dorsal ramus)</li>
+<li>Venous plexus → epidural communication risk</li>
+</ul>
+<h5>OpenEvidence Supplement — "Rule of Three" Neurovascular Complexes, Suboccipital Triangle, and V3 Subsegments</h5>
+<p><b>Neurovascular complexes (Rhoton's Rule of Three) (OpenEvidence)</b></p>
+<ul>
+<li>Upper complex: SCA with CN III, IV, and V. [1]</li>
+<li>Middle complex: AICA with CN VI, VII, and VIII. [1]</li>
+<li>Lower complex: PICA with CN IX–XII. [1]</li>
+<li>Each artery courses with one brainstem segment, one cerebellar peduncle, one cerebellum–brainstem fissure, and one cerebellar surface. [2]</li>
+</ul>
+<p><b>Suboccipital triangle — details (OpenEvidence)</b></p>
+<ul>
+<li>Boundaries: superomedial: rectus capitis posterior major; superolateral: obliquus capitis superior; inferolateral: obliquus capitis inferior; roof: dense fibrofatty tissue deep to semispinalis capitis; floor: posterior atlanto-occipital membrane and posterior arch of C1. [3-4]</li>
+<li>Contents: V3 segment, dorsal ramus of C1 (suboccipital nerve), and suboccipital venous plexus. The C1 nerve courses below the artery, in the vertebral artery groove on the superior surface of the posterior arch of C1. [2][3][4]</li>
+</ul>
+<p><b>V3 subsegments (OpenEvidence)</b></p>
+<ul>
+<li>(a) Vertical: between the transverse processes of C1 and C2.</li>
+<li>(b) Horizontal: in the C1 groove.</li>
+<li>(c) Oblique: pierces the atlanto-occipital membrane and dura medial to the atlanto-occipital joint. [2][5]</li>
+<li>V3 branches: posterior meningeal, posterior spinal, and muscular, and occasionally PICA. [2]</li>
+</ul>
+<p><b>Surgical pearls (OpenEvidence)</b></p>
+<ul>
+<li>Exposure: the superior oblique is reflected laterally and rectus capitis posterior major medially; V3 is seen within its venous plexus, the main source of bleeding. Stay subperiosteal on the C1 arch. [4]</li>
+<li>The C1 nerve is the guide to the artery: the artery lies just above it.</li>
+<li>Exposure along the C1 arch is usually kept to about 1.5 cm from the midline on the posterior surface and about 8–10 mm on the superior surface; variants (ponticulus posticus/arcuate foramen, persistent first intersegmental artery) make it unreliable.</li>
+<li>Extradural PICA arising from V3 (16.4% in one CTA series) crosses the triangle near C1 and is easily injured; identify it on preoperative imaging. [6]</li>
+<li>The "inferior" suboccipital triangle (inferior oblique, posterior intertransversarius, and C2 lamina) finds the vertebral artery more proximally when anatomy is obscured by scar/tumor/variant. [3]</li>
+</ul>
+<h5>4. Surgical Anatomy Relationships</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Structure</th><th>Relationship</th><th>Surgical risk</th></tr></thead>
+<tbody>
+<tr><td>Asterion</td><td>TS–SS junction</td><td>Sinus injury</td></tr>
+<tr><td>Suboccipital triangle</td><td>VA loop (V3)</td><td>Catastrophic hemorrhage</td></tr>
+<tr><td>CN VI</td><td>Pontomedullary sulcus</td><td>Lateral pontine surgery</td></tr>
+<tr><td>CN XII</td><td>Preolivary sulcus</td><td>Hypoglossal palsy</td></tr>
+<tr><td>Flocculus</td><td>AICA + CP angle</td><td>Hearing + facial nerve risk</td></tr>
+<tr><td>Tonsil</td><td>PICA territory</td><td>Tonsillar herniation corridor</td></tr>
+</tbody>
+</table></div>
+<h5>5. Clinical &amp; Operative Decision Logic</h5>
+<p><b>Midline suboccipital approach:</b></p>
+<ul>
+<li>Targets: vermis, fourth ventricle</li>
+<li>Risk: venous sinus injury at the inion</li>
+</ul>
+<p><b>Far-lateral approach:</b></p>
+<ul>
+<li>Targets: vertebrobasilar junction, PICA origin</li>
+<li>Risk: CN IX–XII injury</li>
+</ul>
+<p><b>CP angle approach:</b></p>
+<ul>
+<li>Target: vestibular schwannoma</li>
+<li>Risk: AICA–VII/VIII complex injury</li>
+</ul>
+<p><b>Telovelar approach:</b></p>
+<ul>
+<li>Avoids splitting the vermis</li>
+<li>Uses the cerebellomedullary fissure dissection plane</li>
+</ul>
+<h5>6. Measurements / Key Spatial Logic</h5>
+<ul>
+<li>CN VI exit = medial pontomedullary junction (midline surgery risk)</li>
+<li>CN V = lateral pons midpoint landmark</li>
+<li>CP angle ≈ AICA + VII/VIII + flocculus cluster</li>
+<li>Asterion variability → single-point sinus imaging unreliable</li>
+</ul>
+<h5>7. Imaging Correlation</h5>
+<ul>
+<li>Asterion → sinus junction variability on CTA</li>
+<li>PICA loop → tonsillar surface indentation on MRI</li>
+<li>Fourth ventricle: facial colliculus → CN VII nuclear loop sign</li>
+<li>Suboccipital triangle → vertebral artery V3 segment in the CTA loop</li>
+</ul>
+<h5>8. Surgical Approaches &amp; Operative Pearls</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Approach</th><th>Exposure</th><th>Key landmarks</th><th>Advantages</th><th>Risks</th><th>Structures at risk</th><th>Pearls</th></tr></thead>
+<tbody>
+<tr><td>Midline suboccipital</td><td>Fourth ventricle</td><td>Inion, vermis</td><td>Symmetric access</td><td>Sinus injury</td><td>Torcular, vermian veins</td><td>Identify the midline with the inion</td></tr>
+<tr><td>Telovelar</td><td>Fourth ventricle</td><td>Cerebellomedullary fissure</td><td>No vermis splitting</td><td>PICA injury</td><td>Tonsillar branches</td><td>Open the natural fissure plane</td></tr>
+<tr><td>Far-lateral</td><td>Vertebral/PICA</td><td>Condyle, VA loop</td><td>Ventrolateral brainstem</td><td>CN IX–XII</td><td>Vertebral artery</td><td>Preserve the V3 loop</td></tr>
+<tr><td>CP angle</td><td>Cerebellopontine</td><td>Flocculus, VII/VIII</td><td>Tumor corridor</td><td>Hearing loss</td><td>AICA, facial nerve</td><td>Follow the VII–VIII complex</td></tr>
+</tbody>
+</table></div>
+<p><b>Cranial nerve exit zones</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Nerve</th><th>Exit zone</th><th>Landmark</th></tr></thead>
+<tbody>
+<tr><td>III</td><td>Interpeduncular fossa</td><td>Medial cerebral crus</td></tr>
+<tr><td>IV</td><td>Dorsal midbrain</td><td>Inferior colliculus</td></tr>
+<tr><td>V</td><td>Lateral pons</td><td>Middle cerebellar peduncle</td></tr>
+<tr><td>VI</td><td>Medial pontomedullary</td><td>Basilar sulcus</td></tr>
+<tr><td>VII/VIII</td><td>CP angle</td><td>Flocculus–AICA</td></tr>
+<tr><td>IX–XI</td><td>Postolivary sulcus</td><td>Inferior olive</td></tr>
+<tr><td>XII</td><td>Preolivary sulcus</td><td>Pyramid–olive border</td></tr>
+</tbody>
+</table></div>
+<p><b>Posterior fossa arterial triad</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Artery</th><th>Territory</th><th>Surgical significance</th></tr></thead>
+<tbody>
+<tr><td>SCA</td><td>Superior cerebellum</td><td>Tentorial surface</td></tr>
+<tr><td>AICA</td><td>CP angle</td><td>VII/VIII complex</td></tr>
+<tr><td>PICA</td><td>Inferior cerebellum</td><td>Tonsil + medulla</td></tr>
+</tbody>
+</table></div>
+<div class="pearls"><h5>10. Board Pearls</h5>
+<ul>
+<li>Inion = <b>principal midline orientation point in posterior fossa surgery</b></li>
+<li>Asterion = <b>high variability; cannot be the sole sinus landmark</b></li>
+<li>CN IV = <b>the only nerve with a dorsal exit from the brainstem</b></li>
+<li>Suboccipital triangle = <b>vertebral artery V3 danger zone</b></li>
+<li>Telovelar approach = <b>fourth-ventricle access with vermis preservation</b></li>
+</ul>
+</div>
+<h5>11. Memory Optimization Layer</h5>
+<ul>
+<li>"Rule of 3 = posterior fossa macro-organization" • "CN VI = medial pontomedullary marker"</li>
+<li>"AICA = CP angle neurovascular complex artery" • "Suboccipital triangle = vertebral artery V3 loop trap"</li>
+<li>"PICA = tonsil + medulla artery"</li>
+</ul>
+<h5>12. Potential Misconception Points</h5>
+<ul>
+<li>The asterion is <b>not a fixed sinus junction</b></li>
+<li>CN V is <b>not a CP angle nerve (VII/VIII dominate there)</b></li>
+<li>CN IV <b>has a dorsal exit, not ventral like all other cranial nerves</b></li>
+<li>The fourth-ventricle roof is <b>mixed neural + non-neural (not purely cerebellar)</b></li>
+<li>PICA does not supply only the cerebellum (the medulla too)</li>
+</ul>
+<h5>13. Red Flags &amp; Exam Alerts</h5>
+<ul>
+<li>VA injury in the suboccipital triangle → catastrophic posterior circulation stroke</li>
+<li>PICA injury → lateral medullary syndrome</li>
+<li>AICA injury → facial palsy + hearing loss</li>
+<li>CN IX–X injury → dysphagia + vocal cord palsy</li>
+<li>Deep venous injury → cerebellar venous infarct</li>
+</ul>
+<h5>14. Ultra-Condensed Board Abstraction Table</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Structure/Region</th><th>Key relationship</th><th>Surgical significance</th><th>Clinical correlation</th><th>Imaging clue</th></tr></thead>
+<tbody>
+<tr><td>Inion</td><td>Sinus confluence</td><td>Midline orientation</td><td>Venous injury risk</td><td>Midline CT landmark</td></tr>
+<tr><td>Asterion</td><td>TS–SS junction</td><td>Craniotomy landmark</td><td>Variable sinus position</td><td>CTA variability</td></tr>
+<tr><td>Suboccipital triangle</td><td>Vertebral artery V3 loop</td><td>Vertebral artery risk</td><td>Posterior circulation stroke</td><td>CTA loop sign</td></tr>
+<tr><td>CN VI</td><td>Medial pontomedullary</td><td>Brainstem surgery marker</td><td>Abducens palsy</td><td>Midline pontine lesion</td></tr>
+<tr><td>CP angle</td><td>VII/VIII + AICA</td><td>Tumor corridor</td><td>Hearing/facial loss</td><td>CP angle mass on MRI</td></tr>
+<tr><td>Fourth ventricle</td><td>Cerebellar roof–floor system</td><td>Tumor access</td><td>Hydrocephalus</td><td>T2 ventricular dilation</td></tr>
+</tbody>
+</table></div>
+<hr>
+<h4>Block 8 — Posterior Fossa Venous System, Vertebrobasilar Arterial Anatomy, and Cerebellar Arteries</h4>
+<h5>A. Posterior Fossa Venous System (3 Main Drainage Groups)</h5>
+<p><b>1. Anterior group (petrosal)</b></p>
+<ul>
+<li>Drainage target: superior and inferior petrosal sinuses</li>
+<li>Key drainage principle: "nearest sinus drainage"</li>
+<li>Dominant contributors:
+<ul>
+<li>Anterior brainstem veins</li>
+<li>Petrosal-surface cerebellar veins</li>
+<li>Superior petrosal vein (SPV) convergence</li>
+</ul>
+</li>
+</ul>
+<p><b>2. Superior group (galenic)</b></p>
+<ul>
+<li>Drainage target: vein of Galen</li>
+<li>Core territories:
+<ul>
+<li>Midbrain veins (posterior + lateral mesencephalic)</li>
+<li>Superior vermis (central lobule, culmen)</li>
+</ul>
+</li>
+</ul>
+<p><b>3. Posterior group (tentorial)</b></p>
+<ul>
+<li>Drainage target: midline torcular / transverse sinus / tentorial sinuses</li>
+<li>Territories:
+<ul>
+<li>Posterior hemispheric cerebellum</li>
+<li>Declive + folium region</li>
+<li>Inferior vermis (via the retrotonsillar system)</li>
+</ul>
+</li>
+</ul>
+<h5>B. Key Venous Subsystems</h5>
+<p><b>Superior Petrosal Vein (SPV) complex</b></p>
+<ul>
+<li>Formation: transverse pontine vein; pontotrigeminal vein; vein of CP fissure</li>
+<li>Drainage: superior petrosal sinus</li>
+<li>Functional role: main convergence of lateral pontine + petrosal cerebellar veins</li>
+</ul>
+<p><b>Inferior Vermian Drainage System</b></p>
+<ul>
+<li>Inferior vermian vein</li>
+<li>Formed by: superior retrotonsillar vein; inferior retrotonsillar vein</li>
+<li>Location: retrotonsillar space</li>
+</ul>
+<p><b>Fourth-ventricle venous drainage</b></p>
+<ul>
+<li>Lateral recess vein (vein of the cerebellomedullary fissure)</li>
+<li>Course: lateral recess → CPA region → flocculus region → joins the SPV system</li>
+<li>Critical feature: anastomoses with the retrotonsillar veins</li>
+<li>Key significance: bridge between petrosal ↔ tentorial systems</li>
+</ul>
+<h5>C. Posterior Fossa Arterial System</h5>
+<p><b>1. Vertebral Artery (VA)</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Segment</th><th>Course</th><th>Key relationships</th></tr></thead>
+<tbody>
+<tr><td>Extraforaminal</td><td>Subclavian → C6</td><td>Cervical transverse foramina</td></tr>
+<tr><td>C1 loop (suboccipital)</td><td>C2 → C1 transverse foramen; posterior arch of C1</td><td>Lateral displacement; groove on the atlas</td></tr>
+<tr><td>Intradural</td><td>Foramen magnum → basilar</td><td>Dural piercing</td></tr>
+</tbody>
+</table></div>
+<p><b>Intradural VA segments (5-part classification)</b></p>
+<ul>
+<li>Lateral medullary segment: posterior fossa entry → preolivary sulcus; crosses cranial nerve rootlets</li>
+<li>Anterior medullary segment: preolivary sulcus → basilar junction; between hypoglossal rootlets</li>
+</ul>
+<p><b>Branches (critical)</b></p>
+<ul>
+<li>Posterior spinal artery</li>
+<li>Anterior spinal artery</li>
+<li>PICA</li>
+<li>Meningeal arteries</li>
+<li>Medullary perforators</li>
+</ul>
+<p><b>Variations (board-relevant)</b></p>
+<ul>
+<li>Long lateral segment → reaches the CPA</li>
+<li>Short lateral segment → immediate anterior medullary course</li>
+<li>Asymmetry → basilar formation variability</li>
+</ul>
+<p><b>Functional territories</b></p>
+<ul>
+<li>Lateral medulla</li>
+<li>Inferior cerebellum</li>
+<li>Inferior vermis</li>
+<li>Tonsils</li>
+<li>Inferior roof of the fourth ventricle</li>
+</ul>
+<p><b>2. Posterior Inferior Cerebellar Artery (PICA)</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Segment</th><th>Location</th><th>Key anatomy</th></tr></thead>
+<tbody>
+<tr><td>Anterior medullary</td><td>VA origin → inferior olive</td><td>Ventral medulla</td></tr>
+<tr><td>Lateral medullary</td><td>Olive → CN IX–XI</td><td>Lateral medulla</td></tr>
+<tr><td>Tonsillomedullary</td><td>Around the tonsil</td><td>Caudal loop</td></tr>
+<tr><td>Telovelotonsillar</td><td>Tela + inferior medullary velum</td><td>Cranial loop</td></tr>
+<tr><td>Cortical</td><td>Hemispheric/vermian distribution</td><td>Terminal supply</td></tr>
+</tbody>
+</table></div>
+<p><b>Critical landmarks</b></p>
+<ul>
+<li>Choroidal point: posterior medullary ↔ supratonsillar junction</li>
+<li>Pyramidal loop: inferior vermian loop</li>
+<li>Copular point: apex of the pyramidal loop</li>
+</ul>
+<p><b>3. Anterior Inferior Cerebellar Artery (AICA)</b></p>
+<ul>
+<li>Origin: basilar artery (lower/middle third)</li>
+</ul>
+<p><b>Functional territory</b></p>
+<ul>
+<li>Lateral pons</li>
+<li>Superior medulla</li>
+<li>CPA structures (CN VII–VIII region)</li>
+</ul>
+<div class="table-scroll"><table>
+<thead><tr><th>Segment</th><th>Anatomy</th><th>Risk significance</th></tr></thead>
+<tbody>
+<tr><td>Premeatal</td><td>Basilar → CN VII/VIII</td><td>Perforators</td></tr>
+<tr><td>Meatal</td><td>Internal acoustic meatus</td><td>Labyrinthine artery origin</td></tr>
+<tr><td>Postmeatal</td><td>Distal CPA course</td><td>Cerebellar supply</td></tr>
+</tbody>
+</table></div>
+<p><b>Key loops</b></p>
+<ul>
+<li>Meatal loop → may enter the IAC</li>
+<li>Caudomedial loop → flocculus region</li>
+</ul>
+<p><b>4. Superior Cerebellar Artery (SCA)</b></p>
+<p><b>Territory</b></p>
+<ul>
+<li>Superior cerebellum</li>
+<li>Deep nuclei</li>
+<li>Inferior colliculus</li>
+<li>Superior brainstem</li>
+</ul>
+<div class="table-scroll"><table>
+<thead><tr><th>Segment</th><th>Location</th><th>Surgical significance</th></tr></thead>
+<tbody>
+<tr><td>Anterior pontomesencephalic</td><td>Basilar tip → CN III</td><td>Cisternal exposure</td></tr>
+<tr><td>Lateral pontomesencephalic</td><td>Ambient cistern</td><td>Trigeminal proximity</td></tr>
+<tr><td>Cerebellomesencephalic</td><td>Fissure crossing</td><td>Deep nuclei supply</td></tr>
+<tr><td>Cortical</td><td>Tentorial surface</td><td>Hemispheric perfusion</td></tr>
+</tbody>
+</table></div>
+<p><b>Landmark vessel</b></p>
+<ul>
+<li>Marginal branch → anterolateral cerebellar margin (angiographic key)</li>
+</ul>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="brain-anatomy-4.html"><span class="pn-label">← Previous</span><div class="pn-title">19 · Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</div></a>
+    <a class="pn next" href="brain-anatomy-6.html"><span class="pn-label">Next →</span><div class="pn-title">21 · Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html" class="current"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
