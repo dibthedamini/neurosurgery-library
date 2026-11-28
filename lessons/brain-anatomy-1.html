@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-anatomy">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/anatomy.html">Surgical Anatomy of the Brain</a><span class="sep">/</span>Lesson 16</p>
+  <div class="read-meta">LESSON 16 OF 21 <span class="dot">·</span> SURGICAL ANATOMY OF THE BRAIN <span class="dot">·</span> ~15 MIN READ <span class="dot">·</span> SURGICAL ANATOMY OF THE BRAIN HANDOUT · SESSION 1 OF 6</div>
+  <h1 class="read-title">Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<p class="hook">Main source: Chapter 2 (Chapter 2: Surgical Anatomy of the Brain) — the file sent by the user. All source numbers and measurements are preserved verbatim. Supplementary material from OpenEvidence (4 questions) is integrated into the relevant blocks and labeled (OpenEvidence); the full text of the OpenEvidence answers appears in the final appendix. Wherever an OpenEvidence answer conflicted with the source, the source value was kept and the conflict marked with "⚠️ Conflict with source".</p>
+<h4>Persian Part — Persian Study Note</h4>
+<h4>Block 1 — Lateral Surface of the Hemispheres, Sylvian Fissure, Insula &amp; Lateral Ventricles</h4>
+<h5>Overview of the Lobes (Lateral Surface)</h5>
+<p>Note: This section appeared as scrambled columns in the extracted text; the attributions have been reconstructed from context.</p>
+<p><b>Frontal Lobe</b></p>
+<ul>
+<li>Borders: central sulcus posteriorly; sylvian fissure inferolaterally</li>
+<li>Main sulci: superior frontal sulcus, inferior frontal sulcus, precentral sulcus</li>
+<li>Main gyri: superior frontal gyrus, middle frontal gyrus, inferior frontal gyrus</li>
+<li>Subdivisions of the inferior frontal gyrus: pars orbitalis, pars triangularis, pars opercularis</li>
+<li>Functional importance: motor cortex, language production, executive functions</li>
+</ul>
+<p><b>Temporal Lobe</b></p>
+<ul>
+<li>Main sulci: superior temporal sulcus, inferior temporal sulcus</li>
+<li>Main gyri: superior temporal gyrus, middle temporal gyrus, inferior temporal gyrus</li>
+<li>Deep relations: temporal horn of the lateral ventricle, optic radiation, amygdala, hippocampus</li>
+<li>Functional importance: language comprehension network</li>
+</ul>
+<p><b>Parietal Lobe</b></p>
+<ul>
+<li>Borders: central sulcus anteriorly; sylvian fissure inferolaterally; lateral parietotemporal line posteriorly</li>
+<li>Main sulci: postcentral sulcus, intraparietal sulcus</li>
+<li>Lobules: superior parietal lobule, inferior parietal lobule (supramarginal gyrus, angular gyrus)</li>
+<li>Functional importance: somatosensation, spatial integration</li>
+</ul>
+<p><b>Occipital Lobe</b></p>
+<ul>
+<li>The lateral occipital sulcus divides it into the superior occipital gyrus and the inferior occipital gyrus</li>
+<li>Functional importance: visual processing</li>
+</ul>
+<p><b>Insula</b></p>
+<ul>
+<li>Components: insular pole, short gyri, long gyri, central sulcus of the insula, circular sulcus</li>
+<li>Deep relations: extreme capsule, claustrum, external capsule, putamen, internal capsule, thalamus</li>
+<li>Surgical importance: outer surface of the central core</li>
+</ul>
+<h5>A. Core Board-Testable Facts</h5>
+<ul>
+<li>The sylvian, callosal, parietooccipital, and collateral sulci are continuous in 100% of cases.</li>
+<li>The central and calcarine sulci are continuous in about 92%.</li>
+<li>The precentral and inferior temporal sulci are always interrupted.</li>
+<li>The central sulcus runs from medial to lateral, from superior to inferior, and from posterior to anterior.</li>
+<li>The central sulcus usually does not reach the sylvian fissure, because of the subcentral gyrus (pli de passage frontopariétal inférieur).</li>
+<li>The inferior frontal gyrus is divided by the anterior horizontal and anterior ascending rami of the sylvian fissure.</li>
+<li>The apex of the pars triangularis points toward the sylvian trifurcation.</li>
+<li>Deep to it, the sylvian trifurcation corresponds to the anterior limiting sulcus of the insula.</li>
+<li>The sylvian trifurcation marks the anterior limit of the basal ganglia.</li>
+<li>The sylvian trifurcation marks the location of the frontal horn of the lateral ventricle.</li>
+<li>The pterion overlies the sylvian trifurcation / anterior limit of the insula.</li>
+<li>The stephanion is approximately the junction of the inferior frontal and precentral sulci.</li>
+<li>The omega-shaped hand knob marks the hand motor cortex.</li>
+<li>The intraparietal sulcus overlies the roof of the atrium and the occipital horn.</li>
+<li>Medially, the superior parietal lobule continues as the precuneus.</li>
+<li>The supramarginal gyrus wraps around the posterior ramus of the sylvian fissure.</li>
+<li>The angular gyrus wraps around the end of the superior temporal sulcus.</li>
+<li>The superior frontal/precentral configuration mirrors the superior parietal/postcentral configuration.</li>
+<li>The inferior temporal gyrus occupies both the lateral and basal surfaces.</li>
+<li>The precentral gyrus overlies the posterior limb of the internal capsule and the posterior part of the lentiform nucleus.</li>
+<li>The sylvian fissure consists of superficial and deep compartments.</li>
+<li>The sylvian stem extends from the semilunar gyrus to the pars triangularis.</li>
+<li>The frontotemporal arachnoid reflection covers the sylvian stem.</li>
+<li>The sylvian stem communicates with the arachnoid of the carotid/chiasmatic/olfactory cisterns.</li>
+<li>Medially, the anterior insular compartment communicates with the carotid cistern ("sylvian vallecula").</li>
+<li>The opercular cleft lies between the frontoparietal and temporal opercula.</li>
+<li>The insular cleft divides into superior and inferior limbs.</li>
+<li>The planum temporale corresponds to the posterior/middle transverse temporal gyri.</li>
+<li>The Heschl gyrus corresponds to the anterior transverse temporal gyrus.</li>
+<li>The postcentral gyrus and the Heschl gyrus are aligned with the coronal plane of the external acoustic meatus.</li>
+<li>The limen insulae is formed by the uncinate fasciculus covered by gray matter.</li>
+<li>The limen insulae forms the transition between the carotid cistern and the sylvian fissure.</li>
+<li>The central sulcus of the insula is parallel to the central sulcus of the brain.</li>
+<li>The anterior insula contains 3 to 5 short gyri.</li>
+<li>The posterior insula contains the anterior and posterior long gyri.</li>
+<li>The pars triangularis/opercularis cover the anterior insula.</li>
+<li>The precentral/postcentral opercula cover the posterior insula.</li>
+<li>The insula is the cortical covering of the central core.</li>
+<li>The central core includes the claustrum, the capsules, the basal ganglia, and the thalamus.</li>
+<li>The caudate nucleus extends above the superior limit of the insula.</li>
+<li>The lateral ventricle has five parts: frontal horn, body, atrium, occipital horn, temporal horn.</li>
+<li>The corpus callosum forms the roof of all parts of the ventricle.</li>
+<li>The lateral wall of the frontal horn is formed mainly by the head of the caudate.</li>
+<li>The anterior isthmus lies near the anterior limiting sulcus of the insula.</li>
+<li>The striothalamic sulcus contains the thalamostriate vein and the stria terminalis.</li>
+<li>The floor of the atrium is formed by the collateral trigone.</li>
+<li>The calcar avis lies on the calcarine sulcus.</li>
+<li>The forceps major forms the bulb of the callosum.</li>
+<li>The tapetum separates the optic radiation from the atrial cavity.</li>
+<li>The roof of the temporal horn contains the optic and acoustic radiations.</li>
+<li>The amygdala forms the anterior roof of the temporal horn.</li>
+<li>Inferior choroidal point = the anteriormost site of choroid plexus attachment in the temporal horn.</li>
+<li>The choroidal attachment marks the boundary between the thalamus and the roof of the temporal horn.</li>
+<li>Medial wall of the temporal horn: anterior third = hippocampus; posterior two-thirds = choroidal fissure.</li>
+<li>Laterally, the temporal horn projects onto the middle temporal gyrus.</li>
+<li>The foramen of Monro is bounded anteriorly by the columns of the fornix and posteriorly by the thalamus.</li>
+<li>The anterior septal vein lies superomedial to the foramen of Monro.</li>
+<li>The thalamostriate vein lies posterolateral to the foramen of Monro.</li>
+</ul>
+<h5>OpenEvidence Supplement — Compartments of the Sylvian Fissure, Insula &amp; Central Core</h5>
+<p><b>Compartments of the Sylvian Fissure</b></p>
+<ul>
+<li>Superficial part: stem + three rami (anterior horizontal, anterior ascending, posterior). The stem extends from the anterior clinoid process (medially from the uncus) to the pterion/sphenoid wing. (OpenEvidence) [1][3]</li>
+<li>Deep part (sylvian cistern) has two compartments:
+<ul>
+<li>Sphenoidal compartment (anterior operculoinsular): a narrow space behind the sphenoid ridge; it begins at the limen insulae (lateral edge of the APS), opens medially into the carotid cistern, and carries M1. (OpenEvidence) [1][9]</li>
+<li>Operculoinsular compartment (lateral): contains M2–M3; the opercular cleft between the lips of the frontoparietal and temporal opercula, and the insular cleft with a superior limb (insula–frontoparietal operculum) and an inferior limb (insula–temporal operculum). (OpenEvidence) [3][9]</li>
+</ul>
+</li>
+<li>Opercular covering of the insula: the inferior frontal, precentral, and postcentral gyri cover the anterior, middle, and posterior thirds of the lateral insula respectively; the pars triangularis covers the insular apex just distal to the MCA genu. (OpenEvidence) [2]</li>
+</ul>
+<p><b>Surface Anatomy of the Insula</b></p>
+<ul>
+<li>Shape: a pyramid with its apex facing laterally; the apex lies beneath the sylvian point, 9 to 16 mm below the brain surface, and is the most prominent point of the insula. (OpenEvidence) [6][11]</li>
+<li>The circular (limiting/periinsular) sulcus has three parts: anterior (vertical, deep to the pars orbitalis), superior (horizontal, the longest), and inferior. The anterior and superior parts meet at the anterior insular point, and the superior and inferior parts meet at the posterior insular point. (OpenEvidence) [11][12]</li>
+<li>⚠️ Conflict with source: the source gives the number of short gyri of the anterior insula as "3 to 5"; OpenEvidence refers to "three short gyri". The source value (3 to 5) has been kept. (OpenEvidence) [4][6-7]</li>
+</ul>
+<p><b>Landmarks</b></p>
+<ul>
+<li>Anterior sylvian point: the widest natural opening of the fissure, where the apex of the pars triangularis is drawn upward; the usual starting point for opening the fissure. (OpenEvidence) [11][12]</li>
+<li>Limen insulae: junction of the sphenoidal and operculoinsular compartments; the MCA bends around it at the M1–M2 transition (genu); it connects the inferior insular point, the APS, and the mesial temporal surface. (OpenEvidence) [8][11][12]</li>
+<li>The superior part of the squamosal suture marked the sylvian fissure in 14 of 16 specimens; the foramen of Monro projects 1.9 cm anterior and 4.42 cm superior to the external acoustic meatus. (OpenEvidence) [7]</li>
+</ul>
+<p><b>Central Core (lateral → medial)</b></p>
+<ul>
+<li>Insular cortex → extreme capsule (short association fibers to all opercula) → claustrum (thin sheet of gray matter) → external capsule (uncinate fasciculus, IFOF, and claustrocortical fibers; the IFOF is the key functional limit in resection) → putamen/globus pallidus → internal capsule → caudate (anterior half)/thalamus (posterior half). (OpenEvidence) [4][14][15]</li>
+<li>Medially, the internal capsule underlies almost the entire insular surface and limiting sulci, except for the most anteroinferior part (the "APS region"); it is a parasagittal barrier that must not be crossed. (OpenEvidence) [4]</li>
+<li>Cerebral isthmus: white matter from the dorsolateral caudate to the entire circular sulcus that connects the central core to the rest of the hemisphere. (OpenEvidence) [16]</li>
+<li>The SLF/arcuate complex wraps above the insula, and the corticospinal tract lies medial to the posterior insula. (OpenEvidence) [14]</li>
+</ul>
+<p><b>Transsylvian Corridor — Risks (OpenEvidence)</b></p>
+<ul>
+<li>Superficial sylvian bridging veins: in one cadaveric study, 87% of specimens had dominant anterior venous drainage and only half of them had a good alternative route; sacrificing them risks venous infarction. [7]</li>
+<li>Long M2 perforators to the corona radiata: injuring them causes hemiparesis, especially in the posterior insula; leaving a thin rim of gray matter at the floor of the limiting sulcus is protective. Short M2 perforators can be sacrificed. [8][17]</li>
+<li>Exposure of the posterior insula (zones II–III) is poor and was judged unsafe in 30% of cadaveric specimens. [7-8]</li>
+</ul>
+<p><b>Transopercular (Transcortical) Corridor — (OpenEvidence)</b></p>
+<ul>
+<li>Technique: subpial removal of nonessential opercular cortex based on direct electrical stimulation mapping; "cortical windowing" with several separate openings. [5-6]</li>
+<li>Window selection by zone: zone I through the inferior frontal gyrus (even on the dominant side); zone II through the frontoparietal operculum (face sensorimotor cortex at risk); zones III–IV through the superior temporal gyrus (Heschl and language areas at risk). [6-7]</li>
+<li>Advantage: 137% greater surgical freedom in zone I and less postoperative ischemia for zone II tumors. [6-8]</li>
+<li>Risks: opercula (transient face sensorimotor deficit, language deficit on the dominant side), IFOF/uncinate/SLF, and the putamen and internal capsule deep to the posterior insula. [8][14][17]</li>
+</ul>
+<h5>OpenEvidence Supplement — Walls of the Lateral Ventricle, Foramen of Monro &amp; Approaches</h5>
+<p><b>Walls of the Five Parts of the Lateral Ventricle (OpenEvidence)</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Part</th><th>Roof</th><th>Medial wall</th><th>Lateral wall</th><th>Floor</th></tr></thead>
+<tbody>
+<tr><td>Frontal horn</td><td>Genu and anterior body of the corpus callosum</td><td>Septum pellucidum (column of the fornix below)</td><td>Head of the caudate</td><td>Rostrum of the corpus callosum</td></tr>
+<tr><td>Body</td><td>Body of the corpus callosum</td><td>Septum above, body of the fornix below</td><td>Body of the caudate</td><td>Thalamus (thalamostriate vein and stria terminalis in the caudatothalamic sulcus)</td></tr>
+<tr><td>Atrium</td><td>Body, splenium, and tapetum</td><td>Bulb of the corpus callosum (forceps major) above, calcar avis below</td><td>Caudate anteriorly, tapetum posteriorly (optic radiation lateral to it)</td><td>Collateral trigone</td></tr>
+<tr><td>Occipital horn</td><td>Tapetum</td><td>Bulb and calcar avis</td><td>Tapetum (optic radiation lateral to it)</td><td>Collateral trigone</td></tr>
+<tr><td>Temporal horn</td><td>Tapetum, tail of the caudate, stria terminalis</td><td>Choroidal fissure (between the fimbria and the stria terminalis)</td><td>Tapetum (Meyer loop/optic radiation lateral and superior)</td><td>Hippocampus medially, collateral eminence laterally</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>⚠️ Conflict with source: the source states "anterior third of the medial wall of the temporal horn = hippocampus"; OpenEvidence places the hippocampus in the floor of the temporal horn and the choroidal fissure in the medial wall. The source attribution has been kept. (OpenEvidence) [6]</li>
+<li>On the cortical surface, the atrium lies beneath the supramarginal gyrus. (OpenEvidence) [10]</li>
+<li>In the endoscopic view, the genu of the internal capsule is lateral to the ventricular wall at the level of the foramen of Monro. (OpenEvidence) [3]</li>
+</ul>
+<p><b>Foramen of Monro (OpenEvidence)</b></p>
+<ul>
+<li>Diameter: about 3 to 4 mm. [9][11]</li>
+<li>Venous angle: the thalamostriate vein runs lateral to the choroid plexus and the septal veins run medially; the foramen is their point of convergence. The thalamostriate vein crosses the posterior margin of the foramen and joins the internal cerebral vein, forming a U-shaped venous angle. [1][11][12]</li>
+<li>A "false" venous angle behind the foramen allows wider opening of the choroidal fissure; preoperative MR venography helps define it. [12]</li>
+<li>Hydrocephalus pitfall: spontaneous fenestration of a thinned septum may be mistaken for the foramen. [11]</li>
+</ul>
+<p><b>Approaches — Numbers and Points (OpenEvidence)</b></p>
+<ul>
+<li>Anterior transcallosal: craniotomy about two-thirds anterior and one-third posterior to the coronal suture; callosotomy of about 2 cm or less in the anterior body; intraventricular orientation by following the choroid plexus and thalamostriate vein to the foramen (the septal vein is medial); not seeing the plexus/vein means entry into the cavum septi. [1][4]</li>
+<li>Seizures: 25% after transcallosal versus 8% after transcortical in one series (adjusted OR 4.4). [14]</li>
+<li>Third-ventricle routes: transforaminal, transchoroidal (opening the tenia fornicis and displacing the plexus laterally; enlarging the foramen posteriorly without sacrificing neural tissue), subchoroidal (through the tenia thalami — thalamostriate vein and thalamus at risk), interforniceal (risk of bilateral fornix injury). Never sacrifice: both fornices, the main trunk of the thalamostriate vein, or an internal cerebral vein. [2][3][4][12]</li>
+<li>Frontal transcortical: reported complications — seizures 26%, transient mutism 11% (supplementary motor area), hemiparesis 7%. [4]</li>
+<li>Middle temporal gyrus: corticectomy about 3 cm behind the temporal pole. [6]</li>
+<li>Intraparietal sulcus: enters through the roof of the atrium, which has no optic radiation fibers, but cuts the SLF, corona radiata, and callosal fibers; risks: hemianopia, Gerstmann syndrome or apraxia on the dominant side, seizures. [5-6]</li>
+</ul>
+<h5>4. Surgical Anatomy Relationships</h5>
+<p><b>Artery / Nerve / Deep Structure Relationships</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Structure</th><th>Deep relation</th><th>Surgical importance</th></tr></thead>
+<tbody>
+<tr><td>Apex of the pars triangularis</td><td>Anterior insular sulcus</td><td>Landmark of the frontal horn</td></tr>
+<tr><td>Pterion</td><td>Sylvian trifurcation</td><td>Key target of the pterional craniotomy</td></tr>
+<tr><td>Omega hand knob</td><td>Corticospinal tract</td><td>Motor mapping landmark</td></tr>
+<tr><td>Intraparietal sulcus</td><td>Roof of the atrium</td><td>Planning the ventricular route</td></tr>
+<tr><td>Insula</td><td>Extreme/external/internal capsules</td><td>Depth orientation for insular glioma</td></tr>
+<tr><td>Roof of the temporal horn</td><td>Optic radiation</td><td>Preserving the visual field</td></tr>
+<tr><td>Amygdala</td><td>Anterior temporal horn</td><td>Landmark for amygdalohippocampectomy</td></tr>
+<tr><td>Choroidal fissure</td><td>Thalamic boundary</td><td>Safe corridor of entry into the ventricle</td></tr>
+<tr><td>Tapetum</td><td>Separation of the optic radiation</td><td>Preserving the visual pathway</td></tr>
+</tbody>
+</table></div>
+<p><b>Corridor ↔ Exposure</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Corridor</th><th>Structures exposed</th></tr></thead>
+<tbody>
+<tr><td>Transsylvian</td><td>MCA, insula, limen insulae, carotid cistern</td></tr>
+<tr><td>Transopercular</td><td>Insula, extreme capsule</td></tr>
+<tr><td>Middle temporal gyrus transcortical</td><td>Temporal horn</td></tr>
+<tr><td>Inferior parietal transcortical</td><td>Atrium/occipital horn</td></tr>
+<tr><td>Interhemispheric transcallosal</td><td>Body/frontal horn/foramen of Monro</td></tr>
+</tbody>
+</table></div>
+<p><b>Landmark ↔ Localization</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Landmark</th><th>Localization</th></tr></thead>
+<tbody>
+<tr><td>Omega sign</td><td>Hand motor cortex</td></tr>
+<tr><td>Coronal plane of the external acoustic meatus</td><td>Heschl/postcentral relationship</td></tr>
+<tr><td>Pterion</td><td>Trifurcation of the sylvian fissure</td></tr>
+<tr><td>Apex of the pars triangularis</td><td>Projection of the frontal horn</td></tr>
+<tr><td>Intraparietal sulcus</td><td>Roof of the atrium</td></tr>
+</tbody>
+</table></div>
+<h5>5. Clinical &amp; Operative Decision Logic</h5>
+<p><b>Sylvian Fissure Surgery</b></p>
+<ul>
+<li>Proximal opening of the sylvian fissure is performed near the pars triangularis, because of the largest superficial compartment.</li>
+<li>Frontal opercular retraction endangers the language cortex in the dominant hemisphere.</li>
+<li>Deep sylvian dissection endangers the insular perforators and the lenticulostriates.</li>
+</ul>
+<p><b>Insula Surgery</b></p>
+<ul>
+<li>The insula is the surface landmark of the basal ganglia/internal capsule.</li>
+<li>Posterior insula surgery increases the risk to the corticospinal tract.</li>
+<li>Inferior insula dissection approaches the limen insulae and the carotid cistern.</li>
+</ul>
+<p><b>Temporal Horn Surgery</b></p>
+<ul>
+<li>The middle temporal gyrus provides the lateral projection target to the temporal horn.</li>
+<li>Roof dissection endangers the Meyer loop/optic radiation.</li>
+<li>Opening the choroidal fissure is safer than dissecting the thalamic roof.</li>
+</ul>
+<p><b>Rolandic Surgery</b></p>
+<ul>
+<li>Omega morphology is vital for preserving movement.</li>
+<li>The subcentral gyrus may mimic interruption of the central sulcus intraoperatively.</li>
+</ul>
+<p><b>Atrium Surgery</b></p>
+<ul>
+<li>The intraparietal sulcus route minimizes violation of eloquent cortex.</li>
+<li>The tapetum separates the ventricle from the optic radiation; lateral wall injury causes a visual deficit.</li>
+</ul>
+<h5>6. Key Numbers / Distances / Measurements</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Structure</th><th>Measurement</th></tr></thead>
+<tbody>
+<tr><td>Intraparietal sulcus from the midline</td><td>About 2 to 3 cm lateral</td></tr>
+<tr><td>Continuity of the central/calcarine sulci</td><td>About 92%</td></tr>
+<tr><td>Continuous main sulci</td><td>4</td></tr>
+<tr><td>Ventricular parts</td><td>5</td></tr>
+<tr><td>Diameter of the foramen of Monro</td><td>About 3 to 4 mm (OpenEvidence)</td></tr>
+<tr><td>Depth of the insular apex below the brain surface</td><td>9 to 16 mm (OpenEvidence)</td></tr>
+</tbody>
+</table></div>
+<h5>7. Imaging Correlation</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Imaging finding</th><th>Implication</th></tr></thead>
+<tbody>
+<tr><td>Omega-shaped precentral gyrus on MRI</td><td>Localization of the hand motor cortex</td></tr>
+<tr><td>Intraparietal sulcus over the atrium</td><td>Atrium neuronavigation landmark</td></tr>
+<tr><td>Pterional projection of the sylvian trifurcation</td><td>Skull-based surgical planning</td></tr>
+<tr><td>Temporal horn beneath the middle temporal gyrus</td><td>Planning the temporal transcortical approach</td></tr>
+<tr><td>Deep extension of an insular lesion</td><td>Possible capsule/basal ganglia involvement</td></tr>
+<tr><td>Tapetum displacement on DTI</td><td>Deviation of the optic radiation</td></tr>
+<tr><td>Calcar avis prominence</td><td>Deep calcarine sulcus</td></tr>
+<tr><td>Forceps major prominence</td><td>Occipital interhemispheric connection</td></tr>
+</tbody>
+</table></div>
+<h5>8. Surgical Approaches &amp; Operative Pearls</h5>
+<div class="table-scroll"><table>
+<thead><tr><th>Approach</th><th>Exposure</th><th>Key landmarks</th><th>Advantages</th><th>Risks</th><th>Structures at risk</th><th>Pearls</th></tr></thead>
+<tbody>
+<tr><td>Pterional transsylvian</td><td>MCA/insula/carotid cistern</td><td>Pars triangularis, pterion</td><td>Natural cisternal corridor</td><td>Vein/perforator injury</td><td>Lenticulostriates</td><td>Open the proximal sylvian fissure first</td></tr>
+<tr><td>Transopercular insular</td><td>Insular cortex</td><td>Circular sulcus</td><td>Direct access to the insula</td><td>Motor/language injury</td><td>Internal capsule</td><td>Map the perirolandic cortex</td></tr>
+<tr><td>Middle temporal gyrus transcortical</td><td>Temporal horn</td><td>MTG projection</td><td>Rapid access to the ventricle</td><td>Quadrantanopia</td><td>Meyer loop</td><td>Stay lateral/inferior</td></tr>
+<tr><td>Posterior parietal transcortical</td><td>Atrium</td><td>Intraparietal sulcus</td><td>Atrium exposure</td><td>Visual/spatial deficit</td><td>Optic radiation</td><td>From the nondominant side if possible</td></tr>
+<tr><td>Interhemispheric transcallosal</td><td>Frontal horn/body</td><td>Corpus callosum</td><td>Minimal cortical injury</td><td>Disconnection syndrome</td><td>Pericallosal arteries</td><td>Preserve midline veins</td></tr>
+</tbody>
+</table></div>
+<p><b>Opercular Relationships</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Frontoparietal operculum</th><th>Temporal equivalent</th></tr></thead>
+<tbody>
+<tr><td>Supramarginal gyrus</td><td>Planum temporale</td></tr>
+<tr><td>Postcentral gyrus</td><td>Heschl gyrus</td></tr>
+<tr><td>Precentral gyrus</td><td>Planum polare</td></tr>
+<tr><td>Pars opercularis</td><td>Planum polare</td></tr>
+<tr><td>Pars triangularis</td><td>Planum polare</td></tr>
+</tbody>
+</table></div>
+<p><b>Insula Organization</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Zone</th><th>Components</th><th>Functional/surgical note</th></tr></thead>
+<tbody>
+<tr><td>Anterior insula</td><td>Short gyri</td><td>Frontal opercular covering</td></tr>
+<tr><td>Posterior insula</td><td>Long gyri</td><td>Near the sensorimotor tracts</td></tr>
+<tr><td>Limen insulae</td><td>Uncinate fasciculus</td><td>Cisternal transition zone</td></tr>
+<tr><td>Circular sulcus</td><td>Limiting sulcus</td><td>Opercular boundary</td></tr>
+</tbody>
+</table></div>
+<p><b>Ventricular Anatomy</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Ventricular part</th><th>Main relations</th></tr></thead>
+<tbody>
+<tr><td>Frontal horn</td><td>Head of the caudate, septum pellucidum</td></tr>
+<tr><td>Body</td><td>Thalamus, fornix</td></tr>
+<tr><td>Atrium</td><td>Tapetum, collateral trigone</td></tr>
+<tr><td>Occipital horn</td><td>Calcar avis</td></tr>
+<tr><td>Temporal horn</td><td>Hippocampus, amygdala, optic radiation</td></tr>
+</tbody>
+</table></div>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="oe-icp-waveform-amplitude.html"><span class="pn-label">← Previous</span><div class="pn-title">15 · ICP Waveform Amplitude</div></a>
+    <a class="pn next" href="brain-anatomy-2.html"><span class="pn-label">Next →</span><div class="pn-title">17 · Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html" class="current"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
