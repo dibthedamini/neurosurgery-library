@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>کتابخانه‌ی خلاصه‌های نوروسرجری</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F1EA;
+    --bg-2:#ECE8DD;
+    --surface:#FFFFFF;
+    --surface-2:#FAF8F3;
+    --ink:#0E1E38;
+    --ink-2:#2B3A52;
+    --muted:#4E5A65;
+    --line:#DDD6C6;
+    --line-2:#CFC7B2;
+    --navy:#0E1E38;
+    --teal:#1F8A95;
+    --teal-dark:#004C54;
+    --sage:#4A7A6E;
+    --ochre:#DDA15E;
+    --ochre-soft:#F7E8D2;
+    --teal-soft:#E1F0F1;
+    --sage-soft:#E4EFEA;
+    --shadow:0 1px 2px rgba(14,30,56,.06),0 10px 28px -18px rgba(14,30,56,.35);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B1526;
+      --bg-2:#0E1E38;
+      --surface:#13233D;
+      --surface-2:#162941;
+      --ink:#F1EDE2;
+      --ink-2:#D8DEE8;
+      --muted:#9AA7B8;
+      --line:#263A58;
+      --line-2:#33496E;
+      --navy:#F1EDE2;
+      --teal:#4FB3BC;
+      --teal-dark:#7ECFD6;
+      --sage:#7FB3A4;
+      --ochre:#DDA15E;
+      --ochre-soft:#2A2418;
+      --teal-soft:#14323A;
+      --sage-soft:#17302A;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 30px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 72px}
+
+  /* ---------- Header ---------- */
+  header{padding:38px 0 8px}
+  .topline{display:flex;align-items:center;gap:10px;color:var(--teal-dark);font-weight:700;font-size:.86rem;letter-spacing:.01em}
+  .topline .dot{width:7px;height:7px;border-radius:50%;background:var(--ochre);flex:none}
+  h1{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.25;font-weight:900;margin:10px 0 8px;letter-spacing:-.01em}
+  h1 .accent{color:var(--teal)}
+  .lead{color:var(--muted);font-size:1.02rem;max-width:56ch;margin:0}
+  .lead b{color:var(--ink-2);font-weight:700}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:18px 0 14px;margin-top:22px;border-bottom:1px solid var(--line)}
+  .searchbox{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:6px 8px 6px 18px;box-shadow:var(--shadow)}
+  .searchbox svg{flex:none;color:var(--muted);margin-inline-start:8px}
+  .searchbox input{flex:1;border:0;background:transparent;outline:none;font-size:1rem;padding:8px 0;min-width:0}
+  .searchbox input::placeholder{color:var(--muted)}
+  .count{flex:none;font-size:.82rem;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:7px 16px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+  .chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .chip[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{background:var(--ochre);color:#0E1E38;border-color:var(--ochre)} }
+
+  /* ---------- Shelf / Cards ---------- */
+  .shelf-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 2px 14px}
+  .shelf-label h2{font-size:1.05rem;font-weight:800;margin:0}
+  .shelf-label span{font-size:.85rem;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:580px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;
+    box-shadow:var(--shadow);text-align:right;position:relative;overflow:hidden;
+    transition:transform .16s ease,border-color .16s ease;
+  }
+  .card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--card-accent,var(--teal))}
+  .card:hover{transform:translateY(-3px);border-color:var(--line-2)}
+  .card:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cat{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--cat-bg,var(--teal-soft));color:var(--cat-fg,var(--teal-dark))}
+  .num{font-size:.8rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .card h3{font-size:1.18rem;font-weight:800;line-height:1.5;margin:0}
+  .card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface-2)}
+  .card-foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--muted)}
+  .open-link{color:var(--teal-dark);font-weight:800;display:inline-flex;align-items:center;gap:6px}
+  .card:hover .open-link{gap:9px}
+  .open-link{transition:gap .15s ease}
+
+  .empty{display:none;text-align:center;padding:56px 20px;border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--surface-2)}
+  .empty.show{display:block}
+  .empty h3{margin:0 0 6px;font-size:1.1rem}
+  .empty p{margin:0;color:var(--muted)}
+  .empty button{margin-top:14px;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* ---------- Detail view ---------- */
+  #detailView{display:none}
+  #detailView.show{display:block}
+  #listView.hide{display:none}
+  .backbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;margin:26px 0 18px}
+  .backbtn:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .detail-head{max-width:760px}
+  .detail-head h2{font-size:clamp(1.55rem,4.4vw,2.2rem);font-weight:900;line-height:1.35;margin:10px 0 8px}
+  .detail-head .sub{color:var(--muted);margin:0;font-size:1rem}
+  .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 26px;margin-top:22px;box-shadow:var(--shadow)}
+  @media (max-width:580px){.article{padding:20px 16px}}
+  .article h4{font-size:1.06rem;font-weight:800;margin:26px 0 10px;color:var(--teal-dark)}
+  .article h4:first-child{margin-top:0}
+  .article p{color:var(--ink-2);margin:0 0 12px}
+  .article ul{margin:0;padding-inline-start:20px;color:var(--ink-2)}
+  .article li{margin-bottom:6px}
+  .article li::marker{color:var(--ochre)}
+
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:6px 0 4px}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+  thead th{background:var(--bg-2);color:var(--ink);text-align:right;font-weight:800;padding:11px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
+  .ltr{direction:ltr;unicode-bidi:embed;font-weight:700}
+
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .steps li:last-child{border-bottom:0}
+  .step-n{counter-increment:step;flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:.92rem;margin-top:2px}
+  @media (prefers-color-scheme: dark){.step-n{background:var(--ochre);color:#0E1E38}}
+  .steps b{display:block;font-size:1rem}
+  .steps span{color:var(--muted);font-size:.93rem}
+
+  .pearls{background:var(--ochre-soft);border:1px solid color-mix(in srgb,var(--ochre) 45%,transparent);border-radius:12px;padding:16px 18px;margin-top:8px}
+  .pearls h5{margin:0 0 8px;font-size:.95rem;font-weight:800;color:var(--ink)}
+  .pearls ul{margin:0;padding-inline-start:18px;color:var(--ink-2);font-size:.94rem}
+  .hook{display:flex;gap:12px;align-items:flex-start;background:var(--teal-soft);border-radius:12px;padding:14px 16px;margin-bottom:6px}
+  .hook .big{font-size:1.5rem;font-weight:900;color:var(--teal-dark);line-height:1.2;white-space:nowrap}
+  .hook p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+  @media (max-width:640px){
+    table{min-width:0;font-size:.82rem}
+    thead th{white-space:normal;padding:9px 8px}
+    tbody td{padding:9px 8px}
+    tbody td:first-child{white-space:normal}
+  }
+
+
+  .refs{direction:ltr;text-align:left;font-size:.88rem;line-height:1.65;color:var(--ink-2)}
+  .refs ol{margin:0;padding-left:20px}
+  .refs li{margin-bottom:5px;overflow-wrap:anywhere}
+  .article ul ul{margin-top:6px}
+  .oe-text{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;line-height:1.75;color:var(--ink-2)}
+  .oe-q{direction:ltr;text-align:left;background:var(--teal-soft);border-radius:12px;padding:14px 16px;margin:0 0 16px;color:var(--ink-2);font-size:.96rem}
+  .oe-q b{color:var(--ink)}
+  .source-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:.9rem;color:var(--muted)}
+  .source-box a{color:var(--teal-dark);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
+  .source-box .sep{opacity:.5}
+  .related{margin-top:22px}
+  .related h4{font-size:1rem;font-weight:800;margin:0 0 12px}
+
+  /* ---------- Detail toolbar / Export ---------- */
+  .detail-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 18px}
+  .detail-toolbar .backbtn{margin:0}
+  .export-actions{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
+  .export-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px;font-weight:800;font-size:.92rem;cursor:pointer;border:1px solid transparent;transition:all .15s ease;white-space:nowrap}
+  .export-btn svg{flex:none}
+  .export-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .export-md{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+  .export-md:hover{background:var(--teal);border-color:var(--teal)}
+  .export-pdf{background:var(--ochre);color:#0E1E38;border-color:var(--ochre)}
+  .export-pdf:hover{filter:brightness(1.06)}
+  @media (max-width:580px){
+    .detail-toolbar{align-items:stretch}
+    .export-actions{margin-inline-start:0;width:100%}
+    .export-btn{flex:1;justify-content:center;padding:10px 10px}
+    .detail-toolbar .backbtn{justify-content:center}
+  }
+
+  /* ---------- Print (PDF export) ---------- */
+  @media print{
+    @page{margin:16mm 13mm}
+    html,body{background:#fff!important}
+    body{color:#0E1E38;font-size:11.5pt;line-height:1.75}
+    .wrap{max-width:none;margin:0;padding:0}
+    #listView,.detail-toolbar,#relatedBox,.no-print{display:none!important}
+    #detailView.show{display:block!important}
+    .detail-head{max-width:none}
+    .detail-head h2{color:#0E1E38}
+    .detail-head .sub{color:#333}
+    .article{background:#fff!important;border:0;box-shadow:none;border-radius:0;padding:10px 0 0;margin-top:14px}
+    .article h4{color:#004C54;break-after:avoid;page-break-after:avoid}
+    .article p,.article li{color:#1a1a1a}
+    .table-scroll{overflow:visible;border:1px solid #bbb;border-radius:0}
+    table{min-width:0;width:100%;font-size:10pt}
+    thead{display:table-header-group}
+    thead th{background:#ECE8DD!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;white-space:normal}
+    tbody td,tbody th{color:#1a1a1a}
+    tr,.pearls,.hook,.source-box{break-inside:avoid;page-break-inside:avoid}
+    .pearls{background:#F7E8D2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .hook,.oe-q{background:#E1F0F1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .step-n{background:#0E1E38!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .cat{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .source-box{background:#fff;border-color:#bbb;color:#333;break-inside:avoid}
+    .source-box a{color:#004C54;text-decoration:none}
+    .oe-text,.refs{color:#1a1a1a}
+    a{color:inherit;text-decoration:none}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ LIST VIEW ============ -->
+  <div id="listView">
+    <header>
+      <div class="topline"><span class="dot"></span> کتابخانه‌ی شخصی مطالعه</div>
+      <h1>خلاصه‌های <span class="accent">نوروسرجری</span></h1>
+      <p class="lead">همه‌ی خلاصه‌های مطالعه‌ات اینجاست — <b>سکانس‌های MRI مغز</b>، <b>فیزیک MRI</b> و <b>سازوکار CT</b>، <b>تکنیک هرنیاسیون اطلس در آنوریسم PCoA</b> — به‌همراه‌ی <b>درس‌های OpenEvidence</b> به‌صورت جزوه‌ی فارسی تخصصی، آماده‌ی مرور سریع قبل از راند و کشیک.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="searchbox" role="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="جستجو در خلاصه‌ها… مثلاً GOSE، BCR، DAI، FOUR، SLIC، TLICS، CSF، ICP، گلیبن کلامید" aria-label="جستجو در خلاصه‌ها" />
+        <span class="count" id="resultCount">۱۵ خلاصه</span>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip" data-filter="all" aria-pressed="true">همه</button>
+        <button class="chip" data-filter="imaging" aria-pressed="false">تصویربرداری عصبی</button>
+        <button class="chip" data-filter="physics" aria-pressed="false">فیزیک تصویربرداری</button>
+        <button class="chip" data-filter="endovascular" aria-pressed="false">آنوریسم و اندوواسکولار</button>
+        <button class="chip" data-filter="openevidence" aria-pressed="false">درس‌های OpenEvidence</button>
+        <button class="chip" data-filter="pearls" aria-pressed="false">دارای نکته‌ی امتحانی</button>
+      </div>
+    </div>
+
+    <div class="shelf-label">
+      <h2>قفسه‌ی خلاصه‌ها</h2>
+      <span>برای خواندن کامل، روی هر خلاصه بزن</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="emptyState">
+      <h3>چیزی پیدا نشد</h3>
+      <p>برای این جستجو یا فیلتر، خلاصه‌ای در کتابخانه نیست.</p>
+      <button id="resetBtn">نمایش همه‌ی خلاصه‌ها</button>
+    </div>
+
+    <footer>
+      <span>کتابخانه‌ی خلاصه‌های نوروسرجری — آرشیو شخصی مطالعه</span>
+      <span id="footCount"></span>
+    </footer>
+  </div>
+
+  <!-- ============ DETAIL VIEW ============ -->
+  <div id="detailView">
+    <div class="detail-toolbar no-print">
+      <button class="backbtn" id="backBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        برگشت به کتابخانه
+      </button>
+      <div class="export-actions" role="group" aria-label="خروجی گرفتن از این خلاصه">
+        <button class="export-btn export-md" id="exportMdBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          دانلود .md
+        </button>
+        <button class="export-btn export-pdf" id="exportPdfBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+          دانلود PDF
+        </button>
+      </div>
+    </div>
+    <div id="detailContent"></div>
+    <div class="related" id="relatedBox"></div>
+  </div>
+
+</div>
+
+<script>
+var SUMMARIES = [
+  {
+    id: "mri-sequences",
+    num: "۰۱",
+    title: "سکانس‌های MRI مغز",
+    cat: "imaging",
+    catLabel: "تصویربرداری عصبی",
+    accent: "var(--teal)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "مقایسه‌ی شش سکانس اصلی مغز — T1، T2، FLAIR، DWI، ADC و SWI — مبنای هر کدام، این‌که چه چیزی روشن یا تیره دیده می‌شود و کاربرد کلیدی‌اش در عمل.",
+    tags: ["T1", "T2", "FLAIR", "DWI", "ADC", "SWI"],
+    meta: "جدول مقایسه‌ای + نکته‌های امتحانی",
+    hasPearls: true,
+    keywords: "mri سکانس تی وان تی تو فلیر دیفیوژن سوسپتیبیلیتی مغز انفارکت آبسه گادولینیوم",
+    body:
+      '<h4>جدول مقایسه‌ی سکانس‌ها</h4>' +
+      '<div class="table-scroll"><table>' +
+      '<thead><tr><th>سکانس</th><th>مبنا</th><th>چه چیزی روشن / تیره</th><th>کاربرد کلیدی</th></tr></thead><tbody>' +
+      '<tr><td><span class="ltr">T1</span></td><td>آناتومی</td><td>چربی روشن، <span class="ltr">CSF</span> تیره</td><td>آناتومی پایه؛ با گادولینیوم، enhancement تومور / آبسه / عفونت را نشان می‌دهد</td></tr>' +
+      '<tr><td><span class="ltr">T2</span></td><td>مایع روشن</td><td>بیشتر پاتولوژی‌ها (ادم، تومور، انفارکت) روشن</td><td>ضایعات را پررنگ می‌کند؛ آناتومی کمتر از T1</td></tr>' +
+      '<tr><td><span class="ltr">FLAIR</span></td><td>مثل T2 ولی CSF سرکوب‌شده (تیره)</td><td>ضایعات نزدیک بطن و ادم روشن</td><td>ضایعات پری‌ونتریکولر (مثل MS) که در T2 زیر CSF گم می‌شوند</td></tr>' +
+      '<tr><td><span class="ltr">DWI</span></td><td>انتشار آب</td><td>انتشار محدود روشن</td><td>انفارکت حاد (از دقایق اول)؛ آبسه هم روشن می‌شود</td></tr>' +
+      '<tr><td><span class="ltr">ADC</span></td><td>نقشه‌ی ضریب انتشار</td><td>انتشار محدود تیره</td><td>تأیید restriction واقعی و تمایز از T2 shine-through</td></tr>' +
+      '<tr><td><span class="ltr">SWI</span></td><td>حساس به سوسپتیبیلیتی</td><td>محصولات خونی، میکروبلید، کلسیفیکاسیون و وریدها تیره</td><td>خونریزی، تروما، مالفورماسیون عروقی</td></tr>' +
+      '</tbody></table></div>' +
+      '<div class="pearls"><h5>نکته‌های امتحانی</h5><ul>' +
+      '<li><b>DWI روشن + ADC تیره</b> = انفارکت حاد؛ <b>DWI روشن + ADC روشن</b> = پدیده‌ی T2 shine-through (ضایعه‌ی قدیمی، نه حاد).</li>' +
+      '<li>FLAIR سکانس انتخابی برای MS و ضایعات مجاور بطن است.</li>' +
+      '<li>SWI حساس‌ترین سکانس برای میکروبلید و خونریزی است.</li>' +
+      '<li>T1 با گادولینیوم: ring enhancement آبسه در برابر enhancement تومور — در تمایز آبسه از تومور کمک می‌کند.</li>' +
+      '</ul></div>'
+  },
+  {
+    id: "mri-physics",
+    num: "۰۲",
+    title: "فیزیک MRI — از پروتون تا تصویر",
+    cat: "physics",
+    catLabel: "فیزیک تصویربرداری",
+    accent: "var(--sage)",
+    catBg: "var(--sage-soft)",
+    catFg: "var(--sage)",
+    excerpt: "زنجیره‌ی ساخته‌شدن تصویر MRI در پنج قدم: آهنربای ۱٫۵ تسلا، هم‌جهت‌شدن پروتون‌های هیدروژن، پالس ۶۳٫۸۷ مگاهرتز، پژواک‌ها و ساخته‌شدن تصویر خط‌به‌خط.",
+    tags: ["۱٫۵ تسلا", "پروتون هیدروژن", "۶۳٫۸۷ MHz", "پژواک"],
+    meta: "۵ مرحله‌ی پشت سر هم",
+    hasPearls: false,
+    keywords: "فیزیک ام ار ای آهنربا تسلا پروتون هیدروژن لارمور پالس رادیویی پژواک اکو میدان مغناطیسی زمین",
+    body:
+      '<div class="hook"><div class="big">۳۰٬۰۰۰×</div><p>میدان آهنربای ۱٫۵ تسلای MRI حدود <b>سی هزار برابر میدان مغناطیسی زمین</b> است — همین میدان قوی، نقطه‌ی شروع کل تصویر است.</p></div>' +
+      '<h4>پنج قدم تا تصویر</h4>' +
+      '<ol class="steps">' +
+      '<li><div class="step-n">۱</div><div><b>آهنربای اصلی — ۱٫۵ تسلا</b><span>میدان مغناطیسی ثابت و قوی دستگاه (B₀) که کل فرایند روی آن سوار است.</span></div></li>' +
+      '<li><div class="step-n">۲</div><div><b>هم‌جهت‌شدن پروتون‌ها</b><span>پروتون‌های هیدروژن بدن در راستای میدان قرار می‌گیرند و دور محور میدان می‌چرخند (حرکت تقدیمی / precession).</span></div></li>' +
+      '<li><div class="step-n">۳</div><div><b>پالس رادیویی — ۶۳٫۸۷ مگاهرتز</b><span>پالس RF دقیقاً در فرکانس لارمور پروتون در ۱٫۵ تسلا فرستاده می‌شود و پروتون‌ها را از تعادل خارج می‌کند (رزونانس).</span></div></li>' +
+      '<li><div class="step-n">۴</div><div><b>پژواک (Echo)</b><span>با قطع پالس، پروتون‌ها به حالت قبل برمی‌گردند و سیگنال پس می‌دهند؛ همین پژواک‌ها داده‌ی خام تصویرند.</span></div></li>' +
+      '<li><div class="step-n">۵</div><div><b>ساخته‌شدن تصویر، خط‌به‌خط</b><span>سیگنال‌ها با گرادیان‌های مغناطیسی مکان‌یابی می‌شوند و تصویر برش‌به‌برش و خط‌به‌خط ساخته می‌شود.</span></div></li>' +
+      '</ol>' +
+      '<h4>عددهایی که باید بماند</h4><ul>' +
+      '<li>قدرت میدان رایج بالینی: <b>۱٫۵ تسلا</b> (و ۳ تسلا در دستگاه‌های قوی‌تر).</li>' +
+      '<li>فرکانس لارمور هیدروژن در ۱٫۵ تسلا: <b>۶۳٫۸۷ مگاهرتز</b>.</li>' +
+      '<li>نسبت به زمین: میدان MRI حدود <b>۳۰٬۰۰۰ برابر</b> قوی‌تر است.</li>' +
+      '</ul>'
+  },
+  {
+    id: "ct-how-it-works",
+    num: "۰۳",
+    title: "CT چطور کار می‌کند؟",
+    cat: "physics",
+    catLabel: "فیزیک تصویربرداری",
+    accent: "var(--ochre)",
+    catBg: "var(--ochre-soft)",
+    catFg: "var(--ink)",
+    excerpt: "از ورود بیمار به گنتری تا تصویر نهایی در شش مرحله: چرخش ۳۶۰ درجه‌ی لوله‌ی اشعه‌ی ایکس، تضعیف متفاوت بافت‌ها، مقیاس هانسفیلد و پنجره‌های مغز، استخوان و خون.",
+    tags: ["گنتری", "هانسفیلد", "پنجره‌ی مغز", "پنجره‌ی استخوان"],
+    meta: "۶ مرحله‌ی پشت سر هم",
+    hasPearls: false,
+    keywords: "سی تی اسکن گنتری اشعه ایکس هانسفیلد پنجره مغز استخوان خون نوبل تضعیف بازسازی",
+    body:
+      '<div class="hook"><div class="big">۱ ← ۱۰۰۰</div><p><b>یک لوله‌ی اشعه‌ی ایکس، هزار عکس:</b> CT از چرخش یک منبع اشعه دور بدن، صدها تا هزار برش و تصویر می‌سازد.</p></div>' +
+      '<h4>شش مرحله</h4>' +
+      '<ol class="steps">' +
+      '<li><div class="step-n">۱</div><div><b>بیمار وارد گنتری می‌شود</b><span>بیمار روی تخت، داخل حلقه‌ی دستگاه (گنتری) قرار می‌گیرد.</span></div></li>' +
+      '<li><div class="step-n">۲</div><div><b>چرخش ۳۶۰ درجه</b><span>لوله‌ی اشعه‌ی ایکس یک دور کامل دور بیمار می‌چرخد و از همه‌ی زاویه‌ها اشعه می‌فرستد.</span></div></li>' +
+      '<li><div class="step-n">۳</div><div><b>تضعیف متفاوت بافت‌ها</b><span>هر بافت اشعه را به‌اندازه‌ی خودش کم می‌کند؛ استخوان بیشتر، هوا کمتر.</span></div></li>' +
+      '<li><div class="step-n">۴</div><div><b>مقیاس هانسفیلد</b><span>عدد هر بافت روی یک مقیاس ثابت: هوا ۱۰۰۰− تا استخوان ۱۰۰۰+ واحد هانسفیلد (HU).</span></div></li>' +
+      '<li><div class="step-n">۵</div><div><b>بازسازی برش</b><span>کامپیوتر هزار سایه و عدد تضعیف را به یک برش (slice) قابل دیدن تبدیل می‌کند.</span></div></li>' +
+      '<li><div class="step-n">۶</div><div><b>پنجره‌ها + نوبل ۱۹۷۹</b><span>با پنجره‌های مغز، استخوان و خون هر بافت در کنتراست خودش دیده می‌شود؛ جایزه‌ی نوبل ۱۹۷۹ برای هانسفیلد و کورمک، سازندگان CT.</span></div></li>' +
+      '</ol>' +
+      '<h4>مقیاس هانسفیلد — نقاط مرجع</h4><ul>' +
+      '<li>هوا: <b>۱۰۰۰− HU</b></li>' +
+      '<li>استخوان: تا <b>۱۰۰۰+ HU</b></li>' +
+      '<li>بین این دو سر طیف، بقیه‌ی بافت‌ها قرار می‌گیرند و پنجره‌بندی (windowing) مشخص می‌کند در هر نما کدام بازه پررنگ دیده شود.</li>' +
+      '</ul>'
+  },
+  {
+    id: "oe-gose",
+    num: "۰۴",
+    title: "مقیاس پیامد گلاسکو — نسخه‌ی توسعه‌یافته (GOSE)",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: مقیاس رتبه‌ای هشت‌سطحی پیامد عملکردی پس از TBI — جدول هشت دسته، حوزه‌های ارزیابی، نحوه‌ی نمره‌دهی، کاربرد در پژوهش و محدودیت‌ها.",
+    tags: ["GOSE", "GOS", "TBI", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۵ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "gose glasgow outcome scale extended tbi traumatic brain injury openevidence گلاسکو پیامد",
+    question: "Explain the Glasgow Outcome Scale-Extended (GOSE)",
+    sourceUrl: "https://www.openevidence.com/ask/fb789519-293c-4ea4-85a9-0e7d904b546f",
+    body: '<h4>تعریف</h4><p>GOSE یک مقیاس رتبه‌ای (ordinal) هشت‌سطحی برای سنجش پیامد عملکردی کلی پس از آسیب مغزی تروماتیک (TBI) است؛ از ۱ (مرگ) تا ۸ (بهبودی خوبِ بالا). نمره از طریق یک مصاحبه نیمه‌ساخت‌یافته تعیین می‌شود و تغییر عملکرد نسبت به پیش از آسیب را می‌سنجد. GOSE گسترش مقیاس پنج‌دسته‌ای گلاسکو (GOS) است که در آن ناتوانی شدید، ناتوانی متوسط و بهبودی خوب هر یک به دو سطح «پایین» و «بالا» تقسیم شده‌اند. این مقیاس پرکاربردترین پیامد اولیه در کارآزمایی‌های TBI است و تنها پیامدی است که در TBI Common Data Elements به‌عنوان «core» تعیین شده است.</p><h4>هشت دسته</h4><div class="table-scroll"><table><thead><tr><th>GOSE</th><th>دسته</th><th>معیار کلیدی تعریف‌کننده</th></tr></thead><tbody><tr><td>۱</td><td>مرگ</td><td>—</td></tr><tr><td>۲</td><td>حالت نباتی (Vegetative state)</td><td>هوشیار نیست</td></tr><tr><td>۳</td><td>ناتوانی شدیدِ پایین</td><td>هوشیار است ولی نمی‌تواند ۸ ساعت در خانه تنها بماند (به مراقب تمام‌وقت نیاز دارد)</td></tr><tr><td>۴</td><td>ناتوانی شدیدِ بالا</td><td>۸ ساعت را می‌تواند ولی ۲۴ ساعت را نه، یا نمی‌تواند مستقل خرید کند یا سفر کند</td></tr><tr><td>۵</td><td>ناتوانی متوسطِ پایین</td><td>مستقل است ولی نمی‌تواند کار/تحصیل کند، یا در فعالیت‌های اجتماعی و تفریحی شرکت نمی‌کند، یا مشکلات مداوم در روابط دارد</td></tr><tr><td>۶</td><td>ناتوانی متوسطِ بالا</td><td>کاهش ظرفیت کاری، یا شرکت بسیار کمتر در فعالیت‌های اجتماعی و تفریحی، یا مشکلات مکرر در روابط</td></tr><tr><td>۷</td><td>بهبودی خوبِ پایین</td><td>شرکت اجتماعی کمی کمتر، یا مشکلات گاه‌به‌گاه در روابط، یا علائمی که زندگی روزمره را تحت تأثیر قرار می‌دهد</td></tr><tr><td>۸</td><td>بهبودی خوبِ بالا</td><td>هیچ مشکل مرتبط با آسیب ندارد</td></tr></tbody></table></div><h4>حوزه‌های ارزیابی</h4><p>مصاحبه ساخت‌یافته هشت حوزه را پوشش می‌دهد: هوشیاری؛ استقلال در خانه؛ خرید؛ سفر؛ بازگشت به کار یا تحصیل؛ مشارکت اجتماعی و تفریحی؛ خانواده و دوستی‌ها؛ بازگشت به زندگی عادی (علائم مداوم).</p><h4>نحوه نمره‌دهی</h4><ul><li>فقط تغییر نسبت به baseline: مشکلی که پیش از آسیب وجود داشته شمرده نمی‌شود؛ فقط محدودیت‌های جدید یا تشدیدشده نمره می‌گیرند.</li><li>بدترین حوزه نمره را تعیین می‌کند: نمره کلی GOSE پایین‌ترین دسته‌ای است که در هر حوزه نشان داده شده؛ نمره حوزه‌ها با هم جمع نمی‌شوند.</li><li>درخت تصمیم سلسله‌مراتبی: ارزیاب از بقا و هوشیاری شروع می‌کند و از وابستگی به مشارکت و علائم پیش می‌رود.</li><li>پاسخ‌دهنده: بیمار یا proxy، حضوری یا تلفنی. پرسشنامه خودگزارشی یا proxy (GOSE-Q) هم وجود دارد که ۷ سطح دارد چون نمی‌تواند حالت نباتی را از ناتوانی شدید پایین جدا کند.</li><li>انتساب: GOSE را می‌توان برای همه اثرات آسیب از جمله آسیب‌های خارج‌جمجمه‌ای (GOSE-All) یا فقط برای خود آسیب مغزی (GOSE-TBI) نمره داد؛ مطالعه باید مشخص کند کدام را استفاده کرده است.</li></ul><h4>کاربرد در پژوهش</h4><ul><li>زمان‌بندی: ۶ ماه نقطه زمانی استاندارد پیامد است؛ ارزیابی در ۱۲ ماه و بعد هم رایج است.</li><li>نقاط برش دوتایی (dichotomization) در مطالعات متفاوت است: «مطلوب» (favorable) به‌طور کلاسیک ناتوانی متوسط یا بهتر (≥۵) است. در TRACK-TBI و RESCUEicp از ≥۴ استفاده شد؛ استدلال این بود که بیماری که بیش از ۸ ساعت می‌تواند در خانه تنها بماند استقلال قابل‌توجهی دارد و مراقب او همچنان می‌تواند تمام‌وقت کار کند. در TBI خفیف‌تر گاهی نمره ۸ (بهبودی کامل) به‌عنوان نقطه پایانی استفاده می‌شود.</li><li>روش‌های ordinal و sliding: دوتایی‌کردن اطلاعات را دور می‌ریزد؛ مدل‌های proportional odds و sliding dichotomy (که در آن «مطلوب» به پروگنوز پایه بستگی دارد، مثلاً از IMPACT) از نظر آماری کارآمدترند.</li></ul><h4>محدودیت‌ها</h4><ul><li>ارزیاب‌های باتجربه در مرزهای دسته‌ها اختلاف دارند: توافق بین آن‌ها حدود ۷۸٪ بود.</li><li>در بازه میانی درشت است: بیماران با نمره یکسان در سطوح ۳ تا ۷ می‌توانند در ناتوانی واقعی تفاوت زیادی داشته باشند؛ نمره‌دهی با item response theory درجه‌بندی بسیار ظریف‌تری می‌دهد.</li><li>در انتهای خفیف ضعیف است: آیتم‌های کمی اختلال خفیف را می‌سنجند، پس نقایص ظریف به‌خوبی اندازه‌گیری نمی‌شوند.</li><li>اختصاصیِ آسیب مغزی نیست: آسیب‌های ارتوپدی، بیماری روانی یا شرایط نامرتبط می‌توانند نمره را پایین بیاورند، مگر اینکه ارزیاب آن‌ها را با دقت جدا کند.</li></ul><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Central Curation of Glasgow Outcome Scale-Extended Data: Lessons Learned from TRACK-TBI. Journal of Neurotrauma. 2021. Boase K, Machamer J, Temkin NR, et al. Observational</li><li>Sliding Scoring of the Glasgow Outcome Scale-Extended as Primary Outcome in Traumatic Brain Injury Trials. Journal of Neurotrauma. 2020. Yeatts SD, Martin RH, Meurer W, et al.</li><li>A Manual for the Glasgow Outcome Scale-Extended Interview. Journal of Neurotrauma. 2021. Wilson L, Boase K, Nelson LD, et al.</li><li>Functional Outcomes Over the First Year After Moderate to Severe Traumatic Brain Injury in the Prospective, Longitudinal TRACK-TBI Study. JAMA Neurology. 2021. McCrea MA, Giacino JT, Barber J, et al. Observational Summary</li><li>The Feasibility of Telephone-Administered Cognitive Testing in Individuals 1 and 2 Years after Inpatient Rehabilitation for Traumatic Brain Injury. Journal of Neurotrauma. 2018. Dams-O\'Connor K, Sy KTL, Landau A, et al. Clinical Trial</li><li>Sensitivity of outcome instruments in a priori selected patient groups after traumatic brain injury: Results from the CENTER-TBI study. PloS One. 2022. von Steinbuechel N, Rauen K, Covic A, et al.</li><li>Clinical profile of patients with acute traumatic brain injury undergoing cranial surgery in the United States: report from the 18-centre TRACK-TBI cohort study. Lancet Regional Health. Americas. 2024. Yue JK, Kanter JH, Barber JK, et al.</li><li>Functional Recovery, Symptoms, and Quality of Life 1 to 5 Years After Traumatic Brain Injury: Findings From the TRACK-TBI Study. JAMA Network Open. 2023. Nelson LD, Temkin NR, Barber J, et al. Observational Summary</li><li>Improving the Precision of the Glasgow Outcome Scale-Extended Using Item Response Theory: A TRACK-TBI Study. Journal of Neurotrauma. 2022. Magnus BE, Balsis S, Giacino JT, et al.</li><li>Diagnosing the GOSE: Structural and Psychometric Properties Using Item Response Theory, a TRACK-TBI Pilot Study. Journal of Neurotrauma. 2019. Ranson J, Magnus BE, Temkin N, et al.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>GOSE در برابر GOSE-Pediatric Revision در کودکان</li><li>پیش‌بینی GOSE شش‌ماهه با مدل IMPACT</li><li>سیر GOSE دیررس پس از TBI متوسط تا شدید</li></ul>'
+  },
+  {
+    id: "oe-bcr",
+    num: "۰۵",
+    title: "رفلکس بولبوکاورنوزوس (BCR)",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: رفلکس چندسیناپسی ساکرال S2 تا S4 — آناتومی قوس رفلکس، تست بالینی در بالین، اندازه‌گیری الکتروفیزیولوژیک و تفسیر در آسیب طناب نخاعی.",
+    tags: ["BCR", "S2–S4", "Pudendal", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۵ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "bulbocavernosus reflex bcr sacral pudendal spinal shock openevidence رفلکس بولبوکاورنوزوس",
+    question: "What is the bulbocavernosus reflex and how is it measured?",
+    sourceUrl: "https://www.openevidence.com/ask/077f5499-6ba0-4985-879c-ab8ba626c099",
+    body: '<h4>تعریف</h4><p>رفلکس بولبوکاورنوزوس (BCR) یک رفلکس چندسیناپسی ساکرال است: تحریک گلانس پنیس یا کلیتوریس باعث انقباض عضله بولبوکاورنوزوس و/یا اسفنکتر خارجی آنال می‌شود. این رفلکس سالم بودن قوس رفلکسی S2 تا S4 را نشان می‌دهد؛ هم شاخ آوران و هم شاخ وابران آن در عصب پودندال سیر می‌کنند. می‌توان آن را در بالین بررسی کرد (درجه‌بندی ساده: موجود یا غایب) یا به‌صورت الکتروفیزیولوژیک با ثبت latency اندازه گرفت.</p><h4>آناتومی</h4><ul><li>شاخ آوران: عصب دورسال پنیس یا کلیتوریس (شاخه‌ای از پودندال) سیگنال را به کونوس مدولاریس در S2 تا S4 می‌برد.</li><li>رله مرکزی: سیگنال از هسته اونوف (Onuf\'s nucleus) می‌گذرد.</li><li>شاخ وابران: عصب پودندال/پرینه‌آل پاسخ را به عضله بولبوکاورنوزوس و اسفنکتر خارجی آنال می‌برد.</li><li>دو جزء دارد: پاسخ زودرس الیگوسیناپتیک (R1) و پاسخ دیررس پلی‌سیناپتیک (R2).</li></ul><h4>تست بالینی در بالین</h4><ul><li>وضعیت: سوپاین یا لیتوتومی (روش Bors).</li><li>محرک: فشار سریع گلانس پنیس یا کلیتوریس؛ کشیدن ملایم کاتتر فولیِ جاگذاری‌شده هم به‌عنوان محرک جایگزین کار می‌کند.</li><li>پاسخ: با انگشت دستکش‌دار در رکتوم، انقباض اسفنکتر آنال را حس کنید؛ یا انقباض بولبوکاورنوزوس را مشاهده یا لمس کنید.</li><li>درجه‌بندی: موجود یا غایب؛ مقیاس ۰ تا ۴+ که برای رفلکس‌های تاندونی عمقی استفاده می‌شود اینجا کاربرد ندارد.</li><li>گزینه کم‌ناراحت‌کننده‌تر: ضربه سوپراپوبیک هم می‌تواند رفلکس را برانگیزد.</li></ul><h4>اندازه‌گیری الکتروفیزیولوژیک</h4><ul><li>روش: شوک‌های الکتریکی منفرد به گلانس یا کلیتوریس وارد کنید؛ پاسخ را با الکترودهای EMG سوزنی هم‌مرکز (یا سطحی) در عضله بولبوکاورنوزوس یا اسفنکتر خارجی آنال ثبت کنید.</li><li>Latency: میانگین در مردان طبیعی حدود ۳۶ میلی‌ثانیه است؛ latency بالای ۴۵ میلی‌ثانیه یا عدم پاسخ به‌طور سنتی غیرطبیعی تلقی شده، ولی ارزش آن در تشخیص اختلال نعوظ نوروژنیک محل تردید است.</li><li>نام‌گذاری: به‌طور دقیق، این ثبت‌ها در مردان رفلکس peniloanal / penilobulbocavernosus و در زنان رفلکس clitoroanal نامیده می‌شوند.</li><li>مانیتورینگ حین عمل (مثلاً جراحی طناب نخاعی متصل یا تومور ساکرال): تنظیمات معمول قطارهای ۳ تا ۶ پالسی، هر یک ۵۰۰ میکروثانیه، با فاصله ۲ میلی‌ثانیه، با شدت حدود ۵ تا ۱۵ میلی‌آمپر است. مانیتورینگ عمدتاً به R1 متکی است چون R2 به‌راحتی با بیهوشی سرکوب می‌شود؛ عوامل فرّار سیگنال را تضعیف می‌کنند و بلوک نوروماسکولار آن را از بین می‌برد، پس بیهوشی وریدی کامل (TIVA) ترجیح داده می‌شود.</li></ul><h4>تفسیر</h4><ul><li>حساسیت: در افراد از نظر عصبی طبیعی، رفلکس به‌صورت بالینی در ۹۸٪ مردان و ۸۱٪ زنان قابل برانگیختن است؛ EMG آن را بیشتر می‌یابد: ۱۰۰٪ مردان و ۹۲٪ زنان.</li><li>BCR غایب: در مرد به ضایعه طناب ساکرال/کودا اکوینا اشاره دارد و در زن به‌شدت مطرح‌کننده آن است؛ BCR موجود یک ضایعه مهم را رد نمی‌کند.</li><li>آسیب طناب نخاعی (SCI):<ul><li>غیبت زودرس BCR مطرح‌کننده شوک نخاعی است.</li><li>BCR معمولاً اولین رفلکسی است که برمی‌گردد.</li><li>اگر برگردد در حالی که همه رفلکس‌های دیگر زیر سطح غایب مانده‌اند، آسیب کامل است.</li><li>حفظ رفلکس به تمایز ضایعه کونوس از ضایعه کودا اکوینا کمک می‌کند.</li><li>ارزش پیش‌آگهی آن در SCI حاد ضعیف است.</li></ul></li><li>ضایعات نورون حرکتی فوقانی بالای طناب ساکرال: رفلکس معمولاً موجود است و ممکن است بریسک باشد، با latency طبیعی.</li></ul><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Bulbocavernosus Reflex Has No Prognostic Features During the Acute Evaluation of Spinal Cord Injuries. Journal of Neurotrauma. 2023. Mansoor Ali D, Sivaganesan A, Neal CJ, et al. Review</li><li>Assessing the utility of bulbocavernosus reflex for predicting urological outcome in children with spinal dysraphism surgery. Child\'s Nervous System : ChNS : Official Journal of the International Society for Pediatric Neurosurgery. 2026. Saenz A, Jankovic I, Mann C, et al. Recent Observational</li><li>Spine Injury. American College of Surgeons. Guideline</li><li>Bulbocavernosus Reflex in Normal Men and in Patients With Neurogenic Bladder and/or Impotence. Journal of the Neurological Sciences. 1976. Ertekin C, Reel F.</li><li>Conception and implementation of an MRI‐compatible device to elicit the bulbocavernosus reflex for an open spinal cord study. Neurourology and Urodynamics. 2024. Hoffman KA, Mazeaud C, Salazar BH, et al.</li><li>Predictive value of intraoperative bulbocavernosus reflex monitoring for postoperative voiding dysfunction after lumbosacral spine surgery: a systematic review and meta-analysis. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2026. Alrasheed AS, Aljedani H, Nasraldin FE, et al. Recent Review</li><li>Neurophysiology in neurourology. Muscle &amp; Nerve. 2008. Roberts MM. Review</li><li>Bulbocavernosus Reflex: Its Validity as a Diagnostic Test of Neurogenic Impotence. The Journal of Urology. 1989. Lavoisier P, Proulx J, Courtois F, De Carufel F.</li><li>Intraoperative neuromonitoring and mapping during spinal cord untethering surgery; a single-centre paediatric neurosurgery unit experience. Child\'s Nervous System : ChNS : Official Journal of the International Society for Pediatric Neurosurgery. 2024. McDevitt WM, Afshari FT, Gallo P, et al.</li><li>The Bulbocavernosus Reflex in Urology: A Prospective Study of 299 Patients. The Journal of Urology. 1981. Blaivas JG, Zayed AA, Labib KB.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>رفلکس anal wink در برابر رفلکس بولبوکاورنوزوس</li><li>فازهای شوک نخاعی و بازگشت رفلکس‌ها</li><li>تست pudendal nerve terminal motor latency</li></ul>'
+  },
+  {
+    id: "oe-chole-splen",
+    num: "۰۶",
+    title: "کوله‌سیستکتومی + اسپلنکتومی: بیماری‌های توجیه‌کننده",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: کم‌خونی همولیتیک مزمن به‌عنوان توضیح یکپارچه‌ی ترکیب کوله‌سیستکتومی و اسپلنکتومی — محتمل‌ترین علل، ترکیب‌های دیگر و بررسی تکمیلی.",
+    tags: ["Hemolytic anemia", "Splenectomy", "Cholecystectomy", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۵ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "cholecystectomy splenectomy hemolytic anemia hereditary spherocytosis sickle thalassemia openevidence کوله سیستکتومی اسپلنکتومی همولیتیک",
+    question: "A patient has previously undergone cholecystectomy and splenectomy. What diseases could explain this combination? Answer briefly.",
+    sourceUrl: "https://www.openevidence.com/ask/0a1b6a41-ccdf-415d-ac94-62b2a2d4d446",
+    body: '<h4>توضیح یکپارچه</h4><p>کم‌خونی همولیتیک مزمن توضیح کلاسیکِ یکپارچه است: همولیز باعث اسپلنومگالی یا سکستراسیون طحالی می‌شود که می‌تواند به اسپلنکتومی بینجامد، و سنگ‌های رنگدانه‌ای سیاه ناشی از افزایش بیلی‌روبین غیرکونژوگه که می‌تواند به کوله‌سیستکتومی بینجامد. در یک مرور سیستماتیک روی اسپلنکتومی و کوله‌سیستکتومی هم‌زمان، شایع‌ترین اندیکاسیون‌ها این‌ها بودند: اسفروسیتوز ارثی (۳۸٫۹٪)، بیماری سلول داسی یا بتا-تالاسمی (۳۲٫۴٪)، سیروز با هایپراسپلنیسم (۱۷٫۶٪)، ITP (۷٫۴٪) و AIHA (۱٫۹٪).</p><h4>محتمل‌ترین‌ها</h4><ul><li>اسفروسیتوز ارثی: علت کلاسیک؛ اسپلنکتومی همولیز و تشکیل سنگ صفراوی را کاهش می‌دهد و وقتی سنگ صفراوی وجود دارد جراحی ترکیبی اغلب انجام می‌شود.</li><li>بیماری سلول داسی: سنگ‌های رنگدانه‌ای ایجاد می‌کند؛ اسپلنکتومی برای سکستراسیون طحالی یا هایپراسپلنیسم انجام می‌شود.</li><li>بتا-تالاسمی (ماژور/اینترمدیا): اسپلنکتومی برای هایپراسپلنیسم یا افزایش نیاز به ترانسفوزیون انجام می‌شود.</li><li>سایر کم‌خونی‌های همولیتیک مادرزادی: الیپتوسیتوز ارثی/پیروپویکیلوسیتوز، کمبود پیروات کیناز و هموگلوبین‌های ناپایدار.</li><li>کم‌خونی همولیتیک خودایمنی: اسپلنکتومی برای AIHA گرمِ مقاوم انجام می‌شود.</li></ul><h4>سایر ترکیب‌های قابل بررسی</h4><ul><li>سیروز با پورتال هایپرتنشن: هایپراسپلنیسم به‌علاوه سنگ صفراوی.</li><li>ITP: اسپلنکتومی برای بیماری مقاوم؛ سنگ‌های صفراوی تصادفی‌اند یا به دلایل دیگر ایجاد می‌شوند.</li><li>علل نامرتبط: اسپلنکتومی مرتبط با تروما، اسپلنکتومی حین پانکراتکتومی دیستال، یا آنوریسم شریان طحالی، به‌علاوه سنگ‌های کلسترولی شایع.</li><li>لنفوم/بدخیمی طحال: کمتر شایع است ولی نباید از قلم بیفتد.</li></ul><h4>بررسی تکمیلی برای روشن شدن علت</h4><p>CBC، اسمیر (اسفروسیت، سلول داسی، تارگت سل)، رتیکولوسیت، LDH، بیلی‌روبین، هاپتوگلوبین، DAT و الکتروفورز هموگلوبین. وقتی علت هنوز نامشخص است، EMA binding یا سنجش آنزیم PK مفید است. گزارش‌های عمل و پاتولوژی را در صورت موجود بودن بررسی کنید. مطمئن شوید بیمار از نظر واکسن‌های پس از اسپلنکتومی به‌روز است و می‌داند در تب باید سریع مراجعه کند.</p><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Concomitant Laparoscopic Splenectomy and Cholecystectomy: A Systematic Review of the Literature. Journal of Laparoendoscopic &amp; Advanced Surgical Techniques. Part A. 2020. Schizas D, Katsaros I, Karatza E, et al. SR</li><li>Guidelines for the diagnosis and management of hereditary spherocytosis. British Journal of Haematology. 2004. Bolton-Maggs PH, Stevens RF, Dodd NJ, et al. Review</li><li>Hereditary Spherocytosis. Lancet. 2008. Perrotta S, Gallagher PG, Mohandas N. Review Summary</li><li>Robotic Cholecystectomy for Recurrent Gallstone Pancreatitis in a Patient with Prior Distal Pancreatectomy and Splenectomy for Acinar Cell Carcinoma. Journal of Medical Insight. 2026. Charles C. Vining, MD, FACS, FSSO, Lawrence M. Knab, MD, FACS, FSSO, Rushin D. Brahmbhatt, MD, FACS</li><li>Guidelines for the diagnosis and management of hereditary spherocytosis – 2011 update. British Journal of Haematology. 2012. Bolton-Maggs PH, Langer JC, Iolascon A, et al. Review</li><li>Clinical Applications of Hemolytic Markers in the Differential Diagnosis and Management of Hemolytic Anemia. Disease Markers. 2016. Barcellini W, Fattizzo B. Review</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>برنامه واکسیناسیون پس از اسپلنکتومی</li><li>خطر ترومبوز پس از اسپلنکتومی در کم‌خونی همولیتیک</li><li>اسپلنکتومی جزئی در برابر کامل در اسفروسیتوز ارثی</li></ul>'
+  },
+  {
+    id: "oe-glibenclamide",
+    num: "۰۷",
+    title: "نوروپروتکشن گلیبن کلامید (Glibenclamide)",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: نوروپروتکشن با بلوک کانال SUR1–TRPM4 — ادم و مرگ سلولی کمتر، محافظت میکروواسکولار، اثرات ضدالتهابی و شواهد بالینی (CHARM).",
+    tags: ["Glibenclamide", "SUR1–TRPM4", "CHARM", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۵ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "glibenclamide glyburide neuroprotection sur1 trpm4 edema charm openevidence گلیبن کلامید نوروپروتکشن",
+    question: "By what mechanism is glibenclamide neuroprotective?",
+    sourceUrl: "https://www.openevidence.com/ask/0b94bef9-217e-4477-a635-a3a8f087d964",
+    body: '<h4>مکانیسم اصلی</h4><p>گلیبن کلامید عمدتاً با بلوک کانال SUR1–TRPM4 نوروپروتکتیو است. این کانال کاتیونی غیرانتخابی به‌طور طبیعی در مغز وجود ندارد؛ پس از آسیب حاد CNS، سلول‌های واحد نوروواسکولار آن را از نو می‌سازند. با بلوک آن، گلیبن کلامید ورود سدیم، ادم سیتوتوکسیک و یونی، مرگ انکوتیک سلول، تخریب مویرگی و خونریزی ثانویه را محدود می‌کند. اثرات ضدالتهابی آن در میکروگلیا — که بخشی از همین کانال و بخشی از کانال‌های K-ATP ناشی می‌شود — به این اثر اضافه می‌شود.</p><h4>۱. هدف فقط پس از آسیب ظاهر می‌شود</h4><p>پس از ایسکمی، HIF-1α بیان SUR1 را روشن می‌کند؛ در تروما و نوروالتهاب، NF-κB همین کار را می‌کند. سپس SUR1 با TRPM4 جفت می‌شود و کانال حاصل در نورون‌ها، آستروسیت‌ها، میکروگلیا، الیگودندروسیت‌ها و اندوتلیوم میکروواسکولار بیان می‌شود. چون کانال باید ترانسکریپت، اسمبل و به غشا منتقل شود، پیش از اثرگذاری بر انتقال آب تأخیر وجود دارد؛ همین تأخیر یک پنجره درمانی ایجاد می‌کند.</p><h4>۲. ادم و مرگ سلولی کمتر</h4><p>تخلیه ATP کانال SUR1–TRPM4 را باز می‌کند؛ ورود بی‌رویه سدیم سلول را دپلاریزه می‌کند و سلول متورم شده و با مرگ انکوتیک می‌میرد. در آستروسیت‌ها، کانال با آکواپورین-۴ کمپلکس می‌سازد؛ ورود سدیم باعث جابه‌جایی وابسته به کلسیم–کالمودولینِ AQP4 به غشای سلول می‌شود که ورود آب و تورم آستروسیت را به دنبال دارد. در اندوتلیوم مویرگی، بلوک کانال حرکت سدیم و آب از دیواره مویرگ را متوقف می‌کند و ادم یونی و وازوژنیک را محدود می‌کند.</p><h4>۳. محافظت میکروواسکولار و کاهش ترانسفورماسیون هموراژیک</h4><p>مرگ انکوتیک اندوتلیال به تکه‌تکه شدن مویرگ و سپس خونریزی تأخیری می‌انجامد؛ گلیبن کلامید جلوی این را می‌گیرد. در اندوتلیوم فعال، ترشح MMP-9 القاشده با tPA به SUR1–TRPM4 وابسته است؛ گلیبن کلامید MMP-9 و ترانسفورماسیون هموراژیک پس از ترومبولیز را در مدل‌های حیوانی کاهش می‌دهد.</p><h4>۴. اثرات ضدالتهابی</h4><ul><li>اینفلامازوم NLRP3: در میکروگلیا، ورود کلسیم با واسطه P2X7 کانال SUR1–TRPM4 را فعال می‌کند؛ کانال سپس سدیم وارد می‌کند که خروج پتاسیم را افزایش می‌دهد و NLRP3 را فعال می‌کند؛ گلیبن کلامید این زنجیره را می‌شکند. این اثر به اثر ضدادم آن وابسته نیست.</li><li>خروجی التهابی کمتر: گلیبن کلامید ترانسکریپشن iNOS و تولید پراکسی‌نیتریت را کاهش می‌دهد؛ سیگنالینگ TNF-α و NF-κB را هم پایین می‌آورد و در مدل‌های EAE تولید TNF، CCL2 و NOS2 توسط آستروسیت را کاهش می‌دهد.</li><li>فنوتیپ میکروگلیا: میکروگلیا را از مسیر TLR4/NF-κB به سمت فنوتیپ M2 می‌برد.</li><li>کانال‌های K-ATP: بلوک کانال‌های K-ATP میکروگلیا هم ممکن است نقش داشته باشد.</li></ul><h4>۵. اثرات ترمیمی احتمالی</h4><p>در مطالعات پیش‌بالینی، گلیبن کلامید به مهاجرت پیش‌سازهای عصبی به بافت آسیب‌دیده کمک کرد، نوروژنز کورتیکال را افزایش داد و آنژیوژنز را تقویت کرد.</p><h4>چرا دوزهای پایین در مغز جواب می‌دهند</h4><p>گلیبن کلامید SUR1 را در غلظت‌های نانومولار بلوک می‌کند. چون یک اسید ضعیف است، در بافت ایسکمیکِ اسیدی تجمع می‌یابد؛ این اجازه می‌دهد دوزها آن‌قدر پایین باشند که خطر هیپوگلیسمی کم شود. همه سولفونیل‌اوره‌ها SUR1–TRPM4 را به این شدت مهار نمی‌کنند.</p><h4>شواهد بالینی</h4><p>این فواید به‌طور مداوم در مدل‌های حیوانی استروک، SAH، TBI، آسیب طناب نخاعی، ایست قلبی و EAE نشان داده شده‌اند. کارآزمایی فاز ۳ CHARM گلیبن کلامید وریدی را در انفارکتوس همیسفریک بزرگ آزمود؛ پیامد عملکردی را بهبود نداد، ولی زود متوقف شد و کم‌توان بود. سیگنال‌های زیرگروه در آن کارآزمایی فقط فرضیه‌ساز هستند.</p><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Intravenous Glibenclamide for Cerebral Oedema After Large Hemispheric Stroke (CHARM): A Phase 3, Double-Blind, Placebo-Controlled, Randomised Trial. The Lancet. Neurology. 2024. Sheth KN, Albers GW, Saver JL, et al. RCT Summary</li><li>Sulfonylurea Receptor-Associated Channels: Involvement in Disease and Therapeutic Implications. Neurology. 2017. Benarroch EE. Review</li><li>Profile of Intravenous Glyburide for the Prevention of Cerebral Edema Following Large Hemispheric Infarction: Evidence to Date. Drug Design, Development and Therapy. 2018. King ZA, Sheth KN, Kimberly WT, Simard JM. Review</li><li>Glibenclamide Directly Prevents Neuroinflammation by Targeting SUR1-TRPM4-Mediated NLRP3 Inflammasome Activation in Microglia. Molecular Neurobiology. 2022. He Y, Chang Y, Peng Y, et al.</li><li>Advances in TRP channel drug discovery: from target validation to clinical studies. Nature Reviews. Drug Discovery. 2022. Koivisto AP, Belvisi MG, Gaudet R, Szallasi A. Review</li><li>A systematic review and meta-analysis on the efficacy of glibenclamide in animal models of intracerebral hemorrhage. PloS One. 2023. Kung TFC, Wilkinson CM, Liddle LJ, Colbourne F. SR</li><li>Sulfonylurea drugs for people with severe hemispheric ischemic stroke. Cochrane Database of Systematic Reviews. 2025. Linlin Fan, Jin Xu, Tao Wang, et al. SR</li><li>A Protective Role of Glibenclamide in Inflammation‐Associated Injury. Mediators of Inflammation. 2016. Zhang G, Lin X, Zhang S, et al. Review</li><li>Salutary effects of glibenclamide during the chronic phase of murine experimental autoimmune encephalomyelitis. Journal of Neuroinflammation. 2017. Gerzanich V, Makar TK, Guda PR, et al.</li><li>GLB Regulates Microglial M1/M2 Polarization After Cerebral Ischemic Injury via the TLR4 Signaling Pathway. Behavioural Brain Research. 2026. Shen G, Xu J, Chen J, et al. Recent</li><li>Impact of glibenclamide pretreatment on outcomes in acute ischemic stroke patients with type 2 diabetes: a retrospective case-control study. Scientific Reports. 2025. Xiao K, Tang J, Yang X, et al.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>گلیبن کلامید در گسترش کانتوژن در TBI</li><li>SUR1–TRPM4 در خونریزی ساب‌آراکنوئید و آسیب طناب نخاعی</li><li>نتایج midline shift و MMP-9 در کارآزمایی GAMES-RP</li></ul>'
+  },
+  {
+    id: "oe-read-mri",
+    num: "۰۸",
+    title: "نحوه‌ی خواندن MRI در نوروسرجری",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: خواندن MRI نوروسرجری در سه قدم — شناخت سکانس‌ها با جدول کامل، خواندن با ترتیب ثابت و کمپارتمان‌ها، الگوهای پرکاربرد، ستون فقرات و دام‌ها.",
+    tags: ["MRI", "Neurosurgery", "Sequences", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۵ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "read interpret mri neurosurgery sequences compartment enhancement glioma lymphoma abscess openevidence خواندن ام ار ای نوروسرجری",
+    question: "Teach me how to read and interpret MRI in neurosurgery.",
+    sourceUrl: "https://www.openevidence.com/ask/37226205-f83f-4620-995a-a329b2a01a6b",
+    body: '<h4>سه اصل</h4><p>خواندن MRI نوروسرجیکال به سه کار خلاصه می‌شود که هر بار به یک شکل انجام می‌شوند: بدانید هر سکانس چه چیزی نشان می‌دهد، دیده‌ها را با یک ترتیب ثابت توصیف کنید، و بعد به سؤالات جراحی پاسخ دهید (کجاست، چیست، چه چیزی در خطر است، قابل برداشتن است؟). پروتکل استاندارد مغز شامل T1 (ساژیتال یا حجمی سه‌بعدی)، T2، FLAIR و DWI است و SWI/GRE و T1 پس از گادولینیوم در صورت نیاز اضافه می‌شوند. پروتکل پایه تومور T1 سه‌بعدی قبل و بعد از کنتراست را اضافه می‌کند.</p><h4>قدم اول: هر سکانس چه چیزی نشان می‌دهد</h4><div class="table-scroll"><table><thead><tr><th>سکانس</th><th>روشن (هایپراینتنس)</th><th>تیره (هایپواینتنس)</th><th>کاربرد نوروسرجیکال</th></tr></thead><tbody><tr><td>T1 پیش از کنتراست</td><td>چربی، خون ساب‌حاد (مت‌هموگلوبین)، ملانین، پروتئین، گادولینیوم</td><td>CSF، ادم، بیشتر تومورها</td><td>آناتومی؛ همیشه با پس از کنتراست مقایسه شود تا روشنایی ذاتی T1 (خون) با enhancement اشتباه نشود</td></tr><tr><td>T1 پس از گادولینیوم</td><td>نواحی با شکستگی سد خونی–مغزی، دورا، شبکه کوروئید، وریدها</td><td>تومور بدون enhancement، نکروز</td><td>الگوی enhancement، هدف رزکسیون، میزان رزکسیون، ناویگیشن</td></tr><tr><td>T2</td><td>CSF، ادم، کیست‌ها، بیشتر تومورها</td><td>هموسیدرین، flow void، کلسیفیکاسیون، خون حاد/ساب‌حاد زودرس</td><td>محتوای مایع، flow void (AVM)، اعصاب کرانیال در سیسترن‌ها</td></tr><tr><td>FLAIR</td><td>ادم، گلیوز، تومور بدون enhancement؛ CSF سرکوب می‌شود</td><td>CSF</td><td>گستره گلیوم درجه پایین، ادم/انفیلتراسیون پری‌تومورال، SAH، مننژیت (FLAIR پس از کنتراست)</td></tr><tr><td>DWI + ADC</td><td>restriction واقعی = در DWI روشن و در ADC تیره</td><td>—</td><td>انفارکت حاد، آبسه، اپیدرموئید، تومور هایپرسلولار (لنفوم، مدولوبلاستوما، گلیوم درجه بالا)</td></tr><tr><td>SWI / GRE (T2*)</td><td>—</td><td>فرآورده‌های خون، کلسیم، آهن، وریدها (&quot;blooming&quot;)</td><td>میکروبلیید، کاورنوما، خونریزی داخل تومور، DAI، ترومبوز</td></tr><tr><td>پرفیوژن (DSC, rCBV)</td><td>rCBV بالا: تومور درجه بالا، عود</td><td>rCBV پایین: لنفوم، نکروز رادیاسیون</td><td>درجه‌بندی، عود در برابر اثر درمان، انتخاب هدف بیوپسی</td></tr><tr><td>fMRI / DTI</td><td>نقشه‌های فعال‌سازی / تراکت‌های ماده سفید</td><td>—</td><td>برنامه‌ریزی پیرامون کورتکس الوکوئنت و تراکت‌ها</td></tr></tbody></table></div><h4>تشخیص سریع سکانس‌ها</h4><ul><li>CSF در T1 تیره، در T2 روشن و در FLAIR تیره است.</li><li>چربی در T1 روشن است.</li><li>در سکانس‌های گادولینیوم، دورا، شبکه کوروئید و سینوس‌های وریدی روشن دیده می‌شوند.</li></ul><h4>قدم دوم: خواندن با ترتیب ثابت</h4><ul><li>مبانی را تأیید کنید: بیمار درست، تاریخ، اسکن‌های مقایسه‌ای، کدام سکانس‌ها انجام شده، کنتراست داده شده یا نه، و پلن‌ها.</li><li>ضایعه را بر اساس کمپارتمان تعیین کنید؛ این مهم‌ترین قدم است چون کمپارتمان دیفرانسیل را تعیین می‌کند:<ul><li>اکسترا-اکسیال: دم دورال، شکاف CSF، ماده خاکستری به داخل فشرده‌شده، قاعده دورال پهن؛ به مننژیوم، شوانوما، متاستاز فکر کنید.</li><li>اینترا-اکسیال: از پارانشیم منشأ می‌گیرد و ژیروس را گسترش می‌دهد؛ به گلیوم، متاستاز، لنفوم، آبسه فکر کنید.</li><li>اینتراونتیکولار، یا سلار/قاعده جمجمه.</li><li>ستون فقرات: اکسترادورال، اینترادورال-اکسترامدولاری، یا اینترامدولاری.</li></ul></li><li>ضایعه را توصیف کنید: تعداد (تکی یا متعدد)، اندازه (در صورت امکان حجمی)، حاشیه‌ها و سیگنال در هر سکانس.</li><li>Enhancement را مشخص کنید:<ul><li>enhancement رینگ با نکروز مرکزی مطرح‌کننده گلیوم درجه بالا یا متاستاز است.</li><li>enhancement هموژن مطرح‌کننده لنفوم یا مننژیوم است.</li><li>عدم enhancement معمول گلیوم درجه پایین است.</li></ul></li><li>DWI/ADC را بررسی کنید: ضایعه رینگ با restriction مرکزی مطرح‌کننده آبسه است؛ نکروز تومور معمولاً restrict نمی‌کند.</li><li>SWI را برای خونریزی، کلسیفیکاسیون یا کاورنوم «پاپ‌کورن» با ریم هموسیدرین بررسی کنید.</li><li>اثر توده‌ای را بسنجید: midline shift، محو سولسی و سیسترن‌های قاعده‌ای، هرنیاسیون ساب‌فالسین، آنکال یا تونسیلار، و هیدروسفالی (بطن به‌دام‌افتاده، سیگنال FLAIR ترانس‌اپاندیمال).</li><li>اطراف را نقشه‌برداری کنید: کورتکس الوکوئنت، تراکت کورتیکوسپاینال و سایر تراکت‌ها، سینوس‌های وریدی و وریدهای درناژ، شریان‌های درگیرشده توسط ضایعه، اعصاب کرانیال.</li><li>یک دیفرانسیل متناسب با سن، شرح‌حال و تصویربرداری بسازید و بعد طرح بریزید.</li></ul><h4>قدم سوم: الگوهای پرکاربرد</h4><ul><li>گلیوبلاستوما: enhancement ریم نامنظم، نکروز مرکزی، سیگنال FLAIR فراتر از حاشیه enhancement، اغلب خونریزی در SWI.</li><li>گلیوم درجه پایین: در T1 تیره، در T2/FLAIR روشن، معمولاً بدون enhancement؛ FLAIR گستره تومور را تعیین می‌کند.</li><li>لنفوم اولیه CNS: عمیق یا پری‌ونتیکولار، enhancement هموژن، restriction دیفیوژن مشخص، rCBV پایین؛ در صورت امکان پیش از بیوپسی از استروئید پرهیز کنید.</li><li>متاستازها: ضایعات متعدد در محل اتصال ماده خاکستری–سفید، با ادمی نامتناسب با اندازه ضایعه.</li><li>آبسه: ریم نازک و صاف که در سمت بطنی نازک‌تر است، restriction مرکزی؛ MRS ممکن است سوکسینات، استات و اسیدهای آمینه نشان دهد.</li><li>اپیدرموئید: در T2 و FLAIR مثل CSF است ولی در DWI restrict می‌کند؛ کیست آراکنوئید restrict نمی‌کند.</li><li>تومورهای خلفی‌حفره‌ای کودکان:<ul><li>آستروسیتوم پیلوسیتیک: کیست با ندول جداریِ enhancementدار.</li><li>اپاندیموما: از طریق فورامن‌های لوشکا و ماژندی به بیرون گسترش می‌یابد.</li><li>مدولوبلاستوما: خط وسط، منشأ از سقف بطن چهارم، restriction دیفیوژن.</li></ul></li></ul><h4>سن خونریزی در T1/T2 (سکانس مرسوم)</h4><div class="table-scroll"><table><thead><tr><th>مرحله</th><th>T1 / T2</th></tr></thead><tbody><tr><td>هایپراکوت</td><td>ایزو / روشن</td></tr><tr><td>حاد</td><td>ایزو / تیره</td></tr><tr><td>ساب‌حاد زودرس</td><td>روشن / تیره</td></tr><tr><td>ساب‌حاد دیررس</td><td>روشن / روشن</td></tr><tr><td>مزمن</td><td>تیره / تیره، با ریم هموسیدرین</td></tr></tbody></table></div><h4>ستون فقرات (همان رویکرد)</h4><p>در T1/T2 ساژیتال به‌علاوه T2 اکسیال این‌ها را بسنجید: الاینمنت؛ سیگنال دیسک در برابر سیگنال مغز استخوان (سکانس‌های سرکوب‌کننده چربی مثل STIR برای ادم، شکستگی یا عفونت)؛ درجه تنگی کانال و فورامن؛ سیگنال طناب (روشنایی T2 = میلوپاتی یا ادم)؛ enhancement (دیسکیت/آبسه اپیدورال، موقعیت تومور نسبت به دورا).</p><h4>دام‌ها</h4><ul><li>تغییرات پس از درمان: پسودوپروگرشن و نکروز رادیاسیون می‌توانند شبیه عود به نظر برسند؛ پرفیوژن کمک می‌کند (rCBV بالا به نفع تومور است) و PET اسید آمینه بیشتر کمک می‌کند.</li><li>اسکن‌های پس از عمل: ظرف حدود ۴۸ تا ۷۲ ساعت بگیرید، پیش از اینکه enhancement واکنشی ایجاد شود؛ با T1 پیش از کنتراست مقایسه کنید تا فرآورده‌های خون به‌عنوان تومور باقیمانده خوانده نشوند؛ از DWI برای جست‌وجوی ایسکمی اطراف حفره استفاده کنید.</li><li>آرتیفکت‌های ناشی از فلز، حرکت و سوسپتیبیلیتی نزدیک قاعده جمجمه و سینوس‌ها.</li><li>محدودیت تکنیک‌های پیشرفته: fMRI، DTI و پرفیوژن استاندارد نیستند و می‌توانند الوکوئنس یا گستره تومور را بیش‌ یا کم‌برآورد کنند؛ برای حمایت از تصمیم استفاده کنید، نه به‌عنوان پاسخ قطعی، و در جایی که مهم است با مپینگ حین عمل تأیید کنید.</li><li>Brain shift: پس از باز شدن دورا و تخلیه CSF، دقت نوروناویگیشن کم می‌شود.</li></ul><h4>چطور تمرین کنیم</h4><p>هر کیس را پیش از نگاه کردن به گزارش خودتان بخوانید؛ سکانس‌ها را کنار هم در یک سطح برش اسکرول کنید؛ به یک کمپارتمان و سه دیفرانسیل برتر متعهد شوید و بعد با نورورادیولوژی مرور کنید.</p><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Acr–Asnr–Spr Practice Parameter for the Performance and Interpretation of Magnetic Resonance Imaging (Mri) of the Brain. American College of Radiology (2024). 2023. Guideline Summary</li><li>Central nervous system complications after allogeneic haematopoietic cell transplantation: best practice recommendations from the EBMT practice harmonisation and guidelines committee on epidemiology, outcome and neuroimaging. Bone Marrow Transplantation. 2026. Schmidt-Hieber M, Velasco R, Penack O, et al. Recent Review</li><li>Conventional and advanced imaging throughout the cycle of care of gliomas. Neurosurgical Review. 2021. Reuter G, Moïse M, Roll W, et al. Review</li><li>Imaging of pediatric brain tumors: A COG Diagnostic Imaging Committee/SPR Oncology Committee/ASPNR White Paper. Pediatric Blood &amp; Cancer. 2023. Jaju A, Li Y, Dahmoush H, et al. Review</li><li>The evolving role of neurological imaging in neuro-oncology. Journal of Neuro-Oncology. 2014. Fontana EJ, Benzinger T, Cobbs C, Henson J, Fouke SJ. Review</li><li>Magnetic Resonance Imaging Physics in Brain Tumor Imaging: A Primer for Neurosurgeons. World Neurosurgery. 2025. Fares J, Wan Y, Li Y, et al. Recent Review</li><li>Technical principles in glioma surgery and preoperative considerations. Journal of Neuro-Oncology. 2016. Krivosheya D, Prabhu SS, Weinberg JS, Sawaya R. Review</li><li>Primary Brain Tumours in Adults. Lancet. 2023. van den Bent MJ, Geurts M, French PJ, et al. Review Summary</li><li>Patterns of abnormal magnetic susceptibility in the brain: an image-based review. Neuroradiology. 2025. Weger K, Carr C, Silvera VM, et al. Review</li><li>Advances of MR imaging in glioma: what the neurosurgeon needs to know. Acta Neurochirurgica. 2025. Falk Delgado A. Review</li><li>State-of-the-art imaging for glioma surgery. Neurosurgical Review. 2021. Verburg N, de Witt Hamer PC. Review</li><li>Glioblastoma and Other Primary Brain Malignancies in Adults: A Review. The Journal of the American Medical Association. 2023. Schaff LR, Mellinghoff IK. Review Summary</li><li>Advances in neuro-oncology imaging. Nature Reviews. Neurology. 2017. Langen KJ, Galldiks N, Hattingen E, Shah NJ. Review</li><li>Clinical Reasoning: A 60-Year-Old Man With Rapidly Progressive Left Hemibody Weakness and Vision Loss. Neurology. 2025. Rock M, Shipley SC, Little JN, Berger JR, Xu DJ. Case Summary</li><li>Neuroimaging of pediatric infratentorial tumors and the value of diffusion-weighted imaging (DWI) in determining tumor grade. Acta Radiologica. 2021. Sathyakumar K, Mani S, Pathak GH, et al.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>زمان‌بندی MRI پس از عمل و ارزیابی میزان رزکسیون</li><li>تفسیر MRI ستون فقرات برای تصمیم‌گیری نوروسرجیکال</li><li>تراکتوگرافی DTI در برنامه‌ریزی جراحی گلیوما</li></ul>'
+  },
+  {
+    id: "pcoa-atlas-herniation",
+    num: "۰۹",
+    title: "تکنیک هرنیاسیون با استنت اطلس برای آنوریسم گردن‌پهن PCoA با PCA جنینی (fPCA)",
+    cat: "endovascular",
+    catLabel: "آنوریسم و اندوواسکولار",
+    accent: "var(--ochre)",
+    catBg: "var(--ochre-soft)",
+    catFg: "var(--ink)",
+    excerpt: "خلاصه‌ی مقاله‌ی Frontiers in Neurology (۲۰۲۶): تکنیک تک‌استنته‌ی هرنیاسیون Neuroform Atlas برای آنوریسم گردن‌پهن PCoA همراه fPCA — سایزینگ، نتایج ۱۹ بیمار و مقایسه با Y-stenting، فلو دایورتر و WEB.",
+    tags: ["PCoA", "fPCA", "Neuroform Atlas", "آنوریسم گردن‌پهن"],
+    meta: "Frontiers in Neurology · ۱۱ نوامبر ۲۰۲۶",
+    hasPearls: true,
+    keywords: "pcoa aneurysm fetal pca fpca atlas stent herniation neuroform wide neck endovascular posterior communicating artery آنوریسم استنت اطلس هرنیاسیون فتق گردن پهن شریان ارتباطی خلفی جنینی",
+    sourceUrl: "https://doi.org/10.3389/fneur.2026.1902665",
+    sourceLabel: "Frontiers in Neurology",
+    sourceDate: "۱۱ نوامبر ۲۰۲۶ — 11 November 2026 · DOI: 10.3389/fneur.2026.1902665",
+    sourceLinkText: "مشاهده‌ی مقاله (DOI) ↗",
+    body:
+      '<div class="hook"><div class="big">۲۵٪</div><p>آنوریسم‌های <span class="ltr">PCoA</span> حدود <b>۲۵٪ همه‌ی آنوریسم‌های داخل جمجمه‌ای</b> را تشکیل می‌دهند و ریسک پارگی بالایی دارند — ترکیب گردن‌پهن با <span class="ltr">fPCA</span> چالش اصلی درمان اندوواسکولار است.</p></div>' +
+      '<h4>مشکل بالینی</h4>' +
+      '<p>آنوریسم <span class="ltr">PCoA</span> (شریان ارتباطی خلفی) حدود ۲۵٪ همه‌ی آنوریسم‌های داخل جمجمه‌ای است و ریسک پارگی بالایی دارد. وقتی گردن‌پهن باشد و همراه با <span class="ltr">fPCA</span> باشد، کار دشوار می‌شود:</p>' +
+      '<ul>' +
+      '<li><b>گردن‌پهن:</b> گردن ≥ ۴ میلی‌متر، نسبت گنبد به گردن &lt; ۲.</li>' +
+      '<li><b><span class="ltr">fPCA</span> (شریان مغزی خلفی جنینی):</b> سگمان <span class="ltr">P1</span> غایب یا هیپوپلاستیک است و <span class="ltr">PCA</span> عملاً از <span class="ltr">ICA</span> تغذیه می‌شود.</li>' +
+      '<li>آنوریسم هم <span class="ltr">ICA</span> و هم <span class="ltr">PCoA</span> را درگیر می‌کند و باید هر دو شریان باز بمانند، چون بستن <span class="ltr">PCoA</span> یعنی از دست رفتن کل قلمرو خلفی.</li>' +
+      '<li>فلو دایورتر هم در این آناتومی خوب جواب نمی‌دهد.</li>' +
+      '</ul>' +
+      '<h4>تکنیک هرنیاسیون — ایده و ترتیب کار</h4>' +
+      '<p>استنت <span class="ltr">Neuroform Atlas</span> طراحی هیبریدی دارد: بدنه‌ی <span class="ltr">open-cell</span> و بخش پروگزیمال <span class="ltr">closed-cell</span>. ایده این است که استنت را کمی بزرگ‌تر از رگ مادر انتخاب می‌کنند و بخشی از آن را عمداً به داخل گردن آنوریسم «فتق» (herniation) می‌دهند — گنبدی که دهانه‌ی <span class="ltr">PCoA</span> را می‌پوشاند و محافظت می‌کند، در حالی که کویل‌گذاری از داخل ساک ادامه پیدا می‌کند.</p>' +
+      '<ol class="steps">' +
+      '<li><div class="step-n">۱</div><div><b>استنت نیمه‌باز می‌شود</b><span>استنت تا حدی باز می‌شود که گردن آنوریسم را بپوشاند و هرنیاسیون به داخل گردن شکل بگیرد.</span></div></li>' +
+      '<li><div class="step-n">۲</div><div><b>کویل‌گذاری از داخل ساک</b><span>کویل‌ها از داخل ساک آنوریسم گذاشته می‌شوند، در حالی که گنبد استنت دهانه‌ی PCoA را محافظت می‌کند.</span></div></li>' +
+      '<li><div class="step-n">۳</div><div><b>بازکردن کامل استنت</b><span>پس از کویل‌گذاری، استنت کامل باز می‌شود. گاهی هم اول استنت کامل باز می‌شود و میکروکاتتر از بین سلول‌های استنت رد می‌شود — تکنیک <span class="ltr">trans-cell</span>.</span></div></li>' +
+      '</ol>' +
+      '<h4>سایزینگ و کنترااندیکاسیون</h4>' +
+      '<p>قطر استنت بر اساس <b>فاصله‌ی لبه‌ی فوقانی مبدأ PCoA تا دیواره‌ی مقابل ICA</b> انتخاب می‌شود، نه قطر رگ مادر. بزرگ‌ترین سایز اطلس ۴٫۵ میلی‌متر است که تا ۴٫۹ میلی‌متر باز می‌شود.</p>' +
+      '<div class="pearls"><h5>قاعده‌ی سایزینگ</h5><ul>' +
+      '<li>اگر فاصله‌ی لبه‌ی فوقانی مبدأ <span class="ltr">PCoA</span> تا دیواره‌ی مقابل <span class="ltr">ICA</span> بیش از <b>۴٫۹ میلی‌متر</b> باشد، این تکنیک <b>کنترااندیکاسیون</b> دارد و باید سراغ <span class="ltr">Y-stenting</span> یا فلو دایورتر رفت.</li>' +
+      '</ul></div>' +
+      '<h4>مطالعه</h4>' +
+      '<p>مطالعه <b>رتروسپکتیو، تک‌مرکزه</b> در <span class="ltr">Jingmen Central Hospital</span> چین، از ۲۰۲۲ تا ۲۰۲۴، روی <b>۱۹ بیمار</b> با میانگین سنی <b>۶۲ سال</b> انجام شد:</p>' +
+      '<ul>' +
+      '<li><b>۱۲ نفر</b> با <span class="ltr">SAH</span> (راپچر شده)</li>' +
+      '<li><b>۵ نفر</b> اتفاقی (incidental)</li>' +
+      '<li><b>۲ نفر</b> با فلج عصب سوم</li>' +
+      '</ul>' +
+      '<h4>نتایج</h4>' +
+      '<div class="table-scroll"><table>' +
+      '<thead><tr><th>پیامد</th><th>نتیجه</th></tr></thead><tbody>' +
+      '<tr><td>موفقیت تکنیکی</td><td><b>۱۰۰٪</b>، بدون عارضه‌ی حین عمل</td></tr>' +
+      '<tr><td>بلافاصله بعد از عمل</td><td>انسداد کامل (<span class="ltr">Raymond I</span>) در <b>۱۳ نفر (۶۸٫۴٪)</b></td></tr>' +
+      '<tr><td>پیگیری آنژیوگرافی</td><td><b>۱۵ نفر</b>، میانه‌ی پیگیری <b>۷ ماه</b>: انسداد کامل در <b>۱۲ نفر (۸۰٪)</b>، بدون هیچ عودی</td></tr>' +
+      '<tr><td>بازماندن عروق</td><td><span class="ltr">PCoA</span> در همه باز ماند و هیچ <span class="ltr">in-stent restenosis</span> دیده نشد</td></tr>' +
+      '<tr><td>پیامد بالینی</td><td>هر <b>۱۸ بازمانده</b> در پیگیری نهایی <span class="ltr">mRS</span> صفر داشتند</td></tr>' +
+      '</tbody></table></div>' +
+      '<h4>عوارض</h4>' +
+      '<ul>' +
+      '<li><b>یک ترومبوز تأخیری:</b> ۷ ساعت بعد از عمل، با انفارکت‌های کورتیکال پراکنده در قلمرو <span class="ltr">MCA</span> دیستال، احتمالاً ناشی از میکروآمبولی — <span class="ltr">mRS</span> ترخیص ۳.</li>' +
+      '<li><b>یک مرگ در روز سوم</b> به‌علت نارسایی چندارگانی؛ بیمار در کما مانده بود و مرگ مستقیماً مربوط به پروسیجر نبود.</li>' +
+      '<li>هر دو عارضه در گروه <b>راپچر شده</b> بودند، نه آنراپچر.</li>' +
+      '</ul>' +
+      '<h4>چرا این نتیجه مهم است — مقایسه با گزینه‌های دیگر</h4>' +
+      '<div class="table-scroll"><table>' +
+      '<thead><tr><th>روش</th><th>محدودیت / نتیجه</th></tr></thead><tbody>' +
+      '<tr><td><span class="ltr">Y</span> و <span class="ltr">λ</span> (دو استنته)</td><td>پیچیده‌اند و ترومبوآمبولی تا <b>۱۱٪</b> گزارش شده است</td></tr>' +
+      '<tr><td>فلو دایورتر <span class="ltr">Pipeline</span> در <span class="ltr">fPCA</span></td><td>فقط <b>۱ از ۹</b> انسداد کامل؛ مطالعه‌ی <span class="ltr">Rinaldo</span>: <b>۴۳٫۷٪</b> در مقابل <b>۸۱٫۸٪</b> بدون <span class="ltr">fPCA</span></td></tr>' +
+      '<tr><td><span class="ltr">WEB</span></td><td><b>۵۴٪</b> انسداد کامل</td></tr>' +
+      '<tr><td>هرنیاسیون اطلس (تک‌استنته)</td><td><b>۸۰٪</b> انسداد کامل در پیگیری — با یک استنت تنها، نتیجه‌ی خوبی است</td></tr>' +
+      '</tbody></table></div>' +
+      '<h4>محدودیت‌ها (به گفته‌ی خود مقاله)</h4>' +
+      '<ul>' +
+      '<li>نمونه‌ی کوچک (۱۹ نفر)، رتروسپکتیو و تک‌مرکزه</li>' +
+      '<li>پیگیری کوتاه (میانه ۷ ماه)</li>' +
+      '<li>مخلوط راپچر / آنراپچر در یک کوهورت</li>' +
+      '<li>استنت اطلس غیرقابل بازیابی است و روی آنژیوگرافی نامرئی است</li>' +
+      '<li>برای آنوریسم‌های روی خمیدگی داخلی مناسب نیست، چون ریسک بیرون‌زدگی کویل بالا می‌رود</li>' +
+      '</ul>' +
+      '<div class="pearls"><h5>نکته‌های کلیدی</h5><ul>' +
+      '<li>سایزینگ اطلس در این تکنیک بر اساس فاصله‌ی مبدأ <span class="ltr">PCoA</span> تا دیواره‌ی مقابل <span class="ltr">ICA</span> است، نه قطر رگ مادر؛ سقف تکنیک ۴٫۹ میلی‌متر است.</li>' +
+      '<li>حفظ بازماندن هم‌زمان <span class="ltr">ICA</span> و <span class="ltr">PCoA</span> در حضور <span class="ltr">fPCA</span> الزامی است — بستن <span class="ltr">PCoA</span> یعنی از دست رفتن کل قلمرو خلفی.</li>' +
+      '<li>انسداد کامل ۸۰٪ در پیگیری (۱۲ از ۱۵) با یک استنت تنها، در برابر ۵۴٪ برای <span class="ltr">WEB</span> و ۴۳٫۷٪ برای فلو دایورتر در <span class="ltr">fPCA</span>.</li>' +
+      '</ul></div>'
+  },
+  {
+    id: "oe-dai",
+    num: "۱۰",
+    title: "آسیب آکسونی منتشر (DAI)",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: آسیب آکسونی منتشر — پاتوفیزیولوژی و آکسوتومی ثانویه، درجه‌بندی Adams/Gentry، تصویربرداری SWI/DWI، تظاهر بالینی، پروگنوز و مدیریت طبق مراقبت استاندارد TBI شدید.",
+    tags: ["DAI", "TBI", "SWI", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۶ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "diffuse axonal injury dai traumatic axonal injury tai adams gentry swi dwi microbleed openevidence آسیب آکسونی منتشر",
+    question: "What is diffuse axonal injury (DAI)?",
+    sourceUrl: "https://www.openevidence.com/ask/f9df2dad-7920-4776-8eb5-2e2b47652fe5",
+    sourceDate: "۱۶ نوامبر ۲۰۲۶ — 16 November 2026",
+    body: '<h4>تعریف</h4><p>آسیب آکسونی منتشر (DAI) یک آسیب مغزی تروماتیک اولیه است که بر اثر نیروهای چرخشی (زاویه‌ای) شتاب–کاهش شتاب ایجاد می‌شود؛ این نیروها آکسون‌ها و عروق کوچک مجاور را در محل اتصال ماده خاکستری–سفید، جسم پینه‌ای (corpus callosum) و ساقه مغز می‌کشند. تصویر کلاسیک: کما نامتناسب با CT تقریباً طبیعی. MRI با SWI/GRE به‌علاوه DWI روش تشخیصی است. درجه‌بندی با طرح Adams/Gentry (درجات ۱ تا ۳) انجام می‌شود و درگیری ساقه مغز بدترین پروگنوز را دارد. درمان اختصاصی برای DAI وجود ندارد؛ مدیریت طبق مراقبت استاندارد TBI شدید برای پیشگیری از آسیب ثانویه است و سپس توانبخشی.</p><h4>پاتوفیزیولوژی</h4><ul><li>مکانیسم: نیروهای اینرسیال پرانرژی، معمولاً تصادفات وسایل نقلیه، سقوط یا ضرب‌وشتم؛ بافت‌هایی با چگالی متفاوت با سرعت‌های متفاوت شتاب می‌گیرند و آکسون‌ها کشیده می‌شوند.</li><li>آکسوتومی اولیه غیرشایع است؛ کشش عمدتاً سیتواسکلتون و انتقال آکسونی را مختل می‌کند؛ مواد منتقل‌شده به‌صورت تورم‌های آکسونی (&quot;retraction bulbs&quot;) تجمع می‌یابند و در عرض ساعت‌ها تا روزها می‌تواند به آکسوتومی ثانویه پیشرفت کند یا آکسون بهبود یابد.</li><li>آبشارهای ثانویه: ورود کلسیم، فعال‌سازی کالپین، نارسایی میتوکندری، اکسیتوتوکسیسیته گلوتامات، التهاب و آپوپتوز؛ این یک پنجره درمانی احتمالی می‌دهد، ولی هنوز هیچ نوروپروتکتانی در کارآزمایی‌های بالینی موفق نبوده است.</li><li>جزء عروقی: مویرگ‌های کنار آکسون‌ها پاره می‌شوند و میکروهموراژهای پتش‌یال (میکروبلییدهای تروماتیک) ایجاد می‌کنند؛ با این حال حدود ۸۰٪ آسیب‌های آکسونی غیرهموراژیک‌اند، پس میکروبلییدها بار کلی را کمتر نشان می‌دهند.</li><li>سیر مزمن: از دست رفتن پیش‌رونده ماده سفید و قطع ارتباط شبکه‌های مغزی که ممکن است در نورودژنراسیون بعدی نقش داشته باشد.</li></ul><h4>درجه‌بندی</h4><div class="table-scroll"><table><thead><tr><th>سیستم</th><th>درجه/مرحله</th><th>محل ضایعه</th></tr></thead><tbody><tr><td>Adams (هیستوپاتولوژیک، ۱۹۸۹)، تطبیق‌یافته با MRI توسط Gentry</td><td>۱</td><td>ماده سفید همیسفریک، به‌ویژه محل اتصال ماده خاکستری–سفید؛ ممکن است مخچه را هم شامل شود</td></tr><tr><td></td><td>۲</td><td>درجه ۱ به‌علاوه ضایعه فوکال در جسم پینه‌ای (اغلب اسپلنیوم)</td></tr><tr><td></td><td>۳</td><td>درجات ۱–۲ به‌علاوه ضایعه در ساقه مغز روستral دورسولترال</td></tr><tr><td>درجه‌بندی گسترش‌یافته MRI ابوحمده (Abu Hamdeh)</td><td>IV</td><td>ماده سیاه (substantia nigra) یا تگمنتوم مزانسفالیک؛ به‌طور مستقل پیش‌بینی‌کننده پیامد بد است</td></tr><tr><td>NIH/NINDS imaging common data elements</td><td>TAI در برابر DAI</td><td>TAI = ۱ تا ۳ فوکوس؛ DAI = ۴ فوکوس یا بیشتر در بیش از یک لوب یا ناحیه</td></tr></tbody></table></div><p>نکات تکمیلی پروگنوستیک: ضایعات دوطرفه ساقه مغز بدتر از یک‌طرفه‌اند. ابتکار ۲۰۲۴ NINDS اکنون این ضایعات را «آسیب آکسونی و/یا میکروواسکولار تروماتیک» می‌نامد. طرح Adams هرگز به‌طور رسمی برای MRI اعتبارسنجی نشده است.</p><h4>تصویربرداری</h4><ul><li>CT (خط اول در فاز حاد) حساس نیست؛ ممکن است طبیعی باشد یا فقط چند هموراژ هایپردنس نقطه‌ای در محل اتصال ماده خاکستری–سفید، جسم پینه‌ای یا ساقه مغز به‌علاوه تورم منتشر نشان دهد. خونریزی داخل بطنی در CT اولیه نشانه DAI عمیق‌تر (مرحله ۲–۳) است و باید MRI را برانگیزد.</li><li>SWI/T2*-GRE حساس‌ترین روش برای یافتن میکروبلییدها است که به‌صورت هایپواینتنسیتی‌های نقطه‌ای دیده می‌شوند؛ SWI به‌وضوح حساس‌تر از GRE و CT است، هرچند می‌تواند اندازه ضایعه را اغراق کند؛ میکروبلییدها ماه‌ها تا سال‌ها پس از آسیب همچنان دیده می‌شوند.</li><li>DWI در ضایعات غیرهموراژیک در ۲۴ ساعت اول restriction نشان می‌دهد، اغلب پیش از ظاهر شدن تغییرات FLAIR؛ restriction (ادم سیتوتوکسیک)، به‌ویژه در جسم پینه‌ای، به معنای آسیب شدیدتر است.</li><li>FLAIR/T2: فوکوس‌های هایپراینتنس غیرهموراژیک؛ این‌ها با گذر زمان محو می‌شوند، پس MRI زودرس (در عرض چند روز) بهترین بازده را دارد.</li><li>تکنیک‌های پیشرفته (DTI، MRS، MRI چندبعدی) آسیب ریزساختاری ماده سفید را که در سکانس‌های استاندارد طبیعی به نظر می‌رسد، نشان می‌دهند؛ عمدتاً ابزار پژوهشی‌اند و کاربرد پروگنوستیک آن‌ها در بیماران منفرد هنوز تثبیت نشده است.</li></ul><h4>تظاهر بالینی</h4><ul><li>از دست رفتن فوری هوشیاری در زمان آسیب، بدون فاصله روشن (lucid interval)؛ شدت از گیجی گذرا (TBI خفیف) تا کمای طولانی متغیر است؛ DAI در حدود ۷۲٪ TBI متوسط تا شدید و تقریباً در همه TBIهای کشنده یافت می‌شود.</li><li>نقص عصبی نامتناسب با CT سرنخ اصلی بالینی است.</li><li>DAI شدید یا ساقه مغز: کمای طولانی، دیس‌رگولاسیون اتونومیک (هیپراکتیویتی سمپاتیک پاروکسیسمال)، پوسچرینگ و مردمک‌های غیرطبیعی؛ این بیماران ممکن است به اختلال هوشیاری بروند.</li><li>در بازماندگان: نقص در توجه، سرعت پردازش، عملکرد اجرایی و حافظه، به‌علاوه تغییر رفتاری و سندرم‌های قطع ارتباط؛ آسیب کالوزال ارتباط بین دو نیمکره را مختل می‌کند.</li><li>DAI خفیف یا TAI پس از TBI خفیف با CT طبیعی هم پیامد ۶ماهه بدتری را پیش‌بینی می‌کند.</li></ul><h4>پروگنوز</h4><ul><li>پیامدها بسیار متغیرند و بهتر از آن چیزی‌اند که اغلب فرض می‌شود؛ در کوهورت ۱۸۵ بیمار با پیگیری میانه ۵۴ ماه، ۵۱٪ به GOSE مطلوب (۶–۸) رسیدند، از جمله برخی با DAI درجه ۳، و ۶۲٪ کیفیت زندگی خوب گزارش کردند.</li><li>پیش‌بینی‌کننده‌های مستقل عملکرد: سن، واکنش مردمک‌ها، هموگلوبین، درجه DAI و بازگشت هوشیاری در عرض ۷ روز.</li><li>محل بیشترین اهمیت را دارد؛ ضایعات ساقه مغز ثابت‌ترین پیش‌بینی‌کننده MRI هستند؛ ضایعات ماده سیاه یا تگمنتوم مزانسفالیک و ماده خاکستری عمقی (تالاموس، گانگلیون‌های قاعده‌ای) پیامد بد را پیش‌بینی می‌کنند؛ ضایعات ژنو جسم پینه‌ای با ناتوانی پایدار مرتبط دانسته شده‌اند.</li><li>درجه ۳ به‌طور مداوم با پیامد بد مرتبط است؛ نتایج درجات ۱ و ۲ ناسازگارند، پس درجه به‌تنهایی نباید پروگنوز فردی یا تصمیم به قطع مراقبت را هدایت کند.</li><li>مدل‌های استاندارد (IMPACT، CRASH) یافته‌های MRI را شامل نمی‌شوند؛ بیومارکرهای سرمی مثل روند NSE در دست بررسی‌اند.</li></ul><h4>مدیریت</h4><ul><li>مراقبت حاد: طبق گایدلاین TBI شدید Brain Trauma Foundation؛ یعنی کنترل راه هوایی، پرهیز از هیپوکسی و هیپوتانسیون، مدیریت ICP و CPP در صورت اندیکاسیون، نورموترمی، نورموناترمی، یوگلیسمی، پروفیلاکسی تشنج در دوره زودرس، پروفیلاکسی VTE و تغذیه زودرس؛ به دنبال ضایعه توده‌ای جراحیِ همراه باشید و آن را تخلیه کنید.</li><li>عوامل اختصاصی DAI یا نوروپروتکتیو: هیچ‌کدام ثابت نشده‌اند؛ در TBI از کورتیکواستروئید پرهیز کنید، چون CRASH افزایش مرگ‌ومیر را نشان داد.</li><li>اختلالات هوشیاری: آمانتادین (معمولاً ۱۰۰ تا ۲۰۰ میلی‌گرم دو بار در روز) وقتی ۴ تا ۱۶ هفته پس از آسیب شروع شود، بهبودی عملکردی را سرعت می‌بخشد (بر اساس RCT جیاسینو روی ۱۸۴ بیمار).</li><li>هیپراکتیویتی سمپاتیک پاروکسیسمال: درمان با پروپرانولول، گاباپنتین، اپیوئیدها و/یا کلونیدین/دکسمدتومیدین.</li><li>توانبخشی: توانبخشی بستری چندرشته‌ای زودرس و سپس توانبخشی شناختی و نوروسایکولوژیک؛ غربالگری هیپوپیتوئیتاریسم پس از تروما، اختلالات خلقی و اختلال خواب.</li><li>درازمدت: مشاوره پروگنوستیک باید در نظر بگیرد که بهبودی می‌تواند ماه‌ها تا سال‌ها ادامه یابد.</li></ul><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Neuroimaging Characterization of Acute Traumatic Brain Injury with Focus on Frontline Clinicians: Recommendations from the 2024 National Institute of Neurological Disorders and Stroke Traumatic Brain Injury Classification and Nomenclature Initiative Imaging Working Group. Journal of Neurotrauma. 2025. Mac Donald CL, Yuh EL, Vande Vyvere T, et al. Review</li><li>Extended Anatomical Grading in Diffuse Axonal Injury Using MRI: Hemorrhagic Lesions in the Substantia Nigra and Mesencephalic Tegmentum Indicate Poor Long-Term Outcome. Journal of Neurotrauma. 2017. Abu Hamdeh S, Marklund N, Lannsjö M, et al.</li><li>Extended Analysis of Axonal Injuries Detected Using Magnetic Resonance Imaging in Critically Ill Traumatic Brain Injury Patients. Journal of Neurotrauma. 2022. Tjerkaski J, Nyström H, Raj R, et al.</li><li>Imaging Findings in Acute Traumatic Brain Injury: a National Institute of Neurological Disorders and Stroke Common Data Element-Based Pictorial Review and Analysis of Over 4000 Admission Brain Computed Tomography Scans from the Collaborative European NeuroTrauma Effectiveness Research in Traumatic Brain Injury (CENTER-TBI) Study. Journal of Neurotrauma. 2024. Vande Vyvere T, Pisică D, Wilms G, et al. Review</li><li>Moderate and severe traumatic brain injury: abbreviated injury scale scoring and coding of traumatic axonal injury from early MRI. BMC Emergency Medicine. 2025. Bergstrøm IA, Uleberg O, Vik A, et al.</li><li>Frequency of Diffuse Axonal Injury and Its Outcomes in Severe Traumatic Brain Injury (sTBI): A Systematic Review and Meta-Analysis. Journal of Neurotrauma. 2025. Sanker V, Nordin EOR, Heesen P, et al. SR</li><li>Neuroprotection Trials in Traumatic Brain Injury. Current Neurology and Neuroscience Reports. 2016. Chakraborty S, Skolnick B, Narayan RK. Review</li><li>Traumatic axonal injury (TAI): definitions, pathophysiology and imaging—a narrative review. Acta Neurochirurgica. 2021. Bruggeman GF, Haitsma IK, Dirven CMF, Volovici V. Review</li><li>Current Opportunities for Clinical Monitoring of Axonal Pathology in Traumatic Brain Injury. Frontiers in Neurology. 2017. Tsitsopoulos PP, Abu Hamdeh S, Marklund N. Review</li><li>Non‐invasive diagnosis and treatment strategies for traumatic brain injury: an update. Journal of Neuroscience Research. 2018. Joseph B, Khan M, Rhee P. Review</li><li>Multimodal magnetic resonance imaging after experimental moderate and severe traumatic brain injury: A longitudinal correlative assessment of structural and cerebral blood flow changes. PloS One. 2023. Sanchez-Molano J, Blaya MO, Padgett KR, et al.</li><li>Traumatic brain injury: neuropathological, neurocognitive and neurobehavioral sequelae. Pituitary. 2019. Pavlovic D, Pekic S, Stojanovic M, Popovic V. Review</li><li>Patterns of abnormal magnetic susceptibility in the brain: an image-based review. Neuroradiology. 2025. Weger K, Carr C, Silvera VM, et al. Review</li><li>Early computed tomography for acute post-traumatic diffuse axonal injury: a systematic review. Neuroradiology. 2020. Figueira Rodrigues Vieira G, Guedes Correa JF. SR</li><li>Intraventricular Hemorrhage on Initial Computed Tomography as Marker of Diffuse Axonal Injury after Traumatic Brain Injury. Journal of Neurotrauma. 2015. Mata-Mbemba D, Mugikura S, Nakagawa A, et al.</li><li>Diffuse axonal injury in children: Clinical correlation with hemorrhagic lesions. Annals of Neurology. 2004. Tong KA, Ashwal S, Holshouser BA, et al.</li><li>Clinical applications of diffusion-weighted sequence in brain imaging: beyond stroke. Neuroradiology. 2022. Gaddamanugu S, Shafaat O, Sotoudeh H, et al. Review</li><li>Diffuse Axonal Injury Has a Characteristic Multidimensional MRI Signature in the Human Brain. Brain : A Journal of Neurology. 2021. Benjamini D, Iacono D, Komlosh ME, et al.</li><li>Application of Advanced Neuroimaging Modalities in Pediatric Traumatic Brain Injury. Journal of Child Neurology. 2014. Ashwal S, Tong KA, Ghosh N, Bartnik-Olson B, Holshouser BA. Review</li><li>Patients with Diffuse Axonal Injury Can Recover to a Favorable Long-Term Functional and Quality of Life Outcome. Journal of Neurotrauma. 2018. van Eijck M, van der Naalt J, de Jongh M, et al.</li><li>Dynamic changes in neuron-specific enolase level to glasgow coma scale score ratio predict long-term neurological function of diffuse axonal injury patients. BMC Neurology. 2025. Chen W, Wu J, Li S, et al. Observational</li><li>Lesion Frequency Distribution Maps of Traumatic Axonal Injury on Early Magnetic Resonance Imaging After Moderate and Severe Traumatic Brain Injury and Associations to 12 Months Outcome. Journal of Neurotrauma. 2024. Flusund AH, Bø LE, Reinertsen I, et al.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>هیپراکتیویتی سمپاتیک پاروکسیسمال پس از TBI شدید</li><li>GFAP سرمی و نوروفیلامنت لایت در آسیب آکسونی</li><li>غربالگری هیپوپیتوئیتاریسم پس از تروما</li></ul>'
+  },
+  {
+    id: "oe-eye-scores",
+    num: "۱۱",
+    title: "نمره‌های چشمی: GCS در برابر FOUR",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: مقایسه‌ی جزء چشمی GCS (E1 تا E4) با پاسخ چشمی نمره FOUR (E0 تا E4) — تعریف، نحوه‌ی ارزیابی، جدول تفاوت‌های کلیدی، معنای بالینی و کاربرد در بیماران اینتوبه و locked-in.",
+    tags: ["GCS Eye", "FOUR Score", "Tracking", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۶ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "eye scores gcs glasgow coma scale four score eye component tracking locked-in vegetative openevidence نمره چشمی گلاسکو فور",
+    question: "What are the eye scores — the GCS eye component versus the FOUR score eye response?",
+    sourceUrl: "https://www.openevidence.com/ask/6e3f997f-d04d-4d87-80bb-bc1f8662c449",
+    sourceDate: "۱۶ نوامبر ۲۰۲۶ — 16 November 2026",
+    body: '<h4>تعریف</h4><p>چهار نمره باز شدن چشم، جزء چشمی (E) مقیاس کمای گلاسکو (GCS) هستند: E4 خودبه‌خودی، E3 به صدا/گفتار، E2 به فشار/درد و E1 هیچ. نمره FOUR در عوض از مقیاس چشمی ۰ تا ۴ استفاده می‌کند؛ بالاترین نمره آن به tracking یا پلک زدن به دستور بستگی دارد، نه فقط باز بودن چشم‌ها، پس آگاهی‌ای را می‌یابد که GCS-E نمی‌تواند.</p><h4>جزء چشمی GCS (E1 تا E4)</h4><ul><li>E4، خودبه‌خودی: چشم‌ها پیش از هر محرکی باز می‌شوند.</li><li>E3، به صدا: چشم‌ها با درخواست گفتاری یا فریاد باز می‌شوند؛ نسخه‌های قدیمی‌تر این را «به گفتار» یا «به دستور کلامی» می‌نامند.</li><li>E2، به فشار: چشم‌ها با محرک نوک انگشت، سوپرااوربیتال یا تراپزیوس باز می‌شوند؛ نسخه‌های قدیمی‌تر این را «به درد» می‌نامند.</li><li>E1، هیچ: هیچ‌وقت باز شدن چشم نیست، در حالی که چیزی مانع معاینه نیست.</li><li>NT، غیرقابل آزمون: وقتی چشم‌ها قابل ارزیابی نیستند، مثلاً به علت تورم پری‌اوربیتال، این را با دلیل ثبت کنید.</li></ul><p>نحوه ارزیابی: اول فعالیت خودبه‌خودی را مشاهده کنید، بعد محرک کلامی بدهید، بعد محرک فیزیکی. بنویسید کدام محرک استفاده شد (مرکزی یا محیطی) و هر بار همان را استفاده کنید. اجزا را جداگانه گزارش کنید (مثلاً E4 V4 M6) نه فقط نمره کل. نمره‌های چشمی و کلامی بیماران را در آسیب خفیف‌تر بهتر از هم جدا می‌کنند؛ نمره حرکتی در آسیب شدید مهم‌تر است.</p><h4>پاسخ چشمی نمره FOUR (E0 تا E4)</h4><ul><li>E4: پلک‌ها باز یا بازشده، و tracking یا پلک زدن به دستور</li><li>E3: پلک‌ها باز ولی بدون tracking</li><li>E2: پلک‌ها بسته ولی با صدای بلند باز می‌شوند</li><li>E1: پلک‌ها بسته ولی با درد باز می‌شوند</li><li>E0: پلک‌ها با درد هم بسته می‌مانند</li></ul><h4>تفاوت‌های کلیدی</h4><div class="table-scroll"><table><thead><tr><th>ویژگی</th><th>چشم GCS (E)</th><th>چشم FOUR (E)</th></tr></thead><tbody><tr><td>دامنه</td><td>۱ تا ۴</td><td>۰ تا ۴</td></tr><tr><td>بالاترین نمره</td><td>باز شدن خودبه‌خودی</td><td>باز شدن به‌علاوه tracking یا پلک زدن به دستور</td></tr><tr><td>چشم‌های خودبه‌خود باز، بدون tracking</td><td>E4</td><td>E3</td></tr><tr><td>تمایز حالت نباتی از آگاهی</td><td>خیر</td><td>بله، با تست tracking</td></tr><tr><td>سندرم locked-in</td><td>شناخته نمی‌شود</td><td>شناخته می‌شود: حرکت عمودی چشم یا پلک زدن به دستور نمره E4 می‌گیرد</td></tr><tr><td>نقش در نمره کل</td><td>۱ از ۳ جزء (۳ تا ۱۵)؛ جزء کلامی در بیماران اینتوبه اغلب غیرقابل آزمون است</td><td>۱ از ۴ جزء (۰ تا ۱۶)؛ جزء کلامی ندارد</td></tr></tbody></table></div><h4>معنای بالینی</h4><p>بیماری با چشم‌های باز که tracking ندارد، مثل حالت نباتی / بیداری بدون پاسخ، در GCS حداکثر E4 می‌گیرد ولی در FOUR فقط E3. برای نمره E4 در FOUR وقتی پلک‌ها بسته‌اند، معاینه‌کننده آن‌ها را باز می‌کند و tracking انگشت یا آینه یا پلک زدن دوبار به دستور را بررسی می‌کند. Tracking یک عملکرد کورتیکال است، پس این آیتم هم تست آگاهی است و هم تست arousal.</p><h4>کاربرد در عمل</h4><p>کالج جراحان آمریکا GCS را ابزار کلی ترجیحی در همه شدت‌های آسیب می‌داند. FOUR در بیماران به‌شدت مختل، اینتوبه یا locked-in جزئیات بیشتری اضافه می‌کند. نمره FOUR همچنین بیمارانی را که همه کمترین GCS ممکن را دارند، از هم جدا می‌کند.</p><h4>متن کامل انگلیسی (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">The four eye-opening scores are the Glasgow Coma Scale eye-opening (E) component: E4 spontaneous, E3 to sound/speech, E2 to pressure/pain, and E1 none. The FOUR score uses a 0–4 eye scale instead. Its top score depends on tracking or blinking to command, not just open eyes, so it picks up awareness that GCS-E cannot.\n\nGCS eye component (E1–E4)\n\nE4, spontaneous: eyes open before any stimulus.\nE3, to sound: eyes open to a spoken or shouted request. Older versions call this "to speech" or "to verbal command".\nE2, to pressure: eyes open to a fingertip, supraorbital or trapezius stimulus. Older versions call this "to pain".\nE1, none: no eye opening at any time, with nothing interfering with the exam.\nNT, not testable: record this, with the reason, when the eyes cannot be assessed, for example from periorbital swelling.\n\nHow to assess: watch first for spontaneous activity, then give a verbal stimulus, then a physical one. Write down which stimulus was used (central or peripheral) and use the same one each time. Report the components separately (e.g., E4 V4 M6) rather than only the total. The eye and verbal scores separate patients best in milder injury; the motor score matters most in severe injury.\n\nFOUR score eye response (E0–E4)\n\nE4: eyelids open or opened, and tracking or blinking to command\nE3: eyelids open but not tracking\nE2: eyelids closed but open to loud voice\nE1: eyelids closed but open to pain\nE0: eyelids remain closed with pain\n\nKey differences\n\nFeature | GCS eye (E) | FOUR eye (E)\nRange | 1–4 | 0–4\nTop score | Spontaneous opening | Opening plus tracking or blinking to command\nSpontaneously open eyes, no tracking | E4 | E3\nSeparates vegetative state from awareness | No | Yes, by testing tracking\nLocked-in syndrome | Not recognized | Recognized: vertical eye movement or blinking to command scores E4\nRole in total | 1 of 3 components (3–15); verbal often untestable in intubated patients | 1 of 4 components (0–16); no verbal item\n\nClinical meaning: a patient with open eyes who does not track, as in vegetative state / unresponsive wakefulness, scores the maximum E4 on GCS but only E3 on FOUR. To score E4 on FOUR when the eyelids are closed, the examiner opens them and checks for tracking of a finger or mirror, or for blinking twice on command. Tracking is a cortical function, so this item works as an awareness test as well as an arousal test.\n\nUse in practice: the American College of Surgeons calls GCS the preferred general tool across all severities of injury. FOUR adds detail in severely impaired, intubated or locked-in patients. The FOUR score also separates patients who all score the lowest possible GCS.\n\nFollow-Up Questions\nFOUR score brainstem and respiration components\nGCS-Pupils score in traumatic brain injury\nPediatric Glasgow Coma Scale modifications\n\nRead aloud: 3 minutes</div><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Best Practices In The Management Of Traumatic Brain Injury. American College of Surgeons (2024). 2023. Geoffrey T. Manley MD PhD, Gregory W. Albert MD MPH FAANS FACS FAAP, Gretchen M. Brophy PharmD BCPS FCCP FCCM FNCS MCCM, et al. Guideline</li><li>Comparison of Glasgow coma scale, motor component, eye component, and simplified motor scale for predicting trauma outcomes: a 13-year multicenter retrospective cohort study. BMC Emergency Medicine. 2025. Lee SJ, Chen YL, Wu TH, et al.</li><li>The Relationship of the FOUR Score to Patient Outcome: A Systematic Review. Journal of Neurotrauma. 2019. Foo CC, Loan JJM, Brennan PM. SR</li><li>Validation of a new coma scale: The FOUR score. Annals of Neurology. 2005. Wijdicks EF, Bamlet WR, Maramattom BV, Manno EM, McClelland RL. Observational</li><li>Glasgow Coma Scale, Revised Trauma Score, quick Sequential Organ Failure Assessment Score and the Modified Early Warning Score to predict the 7-day in-hospital mortality in patients with traumatic brain injury: a retrospective cohort study. BMC Emergency Medicine. 2025. Xiang H, Zhang X, Tang H, et al. Recent</li><li>Automated pupillometry and the FOUR score — what is the diagnostic benefit in neurointensive care? Acta Neurochirurgica. 2020. Olsen MH, Jensen HR, Ebdrup SR, et al.</li><li>Construct validity and reliability of the Full Outline of UnResponsiveness (FOUR) score in spontaneous subarachnoid haemorrhage caused by aneurysm rupture. Journal of Clinical Nursing. 2019. Oh H, Shin S, Kim S, Seo W. Observational</li><li>Diagnosing Level of Consciousness: The Limits of the Glasgow Coma Scale Total Score. Journal of Neurotrauma. 2021. Bodien YG, Barra A, Temkin NR, et al.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>اجزای ساقه مغز و تنفس در نمره FOUR</li><li>نمره GCS-Pupils در آسیب مغزی تروماتیک</li><li>تغییرات مقیاس کمای گلاسکو در کودکان</li></ul>'
+  },
+  {
+    id: "oe-slic",
+    num: "۱۲",
+    title: "طبقه‌بندی و نمره شدت آسیب ساب‌اکسیال (SLIC)",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: سیستم امتیازی SLIC برای آسیب‌های ساب‌اکسیال C3 تا C7 — جدول امتیازدهی مورفولوژی، DLC و وضعیت نورولوژیک، آستانه‌های درمانی (۱ تا ۳ غیرجراحی، ۵ یا بیشتر جراحی)، مثال‌های حل‌شده و اعتبارسنجی و محدودیت‌ها.",
+    tags: ["SLIC", "Subaxial", "DLC", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۷ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "slic subaxial injury classification severity score cervical spine trauma dlc morphology tlics openevidence طبقه بندی نمره شدت آسیب ساب اکسیال گردنی",
+    question: "Subaxial Injury Classification (SLIC) and Severity Score",
+    sourceUrl: "https://www.openevidence.com/ask/65d36d3c-8ad0-4641-818e-398620d35cbe",
+    sourceDate: "۱۷ نوامبر ۲۰۲۶ — 17 November 2026",
+    body: '<h4>تعریف</h4><p>SLIC یک سیستم امتیازی برای آسیب‌های C3 تا C7 است که سه زیرنمره را جمع می‌کند: مورفولوژی آسیب (۰ تا ۴)، یکپارچگی کمپلکس دیسکو-لیگامانی (DLC) (۰ تا ۲) و وضعیت نورولوژیک (۰ تا ۳، به‌علاوه ۱ برای فشردگی مداوم طناب همراه با نقص). مجموع ۱ تا ۳ به درمان غیرجراحی تمایل دارد، ۵ یا بیشتر به جراحی، و ۴ به قضاوت جراح واگذار می‌شود. گروه مطالعه ترومای ستون فقرات (Spine Trauma Study Group) آن را در ۲۰۰۷ توسعه داد. این همتای ساب‌اکسیال TLICS است. توجه کنید که نمره بالاتر آسیب ناقص طناب نسبت به آسیب کامل، عمدی است.</p><h4>جدول امتیازدهی</h4><div class="table-scroll"><table><thead><tr><th>دسته</th><th>یافته</th><th>امتیاز</th></tr></thead><tbody><tr><td>مورفولوژی (بر اساس CT)</td><td>بدون ناهنجاری</td><td>۰</td></tr><tr><td></td><td>فشردگی (کاهش قابل مشاهده ارتفاع جسم مهره)</td><td>۱</td></tr><tr><td></td><td>Burst</td><td>۲ (+۱ نسبت به فشردگی)</td></tr><tr><td></td><td>دیسترکشن (facet perch، هایپراکستنشن)</td><td>۳</td></tr><tr><td></td><td>چرخش/جابه‌جایی (دررفتگی فاست، تیردراپ ناپایدار، فشردگی فلکشن پیشرفته)</td><td>۴</td></tr><tr><td>DLC</td><td>سالم</td><td>۰</td></tr><tr><td></td><td>نامشخص (پهن‌شدگی منفرد اینتراسپینوس، فقط تغییر سیگنال MRI)</td><td>۱</td></tr><tr><td></td><td>مختل (پهن‌شدگی فضای دیسک، facet perch/دررفتگی، راستای غیرطبیعی فاست)</td><td>۲</td></tr><tr><td>نورولوژی</td><td>سالم</td><td>۰</td></tr><tr><td></td><td>آسیب ریشه</td><td>۱</td></tr><tr><td></td><td>آسیب کامل طناب</td><td>۲</td></tr><tr><td></td><td>آسیب ناقص طناب</td><td>۳</td></tr><tr><td></td><td>فشردگی مداوم طناب همراه با نقص نورولوژیک</td><td>+۱</td></tr></tbody></table></div><h4>مورفولوژی</h4><ul><li>فقط شدیدترین الگو در یک سطح نمره می‌گیرد. حداکثر ۴ امتیاز.</li><li>فشردگی و burst: کاهش ارتفاع جسم مهره. این گروه همچنین شامل شکستگی‌های lateral mass و فاست بدون جابه‌جایی یا با جابه‌جایی حداقلی ناشی از فشردگی لترال است.</li><li>دیسترکشن: جداشدگی در صفحه ساژیتال. دو الگو شمارش می‌شوند: فلکشن-دیسترکشن با facet perch که کپسول‌های فاست را مختل می‌کند؛ اکستنشن-دیسترکشن که ALL، دیسک و جسم مهره را مختل می‌کند.</li><li>چرخش/جابه‌جایی: یک سگمنت به‌صورت افقی روی سگمنت دیگر جابه‌جا می‌شود. مثال‌ها: دررفتگی‌های فاست یک‌طرفه یا دوطرفه، lateral mass «شناور» و شکستگی‌های پدیکل.</li><li>جابه‌جایی نباید دژنراتیو باشد.</li><li>آنژولاسیون محوری ۱۱ درجه یا بیشتر، چرخش را مطرح می‌کند.</li><li>نمره نمی‌گیرند: شکستگی‌های منفرد زائده خاری و شکستگی‌های فاست بدون جابه‌جایی.</li></ul><h4>کمپلکس دیسکو-لیگامانی</h4><ul><li>شامل چه چیزهایی است: ALL و PLL، دیسک بین‌مهره‌ای، لیگامان فلاوم، لیگامان‌های اینتراسپینوس و سوپراسپینوس، و کپسول‌های فاست.</li><li>چطور ارزیابی می‌شود: MRI بهترین است. آسیب را می‌توان از CT یا رادیوگرافی هم استنباط کرد.</li><li>چرا مهم است: وضعیت DLC محرک کلیدی درمان است.</li><li>دام اصلی: MRI اختصاصیت پایینی دارد. خواندن کاذب-مثبت «نامشخص» یا «مختل» می‌تواند نمره را بالا ببرد و به جراحی غیرضروری بینجامد. AO Spine نیز توصیه می‌کند یکپارچگی لیگامانی خلفی را فقط از روی MRI قضاوت نکنید.</li></ul><h4>وضعیت نورولوژیک</h4><ul><li>امتیازها بر اساس شدت مرتب نیستند: آسیب ناقص طناب (۳) بالاتر از آسیب کامل (۲) نمره می‌گیرد. این نشان‌دهنده فوریت دکمپرس کردن طناب قابل نجات است.</li><li>اصلاح‌کننده +۱ برای فشردگی مداوم طناب در بیماری با نقص به کار می‌رود. یک مثال: تنگی مادرزادی یا اسپوندیلوتیک که بدون شکستگی یا آسیب لیگامانی، سندرم طناب مرکزی ایجاد می‌کند.</li></ul><h4>آستانه‌های درمانی</h4><ul><li>۱ تا ۳ امتیاز: درمان غیرجراحی، مثل ارتوسیس.</li><li>۴ امتیاز: تعادل (equipoise). تصمیم بر تجربه جراح، بیماری‌های همراه و عوامل بیمار استوار است.</li><li>۵ امتیاز یا بیشتر: تثبیت جراحی، با دکمپرس در صورت وجود نقص.</li></ul><h4>مثال‌های حل‌شده</h4><ul><li>دررفتگی دوطرفه فاست (۴) + DLC مختل (۲) + آسیب ناقص طناب (۳) + فشردگی مداوم (۱) = ۱۰. واضحاً جراحی.</li><li>شکستگی فشردگی منفرد (۱) با DLC سالم و نورولوژی سالم = ۱. غیرجراحی.</li></ul><h4>اعتبارسنجی و محدودیت‌ها</h4><ul><li>اعتبارسنجی خارجی: در ۱۸۵ بیمار، درمان واقعی در ۹۳٫۶٪ موارد غیرجراحی و ۹۶٫۳٪ موارد جراحی با SLIC مطابقت داشت.</li><li>نمره ≤۳: ۹۴٪ به‌صورت غیرجراحی مدیریت شدند.</li><li>نمره ≥۵: ۹۵٪ جراحی شدند.</li><li>نمره ۴: ۶۵٪ به‌صورت غیرجراحی مدیریت شدند.</li><li>نمره‌های بالاتر با درمان پیچیده‌تر همبستگی داشتند (r = 0.77).</li><li>رویکرد جراحی: SLIC پیش‌بینی نمی‌کند که جراحی قدامی، خلفی یا محیطی باشد.</li><li>پایایی: مطالعات اولیه پایایی متوسط نشان دادند. مطالعه بعدی توافق ضعیف روی مورفولوژی (κ = 0.29) و فقط توافق متوسط روی DLC (κ = 0.46) یافت. این یکی از دلایلی است که طبقه‌بندی ساب‌اکسیال AO Spine توسعه یافت، با توصیف‌کننده‌های جداگانه فاست و اصلاح‌کننده‌های نورولوژیک.</li><li>چه چیزی در نمره نیست: عوامل دیگری که بر مدیریت اثر می‌گذارند شامل پوکی استخوان، مدت زمانی که بیمار می‌تواند بی‌حرکتی را تحمل کند و منابع سازمانی است. اسپوندیلیت آنکیلوزان و DISH برای شکستگی‌های اکستنشن ناپایدار پرخطرند و اغلب کمتر از واقع نمره می‌گیرند.</li></ul><h4>متن کامل انگلیسی (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">The SLIC is a point-based system for C3–C7 injuries that adds three subscores: injury morphology (0–4), disco-ligamentous complex (DLC) integrity (0–2), and neurological status (0–3, plus 1 for ongoing cord compression with a deficit). A total of 1–3 favors nonoperative care, ≥5 favors surgery, and 4 is left to surgeon judgment. The Spine Trauma Study Group developed it in 2007. It is the subaxial counterpart of TLICS. Note that the incomplete cord injury scoring higher than the complete one is intentional.\n\nScoring table\n\nCategory | Finding | Points\nMorphology (CT-based) | No abnormality | 0\n | Compression (visible loss of vertebral body height) | 1\n | Burst | 2 (+1 over compression)\n | Distraction (facet perch, hyperextension) | 3\n | Rotation/translation (facet dislocation, unstable teardrop, advanced flexion-compression) | 4\nDLC | Intact | 0\n | Indeterminate (isolated interspinous widening, MRI signal change only) | 1\n | Disrupted (disc space widening, facet perch/dislocation, abnormal facet alignment) | 2\nNeurology | Intact | 0\n | Root injury | 1\n | Complete cord injury | 2\n | Incomplete cord injury | 3\n | Ongoing cord compression with a neurologic deficit | +1\n\nMorphology\n\nScore only the most severe pattern at a level. The maximum is 4 points.\nCompression and burst: vertebral body height loss. This group also includes nondisplaced or minimally displaced lateral mass and facet fractures caused by lateral compression.\nDistraction: dissociation in the sagittal plane. Two patterns count:\nflexion-distraction with facet perch, which disrupts the facet capsules;\nextension-distraction, which disrupts the ALL, disc, and vertebral body.\nRotation/translation: one segment displaced horizontally on another. Examples are unilateral or bilateral facet fracture-dislocations, a "floating" lateral mass, and pedicle fractures.\nThe displacement must not be degenerative.\nAxial angulation of 11° or more suggests rotation.\nNot scored: isolated spinous process fractures and nondisplaced facet fractures.\n\nDisco-ligamentous complex\n\nWhat it includes: the ALL and PLL, the intervertebral disc, the ligamentum flavum, the interspinous and supraspinous ligaments, and the facet capsules.\nHow to assess it: MRI is best. Injury can also be inferred from CT or radiographs.\nWhy it matters: DLC status is a key driver of treatment.\nMain pitfall: MRI has low specificity. A false-positive "indeterminate" or "disrupted" read can raise the score and lead to unnecessary surgery. AO Spine likewise advises against judging posterior ligamentous integrity from MRI alone.\n\nNeurological status\n\nPoints are not in order of severity: an incomplete cord injury (3) scores higher than a complete one (2). This reflects the urgency of decompressing salvageable cord.\nThe +1 modifier applies to ongoing cord compression in a patient with a deficit. One example is congenital or spondylotic stenosis causing central cord syndrome without a fracture or ligamentous injury.\n\nManagement thresholds\n\n1–3 points: nonoperative management, such as an orthosis.\n4 points: equipoise. The decision rests on surgeon experience, comorbidities, and patient factors.\n5 or more points: operative stabilization, with decompression if there is a deficit.\n\nWorked examples:\nBilateral facet dislocation (4) + disrupted DLC (2) + incomplete cord injury (3) + ongoing compression (1) = 10. This is clearly operative.\nAn isolated compression fracture (1) with an intact DLC and intact neurology = 1. This is nonoperative.\n\nSubaxial Injury Classification (SLIC) and Severity Score\n\nGrades a subaxial cervical spine injury (SLICS) and suggests a treatment.\n\nMorphology\nNo abnormality +0\nCompression +1\nBurst +2\nDistraction (e.g. facet perch, hyperextension) +3\nRotation/translation (e.g., facet dislocation, unstable teardrop or advanced staged flexion compression injury) +4\n\nDiscoligamentous complex (DLC)\nFrom imaging (x-ray or MRI)\nIntact +0\nIndeterminate (e.g., isolated interspinous widening, MRI signal change only) +1\nDisrupted (e.g., widening of anterior disc space, facet perch or dislocation, kyphotic deformity) +2\n\nNeurological status\nJudged on physical examination\nIntact +0\nRoot injury +1\nComplete cord injury +2\nIncomplete cord injury +3\n\nPlease provide more information to compute the score.\n\nValidation and limitations\n\nExternal validation: in 185 patients, actual treatment matched SLIC in 93.6% of nonoperative and 96.3% of operative cases.\nScore ≤3: 94% were managed nonoperatively.\nScore ≥5: 95% had surgery.\nScore 4: 65% were managed nonoperatively.\nHigher scores correlated with more complex treatment (r = 0.77).\nSurgical approach: SLIC does not predict whether to operate anteriorly, posteriorly, or circumferentially.\nReliability: early studies showed moderate reliability. A later study found poor agreement on morphology (κ = 0.29) and only moderate agreement on DLC (κ = 0.46). This is part of why the AO Spine subaxial classification was developed, with separate facet descriptors and neurologic modifiers.\nWhat the score leaves out: other factors that affect management include osteoporosis, how long a patient can tolerate immobilization, and institutional resources. Ankylosing spondylitis and DISH are high-risk for unstable extension fractures and are often under-scored.\n\nWould you like to explore how the AO Spine subaxial classification compares with SLIC, including for choosing the surgical approach?\n\nFollow-Up Questions\nTiming of decompression in cervical spinal cord injury\nManagement of unilateral facet fracture-dislocation\nCentral cord syndrome without fracture surgical timing\n\nRead aloud: 4 minutes</div><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Spine Injury. American College of Surgeons. Guideline</li><li>AOSpine subaxial cervical spine injury classification system. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2016. Vaccaro AR, Koerner JD, Radcliff KE, et al.</li><li>Subaxial cervical spine trauma. Current Reviews in Musculoskeletal Medicine. 2016. Feuchtbaum E, Buchowski J, Zebala L. Review</li><li>Subaxial Injury Classification Scoring System Treatment Recommendations: External Agreement Study Based on Retrospective Review of 185 Patients. Spine. 2015. Samuel S, Lin JL, Smith MM, et al.</li><li>When is the circumferential stabilization necessary for subaxial cervical fracture dislocations? The posterior ligament-bone injury classification and severity score: a novel treatment algorithm. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2021. Yang JS, Liu P, Liu TJ, et al.</li><li>The Development and Evaluation of the Subaxial Injury Classification Scoring System for Cervical Spine Trauma. Clinical Orthopaedics and Related Research. 2011. Whang PG, Patel AA, Vaccaro AR. Case</li><li>Subaxial Spine Trauma: Radiological Approach and Practical Implications. Clinical Radiology. 2021. Masson de Almeida Prado R, Masson de Almeida Prado JL, Ueta RHS, Guimarães JB, Yamada AF. Review</li><li>An international validation of the AO spine subaxial injury classification system. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2023. Karamian BA, Schroeder GD, Lambrechts MJ, et al.</li><li>A Comprehensive Subaxial Cervical Spine Injury Severity Assessment Model Using Numeric Scores and Its Predictive Value for Surgical Intervention. Journal of Neurotrauma. 2012. Tsou PM, Daffner SD, Holly LT, Shamie AN, Wang JC.</li><li>Early versus delayed decompression for traumatic cervical spinal cord injury: application of the AOSpine subaxial cervical spinal injury classification system to guide surgical timing. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2019. Du JP, Fan Y, Zhang JN, et al.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>زمان‌بندی دکمپرس در آسیب طناب نخاعی گردنی</li><li>مدیریت دررفتگی فاست یک‌طرفه</li><li>زمان‌بندی جراحی سندرم طناب مرکزی بدون شکستگی</li></ul>'
+  },
+  {
+    id: "oe-slic-tlics",
+    num: "۱۳",
+    title: "فرق SLIC و TLICS — توضیح هر دو سیستم",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: مقایسه‌ی دو سیستم خواهر SLIC (گردنی ساب‌اکسیال C3 تا C7) و TLICS (توراکولومبار) — طراحی سه‌بخشی مشترک، جدول مقایسه‌ی رو‌در‌رو، تفاوت در کمپلکس لیگامانی و رتبه‌بندی مورفولوژی، و محدودیت‌های مشترک.",
+    tags: ["SLIC", "TLICS", "Spine Trauma", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۷ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "slic tlics subaxial thoracolumbar injury classification severity score spine trauma dlc plc morphology openevidence فرق اسلیک تلیکس ستون فقرات گردنی توراکولومبار",
+    question: "What is the difference between SLIC and TLICS? Explain both systems.",
+    sourceUrl: "https://www.openevidence.com/ask/638334b2-86e1-4e68-bfca-68bf8fc08862",
+    sourceDate: "۱۷ نوامبر ۲۰۲۶ — 17 November 2026",
+    body: '<h4>تعریف</h4><p>SLIC (ستون فقرات گردنی ساب‌اکسیال، C3 تا C7) و TLICS (ستون فقرات توراکولومبار) دو سیستم خواهر از گروه مطالعه ترومای ستون فقرات (Spine Trauma Study Group) هستند. هر دو طراحی سه‌بخشی یکسانی دارند (مورفولوژی آسیب، یکپارچگی لیگامانی، وضعیت نورولوژیک) و آستانه‌های درمانی یکسانی: ≤۳ غیرجراحی، ۴ به صلاحدید جراح، ≥۵ جراحی. تفاوت آن‌ها در این است که کدام کمپلکس لیگامانی نمره می‌گیرد و با چه وزنی، در رتبه‌بندی دیسترکشن در برابر چرخش/جابه‌جایی، و در امتیاز اضافه SLIC برای فشردگی مداوم طناب.</p><h4>SLIC: طبقه‌بندی آسیب ساب‌اکسیال</h4><p><b>مورفولوژی (بر اساس CT):</b></p><ul><li>بدون ناهنجاری: ۰</li><li>فشردگی: ۱؛ burst: ۲ (کاهش قابل مشاهده ارتفاع جسم مهره)</li><li>دیسترکشن: ۳ (فلکشن-دیسترکشن با facet perch، یا اکستنشن-دیسترکشن که ALL، دیسک و جسم را مختل می‌کند)</li><li>چرخش/جابه‌جایی: ۴ (دررفتگی فاست یک‌طرفه یا دوطرفه، lateral mass شناور، شکستگی‌های پدیکل؛ آنژولاسیون محوری ≥۱۱° چرخش را مطرح می‌کند)</li></ul><p><b>کمپلکس دیسکو-لیگامانی (DLC):</b> ALL، PLL، دیسک، لیگامان فلاوم، لیگامان‌های اینتراسپینوس/سوپراسپینوس و کپسول‌های فاست. بهترین ارزیابی با MRI است، ولی می‌توان از CT یا رادیوگرافی استنباط کرد.</p><ul><li>سالم: ۰</li><li>نامشخص: ۱ (تغییر سیگنال T2 منفرد در لیگامان‌های خلفی، یا پهن‌شدگی منفرد اینتراسپینوس)</li><li>مختل: ۲ (پهن‌شدگی واضح فضای دیسک، راستای غیرطبیعی فاست)</li></ul><p><b>وضعیت نورولوژیک:</b></p><ul><li>سالم: ۰؛ ریشه: ۱؛ طناب کامل: ۲؛ طناب ناقص: ۳</li><li>+۱ برای فشردگی مداوم طناب در زمینه نقص نورولوژیک (مثلاً تنگی اسپوندیلوتیک یا مادرزادی بدون شکستگی آشکار)</li></ul><p><b>آستانه‌ها:</b> ۱ تا ۳ غیرجراحی؛ ۴ هر دو؛ ≥۵ جراحی</p><h4>TLICS: نمره طبقه‌بندی و شدت آسیب توراکولومبار</h4><p><b>مورفولوژی:</b></p><ul><li>فشردگی: ۱؛ burst: ۲ (تا جسم مهره خلفی گسترش می‌یابد)</li><li>چرخش/جابه‌جایی: ۳ (بهترین دیده‌شدن در CT محوری با جداشدگی زائده خاری یا ناهمراستایی پدیکل)</li><li>دیسترکشن: ۴ (اختلال محیطی بین سگمنت‌های جمجمه‌ای و دمی)</li></ul><p><b>کمپلکس لیگامانی خلفی (PLC):</b> لیگامان‌های سوپراسپینوس و اینتراسپینوس، لیگامان فلاوم، کپسول‌های فاست</p><ul><li>سالم: ۰</li><li>مشکوک/نامشخص: ۲ (مثلاً تغییر سیگنال MRI بدون پارگی واضح)</li><li>مختل: ۳ (پهن‌شدگی اینتراسپینوس، دیاستاز فاست، perching یا ساب‌لوکساسیون)</li></ul><p><b>وضعیت نورولوژیک:</b></p><ul><li>سالم: ۰؛ ریشه: ۱ در توصیف ACS (۲ در طرح اصلی Vaccaro و بیشتر ماشین‌حساب‌ها)؛ طناب کامل: ۲؛ طناب ناقص یا cauda equina در حال تکامل: ۳</li></ul><p><b>آستانه‌ها:</b> ≤۳ غیرجراحی؛ ۴ به صلاحدید جراح؛ ≥۵ جراحی</p><h4>مقایسه رو‌در‌رو</h4><div class="table-scroll"><table><thead><tr><th>ویژگی</th><th>SLIC</th><th>TLICS</th></tr></thead><tbody><tr><td>ناحیه</td><td>C3 تا C7</td><td>T1 تا L5 (توراکولومبار)</td></tr><tr><td>حداکثر مورفولوژی</td><td>۴ = چرخش/جابه‌جایی (دیسترکشن ۳)</td><td>۴ = دیسترکشن (چرخش/جابه‌جایی ۳)</td></tr><tr><td>ساختار لیگامانی</td><td>DLC: قدامی + خلفی (دیسک، ALL، PLL، لیگامان‌های خلفی، کپسول‌های فاست)</td><td>PLC: فقط خلفی</td></tr><tr><td>امتیاز لیگامان</td><td>۰ / ۱ / ۲</td><td>۰ / ۲ / ۳</td></tr><tr><td>نورو</td><td>ریشه ۱، کامل ۲، ناقص ۳</td><td>ریشه ۱ تا ۲، کامل ۲، ناقص/cauda equina ۳</td></tr><tr><td>اصلاح‌کننده</td><td>+۱ فشردگی مداوم طناب همراه با نقص</td><td>ندارد</td></tr><tr><td>حداکثر نمره</td><td>۱۰</td><td>۱۰</td></tr><tr><td>آستانه‌ها</td><td>≤۳ / ۴ / ≥۵</td><td>≤۳ / ۴ / ≥۵</td></tr></tbody></table></div><h4>چرا سیستم‌ها متفاوت‌اند</h4><ul><li><b>رتبه‌بندی مورفولوژی:</b> در ستون فقرات گردنی، دررفتگی فاست یا جابه‌جایی ناپایدارترین الگو در نظر گرفته می‌شود. در TLICS، دیسترکشن محیطی بالاترین رتبه را دارد.</li><li><b>وزن‌دهی لیگامان:</b> آسیب قطعی PLC به‌علاوه هر شکستگی در TLICS به آستانه جراحی می‌رسد (مثلاً فشردگی ۱ + PLC ۳ = ۴؛ burst ۲ + PLC ۳ = ۵). در SLIC، اختلال DLC وزن کمتری دارد (حداکثر ۲)، پس مورفولوژی یا نقص نورولوژیک باید بیشتر نقش داشته باشد.</li><li><b>اصلاح‌کننده فشردگی طناب:</b> این نشان‌دهنده سناریوی شایع گردنی است، سندرم طناب مرکزی روی اسپوندیلوز، که همتای توراکولومبار ندارد.</li></ul><h4>محدودیت‌های مشترک هر دو</h4><ul><li>دسته لیگامانی نامشخص نقطه ضعف است. MRI اختصاصیت پایینی دارد، پس می‌تواند آسیب DLC یا PLC را بیش از واقع بخواند و نمره را به سمت جراحی ببرد.</li><li>پایایی SLIC: اعتبارسنجی خارجی توافق ضعیف بین ارزیاب‌ها برای مورفولوژی (κ = 0.29) و فقط توافق متوسط برای DLC (κ = 0.46) نشان داد.</li><li>TLICS در عمل (تحلیل تجمیعی، ۱۲۲۱ بیمار):<ul><li>۱۳٫۷٪ بیماران با نمره ≤۳ جراحی شدند.</li><li>۶٫۱٪ بیماران با نمره ≥۵ به‌صورت غیرجراحی مدیریت شدند.</li><li>۴۹٫۶٪ بیماران با نمره ۴ جراحی شدند.</li></ul></li><li>هیچ‌کدام از نمره‌ها عوامل بیمار مثل اسپوندیلیت آنکیلوزان یا DISH، پوکی استخوان یا بیماری‌های همراه را در نظر نمی‌گیرند. سیستم‌های AO Spine این اصلاح‌کننده‌ها را اضافه می‌کنند و ستون فقرات گردنی فوقانی و ساکرال را هم پوشش می‌دهند.</li><li>موضع گایدلاین: کنگره جراحان مغز و اعصاب (CNS) استفاده از TLICS یا سیستم توراکولومبار AO Spine را تأیید می‌کند، ولی شواهد را برای توصیه یک سیستم جهانی که درمان را هدایت کند و پیامدها را تغییر دهد، ناکافی می‌داند.</li></ul><h4>متن کامل انگلیسی (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">SLIC (subaxial cervical spine, C3–C7) and TLICS (thoracolumbar spine) are sister systems from the Spine Trauma Study Group. They share the same three-part design (injury morphology, ligamentous integrity, neurologic status) and the same treatment thresholds: ≤3 nonoperative, 4 surgeon\'s discretion, ≥5 operative. They differ in which ligamentous complex is scored and how heavily, in the ranking of distraction versus rotation/translation, and in SLIC\'s extra point for persistent cord compression.\n\nSLIC: Subaxial Injury Classification\n\nMorphology (CT-based)\n\nNo abnormality: 0\nCompression: 1; burst: 2 (visible loss of vertebral body height)\nDistraction: 3 (flexion-distraction with facet perch, or extension-distraction disrupting the ALL, disc and body)\nRotation/translation: 4 (unilateral or bilateral facet fracture-dislocation, floating lateral mass, pedicle fractures; axial angulation ≥11° suggests rotation)\n\nDiscoligamentous complex (DLC): ALL, PLL, disc, ligamentum flavum, interspinous/supraspinous ligaments and facet capsules. Best assessed on MRI, but can be inferred on CT or radiographs\n\nIntact: 0\nIndeterminate: 1 (isolated T2 signal change in the posterior ligaments, or isolated interspinous widening)\nDisrupted: 2 (clear disc-space widening, abnormal facet alignment)\n\nNeurologic status\n\nIntact: 0; root: 1; complete cord: 2; incomplete cord: 3\n+1 for continuous cord compression in the setting of a neurologic deficit (e.g., spondylotic or congenital stenosis without overt fracture)\n\nThresholds: 1–3 nonoperative; 4 either; ≥5 operative\n\nSubaxial Injury Classification (SLIC) and Severity Score\n\nGrades a subaxial cervical spine injury (SLICS) and suggests a treatment.\n\nMorphology\nNo abnormality +0\nCompression +1\nBurst +2\nDistraction (e.g. facet perch, hyperextension) +3\nRotation/translation (e.g., facet dislocation, unstable teardrop or advanced staged flexion compression injury) +4\n\nDiscoligamentous complex (DLC)\nFrom imaging (x-ray or MRI)\nIntact +0\nIndeterminate (e.g., isolated interspinous widening, MRI signal change only) +1\nDisrupted (e.g., widening of anterior disc space, facet perch or dislocation, kyphotic deformity) +2\n\nNeurological status\nJudged on physical examination\nIntact +0\nRoot injury +1\nComplete cord injury +2\nIncomplete cord injury +3\n\nPlease provide more information to compute the score.\n\nTLICS: Thoracolumbar Injury Classification and Severity Score\n\nMorphology\n\nCompression: 1; burst: 2 (extends to the posterior vertebral body)\nRotation/translation: 3 (best seen on axial CT as spinous process separation or pedicle malalignment)\nDistraction: 4 (circumferential disruption between the cranial and caudal segments)\n\nPosterior ligamentous complex (PLC): supraspinous and interspinous ligaments, ligamentum flavum, facet capsules\n\nIntact: 0\nSuspected/indeterminate: 2 (e.g., MRI signal change without a clear tear)\nDisrupted: 3 (interspinous widening, facet diastasis, perching or subluxation)\n\nNeurologic status\n\nIntact: 0; root: 1 in the ACS description (2 in the original Vaccaro scheme and most calculators); complete cord: 2; incomplete cord or evolving cauda equina: 3\n\nThresholds: ≤3 nonoperative; 4 surgeon\'s discretion; ≥5 operative\n\nThoracolumbar Injury Classification and Severity Score (TLICS)\n\nGrades the severity of a thoracolumbar spine injury to suggest a possible treatment.\n\nMorphology\nCompression fracture +1\nBurst fracture +2\nTranslational/rotational +3\nDistraction +4\nNone of the above +0\n\nNeurologic involvement\nIntact +0\nNerve root +2\nComplete cord +2\nIncomplete cord +3\nCauda equina +3\n\nPosterior ligamentous complex\nIntact +0\nInjury suspected or indeterminate +2\nInjured +3\n\nPlease provide more information to compute the score.\n\nHead-to-head comparison\n\nFeature | SLIC | TLICS\nRegion | C3–C7 | T1–L5 (thoracolumbar)\nMorphology max | 4 = rotation/translation (distraction 3) | 4 = distraction (rotation/translation 3)\nLigament structure | DLC: anterior + posterior (disc, ALL, PLL, posterior ligaments, facet capsules) | PLC: posterior only\nLigament points | 0 / 1 / 2 | 0 / 2 / 3\nNeuro | Root 1, complete 2, incomplete 3 | Root 1–2, complete 2, incomplete/cauda equina 3\nModifier | +1 persistent cord compression with deficit | None\nMaximum score | 10 | 10\nThresholds | ≤3 / 4 / ≥5 | ≤3 / 4 / ≥5\n\nWhy the systems differ\n\nMorphology ranking: In the cervical spine, facet dislocation or translation is treated as the most unstable pattern. In TLICS, circumferential distraction ranks highest.\nLigament weighting: A definite PLC injury plus any fracture reaches the operative threshold in TLICS (e.g., compression 1 + PLC 3 = 4; burst 2 + PLC 3 = 5). In SLIC, DLC disruption carries less weight (maximum 2), so morphology or neurologic deficit has to contribute more.\nCord compression modifier: This reflects a common cervical scenario, central cord syndrome on top of spondylosis, which has no thoracolumbar counterpart.\n\nLimitations shared by both\n\nThe indeterminate ligament category is the weak point. MRI has low specificity, so it can overcall DLC or PLC injury and push the score toward surgery.\nSLIC reliability: An external validation showed poor inter-rater agreement for morphology (κ = 0.29) and only moderate agreement for the DLC (κ = 0.46).\nTLICS in practice (pooled analysis, 1,221 patients):\n13.7% of patients scoring ≤3 had surgery.\n6.1% of patients scoring ≥5 were managed nonoperatively.\n49.6% of patients scoring 4 had surgery.\nNeither score accounts for patient factors such as ankylosing spondylitis or DISH, osteoporosis, or comorbidities. The AO Spine systems add these modifiers and also cover the upper cervical and sacral spine.\nGuideline position: The Congress of Neurological Surgeons endorses using TLICS or the AO Spine thoracolumbar system, but finds the evidence insufficient to recommend one universal system that guides treatment and changes outcomes.\n\nWould you like to explore how the AO Spine subaxial and thoracolumbar injury scores compare with SLIC and TLICS in reliability and treatment prediction?\n\nFollow-Up Questions\nMRI accuracy for posterior ligamentous complex injury\nManagement of TLICS 4 burst fractures\nCentral cord syndrome surgical timing\n\nRead aloud: 4 minutes</div><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Spine Injury. American College of Surgeons. Guideline</li><li>Clinical relevance and validity of TLICS system for thoracolumbar spine injury. Scientific Reports. 2020. Park CJ, Kim SK, Lee TM, Park ET.</li><li>Subaxial cervical spine trauma. Current Reviews in Musculoskeletal Medicine. 2016. Feuchtbaum E, Buchowski J, Zebala L. Review</li><li>Modified thoracolumbar injury classification and severity score (TLICS) and its clinical usefulness. Acta Radiologica. 2016. Park HJ, Lee SY, Park NH, et al.</li><li>Congress of Neurological Surgeons Systematic Review and Evidence-Based Guidelines on the Evaluation and Treatment of Patients With Thoracolumbar Spine Trauma: Classification of Injury. Neurosurgery. 2019. Dailey AT, Arnold PM, Anderson PA, et al. Guideline</li><li>AOSpine subaxial cervical spine injury classification system. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2016. Vaccaro AR, Koerner JD, Radcliff KE, et al.</li><li>Concordance and Variability in Thoracolumbar Injury Classification and Severity Score (TLICS)-guided Treatment Decision-Making. Spine. 2026. Emami A, Shaikh S, Rezzadeh K, et al. Recent SR</li><li>An international validation of the AO spine subaxial injury classification system. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2023. Karamian BA, Schroeder GD, Lambrechts MJ, et al.</li><li>When is the circumferential stabilization necessary for subaxial cervical fracture dislocations? The posterior ligament-bone injury classification and severity score: a novel treatment algorithm. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2021. Yang JS, Liu P, Liu TJ, et al.</li><li>A Comprehensive Subaxial Cervical Spine Injury Severity Assessment Model Using Numeric Scores and Its Predictive Value for Surgical Intervention. Journal of Neurotrauma. 2012. Tsou PM, Daffner SD, Holly LT, Shamie AN, Wang JC.</li><li>ESTES recommendation on thoracolumbar spine fractures. European Journal of Trauma and Emergency Surgery : Official Publication of the European Trauma Society. 2024. Wendt K, Nau C, Jug M, et al. Review</li><li>Diagnostic accuracy and clinical utility of mTLICS versus TLICS and TL AOSIS in stratifying three-tier treatment for thoracolumbar injuries: focus on intermediate score range. BMC Musculoskeletal Disorders. 2025. Dao QA, Nguyen VS, Dang VQ, Tran PC, Le DTS.</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>دقت MRI برای آسیب کمپلکس لیگامانی خلفی</li><li>مدیریت شکستگی‌های burst با TLICS ۴</li><li>زمان‌بندی جراحی سندرم طناب مرکزی</li></ul>'
+  },
+  {
+    id: "oe-csf-leak-alarm-signs",
+    num: "۱۴",
+    title: "علائم هشدار نشت CSF",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: علائم هشدار نشت CSF — رینوره یا اتوره‌ی آبکی شفاف، سردرد اورتواستاتیک، و علائم اورژانسی مننژیت، پنوموسفالوس، هماتوم ساب‌دورال و ترومبوز وریدی مغزی؛ با جدول عوارض و تصویربرداری خط اول.",
+    tags: ["CSF Leak", "Rhinorrhea", "Orthostatic Headache", "OpenEvidence"],
+    meta: "OpenEvidence · ۱۸ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "csf leak alarm signs cerebrospinal fluid rhinorrhea otorrhea orthostatic headache meningitis pneumocephalus subdural hematoma cerebral venous thrombosis intracranial hypotension skull base bern openevidence نشت مایع مغزی نخاعی رینوره اتوره سردرد اورتواستاتیک مننژیت پنوموسفالوس",
+    sourceUrl: "https://www.openevidence.com/ask/3cc904c7-bad6-4450-9d77-85219dbff31a",
+    sourceDate: "۱۸ نوامبر ۲۰۲۶ — 18 November 2026",
+    body: '<h4>خلاصه کلیدی</h4><p>علائم هشدار اصلی نشت CSF عبارت‌اند از: رینوره یا اتوره آبکی شفاف (اغلب یک‌طرفه) پس از تروما یا جراحی قاعده جمجمه/سینوس، سردرد اورتواستاتیک که در حالت خوابیده بهتر می‌شود، و — به‌صورت اورژانسی — تب، مننژیسموس، تغییر سطح هوشیاری یا نقص فوکال جدید. این‌ها به مننژیت، پنوموسفالوس، هماتوم ساب‌دورال، ترومبوز وریدی مغزی یا افتادگی شدید مغز اشاره می‌کنند. نشت‌های درمان‌نشده قاعده جمجمه در ۲۵ تا ۵۰٪ موارد به مننژیت منجر می‌شوند، با مرگ‌ومیر تا ۱۰٪.</p><h4>نشت CSF کرانیال (قاعده جمجمه): تظاهر</h4><ul><li>رینوره: شفاف، آبکی، معمولاً یک‌طرفه، بدون احتقان. در حالت ایستاده یا خم‌شدن به جلو بدتر می‌شود و ممکن است مزه شور یا فلزی داشته باشد.</li><li>اتوره یا افیوژن گوش میانی: مایع شفاف از گوش، اغلب پس از شکستگی استخوان تمپورال یا نقص تگمن. ممکن است به‌صورت ترشح شفاف مداوم پس از لوله‌های میرنگوتومی، همراه با کاهش شنوایی هدایتی و پری گوش دیده شود.</li><li>زمینه: تروما علت ۸۰ تا ۹۰٪ نشت‌هاست. حدود ۸۰٪ در ۴۸ ساعت اول و ۹۵٪ در ۳ ماه ظاهر می‌شوند. علل ایاتروژنیک شامل جراحی اندوسکوپیک سینوس، هیپوفیز و قاعده جمجمه جانبی است.</li><li>نشت‌های خودبه‌خودی: در زنان چاق با ویژگی‌های هیپرتانسیون داخل جمجمه‌ای ایدیوپاتیک (سردرد، وزوز ضربان‌دار) به آن‌ها فکر کنید.</li><li>مننژیت باکتریال راجعه، به‌ویژه از پنوموکوک یا H. influenzae غیرکپسوله، باید جست‌وجو برای فیستول پنهان را برانگیزد.</li><li>تأیید: مایع را برای β2-transferrin یا β2-trace protein آزمایش کنید. تست گلوکز منسوخ است.</li></ul><h4>نشت CSF نخاعی / هیپوتانسیون داخل جمجمه‌ای: تظاهر</h4><ul><li>سردرد اورتواستاتیک: در حالت ایستاده بدتر، در حالت خوابیده بهتر، و اغلب با والسالوا بدتر می‌شود. ممکن است سردرد «نیمه دوم روز» باشد، و کیفیت وضعیتی می‌تواند با گذشت زمان محو شود.</li><li>فرم‌های غیرمعمول شایع‌اند، پس نبود یک ویژگی کلاسیک نشت را رد نمی‌کند. حدود ۳٪ بیماران سردرد ندارند، و حدود ۸٪ سردرد بدون الگوی اورتواستاتیک دارند. برخی حتی سردرد اورتواستاتیک معکوس دارند.</li><li>علائم همراه: درد گردن یا بین کتفی، تهوع، شنوایی خفه، وزوز ضربان‌دار، سرگیجه، فتوفوبی و کندی شناختی.</li><li>نوروپاتی‌های کرانیال: دوبینی از فلج عصب ششم، و پارستزی صورت.</li><li>تظاهرات نادر: رادیکولوپاتی یا میلوپاتی، آمیوتروفی دوطرفه بازویی، گالاکتوره یا هیپرپرولاکتینمی، و انسفالوپاتی.</li><li>عوامل خطر: پونکسیون کمری، اپیدورال یا جراحی نخاعی اخیر؛ تروما؛ و اختلالات بافت همبند (مارفان، اهلرز-دانلوس).</li></ul><h4>علائمی که نیاز به ارزیابی اورژانسی یا فوری دارند</h4><ul><li>تب، سفتی گردن، فتوفوبی یا گیجی در هر بیمار با نشت شناخته‌شده یا مشکوک: به‌عنوان مننژیت باکتریال درمان کنید. کشت بگیرید و آنتی‌بیوتیک تجربی را بدون تأخیر شروع کنید. سفتی گردن و فتوفوبی می‌توانند در خود هیپوتانسیون داخل جمجمه‌ای هم رخ دهند، پس تب و تغییر وضعیت ذهنی ویژگی‌هایی‌اند که این دو را از هم جدا می‌کنند.</li><li>افت سطح هوشیاری یا کما: افتادگی شدید مغز با فشردگی ساقه مغز را مطرح می‌کند. قرار دادن بیمار در وضعیت ترندلنبورگ ممکن است تا زمان ترتیب درمان قطعی کمک کند.</li><li>سردردی که از اورتواستاتیک به ثابت یا غیرموضعی تغییر می‌کند، یا نقص فوکال جدید: به هماتوم ساب‌دورال مشکوک شوید.</li><li>تشنج جدید، نقص فوکال یا پاپیل‌ادم: به ترومبوز وریدی مغزی مشکوک شوید.</li><li>رینوره شفاف پس از ترومای سر یا جراحی اخیر قاعده جمجمه/سینوس، به‌ویژه با سردرد یا تغییر وضعیت ذهنی: به پنوموسفالوس مشکوک شوید، که می‌تواند به پنوموسفالوس تنش‌زا تبدیل شود. CT بگیرید.</li><li>آسیب نافذ قاعده جمجمه: موربیدیتی و خطر عفونت بالاتری دارد.</li><li>نشت مداوم از محل برش یا زخم پس از کرانیوتومی یا جراحی ستون فقرات: خطر مننژیت و عفونت زخم را به‌شدت افزایش می‌دهد. در یک مطالعه، نشت پس از عمل مننژیت را با OR برابر ۴۸ پیش‌بینی کرد.</li><li>سردرد شدید پس از blood patch اپیدورال یا ترمیم نشت (اغلب در حالت خوابیده بدتر، با تهوع یا تاری دید): هیپرتانسیون داخل جمجمه‌ای rebound را در نظر بگیرید.</li></ul><h4>عوارضی که باید مراقبشان بود</h4><div class="table-scroll"><table><thead><tr><th>عارضه</th><th>زمینه اصلی</th><th>سرنخ‌ها</th></tr></thead><tbody><tr><td>مننژیت باکتریال (اغلب راجعه)</td><td>نشت‌های کرانیال؛ نشت‌های پس از عمل</td><td>تب، مننژیسموس، تغییر وضعیت ذهنی؛ عود با وجود ترمیم یا واکسیناسیون</td></tr><tr><td>پنوموسفالوس / آبسه مغزی</td><td>نشت‌های تروماتیک یا ایاتروژنیک قاعده جمجمه</td><td>سردرد، وخامت، علائم فوکال</td></tr><tr><td>هیگروما یا هماتوم ساب‌دورال</td><td>نشت نخاعی / هیپوتانسیون داخل جمجمه‌ای</td><td>سردرد الگوی موضعی‌اش را از دست می‌دهد، نقص فوکال</td></tr><tr><td>ترومبوز وریدی مغزی</td><td>نشت نخاعی / هیپوتانسیون داخل جمجمه‌ای</td><td>سردرد مداوم، تشنج، نقص</td></tr><tr><td>افتادگی مغز ← کما</td><td>نشت نخاعی / هیپوتانسیون داخل جمجمه‌ای</td><td>کاهش هوشیاری</td></tr><tr><td>سیدروز سطحی</td><td>نشت نخاعی طولانی‌مدت</td><td>کاهش شنوایی پیش‌رونده، آتاکسی</td></tr><tr><td>هیپرتانسیون داخل جمجمه‌ای rebound</td><td>پس از blood patch یا ترمیم</td><td>سردرد جدید که اورتواستاتیک نیست یا در حالت خوابیده بدتر است</td></tr></tbody></table></div><h4>تصویربرداری خط اول</h4><ul><li>نشت کرانیال مشکوک: CT با وضوح بالا از قاعده جمجمه، همراه با MR یا CT سیسترنوگرافی برای لوکالیزاسیون.</li><li>نشت نخاعی مشکوک: MRI مغز و ستون فقرات با کنتراست. به دنبال pachymeningeal enhancement، افتادگی مغز، احتقان وریدی، هیپرمی هیپوفیز و کلکسیون‌های ساب‌دورال باشید. سپس برای لوکالیزاسیون نشت از میلوگرافی (CT یا digital subtraction) استفاده کنید.</li><li>MRI طبیعی یا فشار بازشونده طبیعی نشت را رد نمی‌کند. MRI مغز در حدود ۲۰٪ بیماران طبیعی است، و فشار بازشونده در تا دو سوم موارد طبیعی است.</li></ul><h4>متن کامل انگلیسی (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">The key red flags of a CSF leak are clear watery (often unilateral) rhinorrhea or otorrhea after trauma or skull base/sinus surgery, an orthostatic headache that eases lying flat, and — urgently — fever, meningismus, altered consciousness, or new focal deficits. These point to meningitis, pneumocephalus, subdural hematoma, cerebral venous thrombosis, or severe brain sagging. Untreated skull base leaks lead to meningitis in 25–50% of cases, with mortality up to 10%.\n\nCranial (skull base) CSF leak: presentation\n\nRhinorrhea: clear, watery, usually unilateral, without congestion. It gets worse when upright or leaning forward and may taste salty or metallic.\nOtorrhea or middle ear effusion: clear fluid from the ear, often after a temporal bone fracture or a tegmen defect. It may also show up as persistent clear drainage after myringotomy tubes, along with conductive hearing loss and aural fullness.\nContext: trauma causes 80–90% of leaks. About 80% appear within 48 hours and 95% within 3 months. Iatrogenic causes include endoscopic sinus, pituitary, and lateral skull base surgery.\nSpontaneous leaks: think of these in obese women with features of idiopathic intracranial hypertension (headache, pulsatile tinnitus).\nRecurrent bacterial meningitis, especially from pneumococcus or nonencapsulated H. influenzae, should prompt a search for an occult fistula.\nConfirmation: test the fluid for β2-transferrin or β2-trace protein. A glucose test is outdated.\n\nSpinal CSF leak / intracranial hypotension: presentation\n\nOrthostatic headache: worse when upright, better lying flat, and often worse with Valsalva. It may be a "second-half-of-the-day" headache, and the positional quality can fade over time.\nAtypical forms are common, so a missing classic feature does not rule out a leak. About 3% of patients have no headache, and about 8% have a headache without the orthostatic pattern. Some even have a reverse-orthostatic headache.\nAssociated symptoms: neck or interscapular pain, nausea, muffled hearing, pulsatile tinnitus, vertigo, photophobia, and cognitive slowing.\nCranial neuropathies: diplopia from a sixth nerve palsy, and facial paresthesias.\nRare presentations: radiculopathy or myelopathy, bibrachial amyotrophy, galactorrhea or hyperprolactinemia, and encephalopathy.\nRisk factors: recent lumbar puncture, epidural, or spinal surgery; trauma; and connective tissue disorders (Marfan, Ehlers-Danlos).\n\nSigns that need urgent or emergent evaluation\n\nFever, neck stiffness, photophobia, or confusion in any patient with known or suspected leak: treat as bacterial meningitis. Obtain cultures and start empiric antibiotics without delay. Neck stiffness and photophobia can also occur in intracranial hypotension itself, so fever and altered mental status are the features that separate the two.\nFalling level of consciousness or coma: this suggests severe brain sagging with brainstem compression. Placing the patient in Trendelenburg may help while definitive treatment is arranged.\nHeadache that changes from orthostatic to constant or non-positional, or a new focal deficit: suspect a subdural hematoma.\nNew seizures, focal deficits, or papilledema: suspect cerebral venous thrombosis.\nClear rhinorrhea after head trauma or recent skull base/sinus surgery, especially with headache or altered mentation: suspect pneumocephalus, which can become tension pneumocephalus. Get a CT.\nPenetrating skull base injury: carries higher morbidity and infection risk.\nPersistent incisional or wound leak after craniotomy or spine surgery: this sharply raises the risk of meningitis and wound infection. In one study, a postoperative leak predicted meningitis with an OR of 48.\nSevere headache after an epidural blood patch or leak repair (often worse lying down, with nausea or blurred vision): consider rebound intracranial hypertension.\n\nComplications to watch for\n\nComplication | Main setting | Clues\nBacterial meningitis (often recurrent) | Cranial leaks; postoperative leaks | Fever, meningismus, altered mental status; recurrence despite repair or vaccination\nPneumocephalus / brain abscess | Traumatic or iatrogenic skull base leaks | Headache, deterioration, focal signs\nSubdural hygroma or hematoma | Spinal leak / intracranial hypotension | Headache loses its positional pattern, focal deficits\nCerebral venous thrombosis | Spinal leak / intracranial hypotension | Persistent headache, seizures, deficits\nBrain sagging → coma | Spinal leak / intracranial hypotension | Declining consciousness\nSuperficial siderosis | Long-standing spinal leak | Progressive hearing loss, ataxia\nRebound intracranial hypertension | After blood patch or repair | New headache that is not orthostatic or is worse lying down\n\nFirst-line imaging\n\nSuspected cranial leak: high-resolution CT of the skull base, combined with MR or CT cisternography for localization.\nSuspected spinal leak: contrast-enhanced brain and spine MRI. Look for pachymeningeal enhancement, brain sagging, venous engorgement, pituitary hyperemia, and subdural collections. Then use myelography (CT or digital subtraction) to localize the leak.\nA normal MRI or normal opening pressure does not rule out a leak. Brain MRI is normal in about 20% of patients, and opening pressure is normal in up to two-thirds.\n\nFigure 2. Imaging Findings Included in the Final Diagnostic Score A, Coronal T2-weighted magnetic resonance imaging (MRI) with subdural effusion (white arrowhead 1). B, Coronal T1-weighted MRI after gadolinium injection of the same patient, with dural enhancement (white arrowhead 2) and venous engorgement (white arrowhead 3). C, Sagittal T2-weighted MRI with effaced suprasellar cistern (black arrowhead 4; pathologic ≤4 mm), decreased mamillopontine distance (black arrowhead 5; pathologic ≤6.5 mm), and effaced prepontine cistern (black arrowhead 6; pathologic ≤5 mm).\nAssessing Spinal Cerebrospinal Fluid Leaks in Spontaneous Intracranial Hypotension With a Scoring System Based on Brain Magnetic Resonance Imaging Findings. JAMA Neurol. 1 May 2019.\nContent used under license from the JAMA Network®\n© American Medical Association\n\nWould you like to explore whether vaccination or antibiotic prophylaxis is recommended for patients with a skull base CSF leak?\n\nFollow-Up Questions\nBern score for spinal CSF leak probability\nCSF-venous fistula diagnosis and embolization\nSpontaneous skull base leaks and intracranial hypertension\n\nRead aloud: 4 minutes</div><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Rhinitis 2020: A practice Parameter Update. The Journal of Allergy and Clinical Immunology. 2020. Dykewicz MS, Wallace DV, Amrol DJ, et al. Guideline Summary</li><li>ACR Appropriateness Criteria® Head Trauma: 2021 Update. Journal of the American College of Radiology : JACR. 2021. Expert Panel on Neurological Imaging, Shih RY, Burns J, et al. Guideline Summary</li><li>Spontaneous Intracranial Hypotension. The New England Journal of Medicine. 2021. Schievink WI. Review Summary</li><li>Surgical Repair of Skull Base CSF Leaks after Cisternography Diagnosis: Analysis of Validity and Surgical Outcome and Impact on Future Treatment Strategies. BioMed Research International. 2021. Steiert C, Kraus LM, Roelz R, et al.</li><li>Clinical Presentation and Epidemiology of Spontaneous Cerebrospinal Fluid Leaks. Otolaryngologic Clinics of North America. 2026. Purcell C, Illing EA. Recent Review</li><li>Middle Fossa Approach to Repair Cerebrospinal Fluid Leak. Journal of Medical Insight. 2024. Calhoun D. Cunningham III, MD, Benjamin Park, C. Scott Brown, MD</li><li>Clinical Presentation and Epidemiology of Traumatic and Iatrogenic Cerebrospinal Fluid Leaks. Otolaryngologic Clinics of North America. 2026. Erickson TS, Patel EJ, Loftus PA. Recent Review</li><li>Community-Acquired Bacterial Meningitis in Adults With Cerebrospinal Fluid Leakage. Clinical Infectious Diseases : An Official Publication of the Infectious Diseases Society of America. 2020. Ter Horst L, Brouwer MC, van der Ende A, van de Beek D.</li><li>Detecting the drip: pediatric neuroradiologist guide to spinal CSF leaks. Pediatric Radiology. 2026. Mamlouk MD. Recent Review</li><li>Spontaneous Intracranial Hypotension in Pregnancy. Current Pain and Headache Reports. 2023. Rohatgi VK, Robbins MS, Roytman M, Chazen JL. Review</li><li>Quality of Life in Patients With Confirmed and Suspected Spinal CSF Leaks. Neurology. 2023. Liaw V, McCreary M, Friedman DI. Observational Summary</li><li>Clinical Reasoning: A 32-Year-Old Man With Painless Bilateral Shoulder Girdle Weakness and Atrophy. Neurology. 2024. Gutti NB, Kalita J, Kumar D, Das KK, Neyaz Z. Case Summary</li><li>Abnormal [18F]FDG PET/MRI findings in paraspinal structures of patients with suspected cerebrospinal fluid leak. Scientific Reports. 2021. Yoon D, Cipriano PW, Penticuff R, et al.</li><li>Spontaneous Intracranial Hypotension: Clinical Presentation, Diagnosis, and Treatment Strategies. Neurologic Clinics. 2024. Wu JW, Wang SJ. Review</li><li>Risk Factors for Postoperative Cerebrospinal Fluid Fistulas After Craniotomy and Craniectomy: A Systematic Review and Meta-Analysis. Acta Neurochirurgica. 2025. Palermo M, Zeoli F, Rastegar V, Sturiale CL, Signorelli F. SR</li><li>Outcome of Uncorrected CSF Leak and Consequent Recurrent Meningitis in a Patient: A Case Presentation and Literature Review. British Journal of Neurosurgery. 2020. Soni AJ, Modi G. Review</li><li>Spinal Cerebrospinal Fluid Leaks/Intracranial Hypotension. Neurosurgery Clinics of North America. 2025. Amoozegar F. Review</li><li>Assessing Spinal Cerebrospinal Fluid Leaks in Spontaneous Intracranial Hypotension With a Scoring System Based on Brain Magnetic Resonance Imaging Findings. JAMA Neurology. 2019. Dobrocky T, Grunder L, Breiding PS, et al. Observational Summary</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>نمره Bern برای احتمال نشت CSF نخاعی</li><li>تشخیص و آمبولیزاسیون فیستول CSF-وریدی</li><li>نشت‌های خودبه‌خودی قاعده جمجمه و هیپرتانسیون داخل جمجمه‌ای</li></ul>'
+  },
+  {
+    id: "oe-icp-waveform-amplitude",
+    num: "۱۵",
+    title: "دامنه موج ICP",
+    cat: "openevidence",
+    catLabel: "درس‌های OpenEvidence",
+    accent: "var(--teal-dark)",
+    catBg: "var(--teal-soft)",
+    catFg: "var(--teal-dark)",
+    excerpt: "جزوه‌ی فارسی تخصصی: دامنه پالس ICP ‏(AmpICP) — اجزای موج و سه قله‌ی P1، P2 و P3، عوامل تعیین‌کننده‌ی دامنه و مخدوش‌کننده‌ها، تغییر دامنه و شکل موج با افت کامپلاینس و شاخص RAP، و کاربرد بالینی در TBI.",
+    tags: ["AmpICP", "P1–P3", "RAP", "OpenEvidence", ".succinct"],
+    meta: "OpenEvidence · ۲۱ نوامبر ۲۰۲۶",
+    hasPearls: false,
+    keywords: "icp waveform amplitude ampicp pulse amplitude intracranial pressure p1 p2 p3 rap compliance elastance lundberg psi tbi openevidence succinct دامنه موج فشار داخل جمجمه کامپلاینس الاستانس",
+    question: "Amplitude of the wave of the icp",
+    sourceUrl: "https://www.openevidence.com/ask/34560da4-d37d-4aec-a204-517babf8c2cd",
+    sourceDate: "۲۱ نوامبر ۲۰۲۶ — 21 November 2026",
+    body: '<h4>تعریف</h4><p>دامنه پالس <span class="ltr">ICP</span> ‏(<span class="ltr">AmpICP</span>) ارتفاع قله تا دره‌ی موج پالس قلبی است، معمولاً حدود ۱ تا ۴ <span class="ltr">mmHg</span> با کامپلاینس طبیعی. این نشان‌دهنده‌ی حجم خون شریانی مغزی است که با هر <span class="ltr">stroke volume</span> وارد می‌شود، ضرب در شیب (الاستانس) منحنی فشار–حجم در ICP فعلی. دامنه با افت کامپلاینس بالا می‌رود و <span class="ltr">P2</span> رشد می‌کند تا از <span class="ltr">P1</span> بلندتر شود. رقم ۱ تا ۴ mmHg یک بازه‌ی رایج است، نه یک آستانه‌ی معتبر؛ دامنه هیچ آستانه‌ی غیرطبیعی جهانی ندارد.</p><p>این پاسخ در OpenEvidence با Dotflow ‏<span class="ltr">.succinct</span> گرفته شده است.</p><h4>اجزای موج ICP</h4><ul><li><b>موج پالس قلبی:</b> ‏P1، ‏P2 و ‏P3، که در ادامه شرح داده شده‌اند.</li><li><b>موج تنفسی:</b> تغییرات فشار وریدی ناشی از فشار داخل قفسه سینه.</li><li><b>امواج آهسته:</b> امواج <span class="ltr">Lundberg A</span> (پلاتو) و <span class="ltr">B</span>.</li></ul><h4>سه قله</h4><div class="table-scroll"><table><thead><tr><th>قله</th><th>نام</th><th>شرح و اهمیت</th></tr></thead><tbody><tr><td><span class="ltr">P1</span></td><td>موج percussive</td><td>پالس سیستولیک شریانی که از طریق شبکه کوروئید و شریان‌ها منتقل می‌شود. ارتفاع آن عمدتاً فشار شریانی و فشار پالس را دنبال می‌کند. به‌طور طبیعی بلندترین قله است.</td></tr><tr><td><span class="ltr">P2</span></td><td>موج tidal</td><td>پالس شریانی که از پارانشیم مغز بازمی‌گردد. ویژگی‌های الاستیک مغز را منعکس می‌کند، پس نشانگر اصلی کامپلاینس است.</td></tr><tr><td><span class="ltr">P3</span></td><td>موج dicrotic</td><td>بسته‌شدن دریچه آئورت. پس از <span class="ltr">dicrotic notch</span> می‌آید.</td></tr></tbody></table></div><p>الگوی طبیعی: <b><span class="ltr">P1 &gt; P2 &gt; P3</span></b>.</p><h4>چه چیزی دامنه را تعیین می‌کند</h4><ul><li><b>حجم ضربانی:</b> ‏stroke volume شریانی مغزی، ناشی از برون‌ده قلبی، فشار پالس شریانی و قطر عروق. وازودیلاسیون، مثلاً از هیپرکاپنی، آن را افزایش می‌دهد.</li><li><b>الاستانس:</b> موقعیت روی منحنی نمایی فشار–حجم. همان پالس حجم در جایی که منحنی شیب‌دار است، نوسان فشار بزرگ‌تری می‌دهد.</li><li><b>ICP میانگین:</b> دامنه در <span class="ltr">TBI</span> تقریباً خطی با ICP میانگین افزایش می‌یابد.</li></ul><p><b>عوامل مخدوش‌کننده:</b></p><ul><li>فشار شریانی می‌تواند دامنه را مستقل از کامپلاینس تغییر دهد.</li><li>سن: سفت‌شدن عروق و مغز دامنه را بالا می‌برد و شکل موج را تغییر می‌دهد.</li><li>فشار ورید مرکزی: ‏<span class="ltr">CVP</span> بالا موج را گرد می‌کند.</li><li>فنی: ترانسدیوسر <span class="ltr">damped</span> یا معیوب می‌تواند تراس را مخدوش کند.</li></ul><h4>چگونه دامنه و شکل با کامپلاینس تغییر می‌کنند</h4><div class="table-scroll"><table><thead><tr><th>ذخیره جبرانی</th><th>دامنه</th><th>RAP</th><th>شکل موج</th></tr></thead><tbody><tr><td>خوب (بخش تخت منحنی)</td><td>کوچک؛ با بالا رفتن ICP به‌سختی تغییر می‌کند</td><td>نزدیک ۰</td><td>P1 غالب</td></tr><tr><td>در حال کاهش (بخش شیب‌دار منحنی)</td><td>هم‌قدم با ICP بالا می‌رود</td><td>نزدیک +۱</td><td>P2 ≥ P1، سپس گرد، سپس مثلثی یا هرمی با یک قله‌ی منفرد</td></tr><tr><td>ICP بحرانی بالا (بالای نقطه شکست فوقانی)</td><td>افت می‌کند، حتی با ادامه‌ی افزایش ICP</td><td>منفی</td><td>نشانه‌ی کلاپس عروق مغزی</td></tr></tbody></table></div><p>در ICP بحرانی بالا، افت دامنه و منفی‌شدن RAP یعنی عروق مغزی در حال کلاپس‌اند، اتورگولاسیون از دست رفته و هرنیاسیون قریب‌الوقوع است.</p><h4>کاربرد بالینی</h4><ul><li>موج ‏<span class="ltr">P2 &gt; P1</span> می‌تواند کامپلاینس ضعیف را پیش از عبور ICP میانگین از ۲۲ <span class="ltr">mmHg</span> نشان دهد. شکل‌های پاتولوژیک حتی وقتی ICP پایین است، پیامد بدتری را پیش‌بینی می‌کنند.</li><li>دامنه بالا و شاخص شکل پالس (<span class="ltr">PSI</span>) بالا با مرگ‌ومیر بالاتر مرتبط‌اند.</li><li><span class="ltr">RAP</span> را به‌عنوان یک شاخص کیفی در نظر بگیرید، نه یک عدد دقیق.</li></ul><h4>متن کامل انگلیسی (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">The ICP pulse amplitude (AmpICP) is the peak-to-trough height of the cardiac pulse wave, usually about 1–4 mmHg with normal compliance. It reflects the cerebral arterial blood volume pushed in with each stroke volume, multiplied by the steepness (elastance) of the pressure–volume curve at the current ICP. [1-2] Amplitude rises as compliance falls, and P2 grows until it is taller than P1. [1][3-4] The 1–4 mmHg figure is a commonly quoted range, not a validated cutoff; amplitude has no universal abnormal threshold.\n\nComponents of the ICP waveform\n\nCardiac pulse wave: P1, P2 and P3, described below. [5]\n\nRespiratory wave: venous pressure changes driven by intrathoracic pressure. [6-7]\n\nSlow waves: Lundberg A (plateau) and B waves. [5]\n\nThe three peaks\n\nP1 (percussion wave): arterial systolic pulse transmitted through the choroid plexus and arteries. Its height mostly tracks arterial pressure and pulse pressure. Normally it is the tallest peak. [8-10]\n\nP2 (tidal wave): the arterial pulse rebounding off brain parenchyma. It reflects the brain\'s elastic properties, so it is the main compliance marker. [8-9]\n\nP3 (dicrotic wave): aortic valve closure. It follows the dicrotic notch. [9-10]\n\nNormal pattern: P1 > P2 > P3. [3-4][10]\n\nWhat sets the amplitude\n\nPulsatile volume: cerebral arterial stroke volume, driven by cardiac output, arterial pulse pressure and vessel diameter. Vasodilation, for example from hypercapnia, increases it. [1-2]\n\nElastance: the position on the exponential pressure–volume curve. The same pulse of volume gives a bigger pressure swing where the curve is steep. [3][6]\n\nMean ICP: amplitude increases roughly linearly with mean ICP in TBI. [11]\n\nConfounders:\n\nArterial pressure can change amplitude independently of compliance. [1][5]\n\nAge: vascular and brain stiffening raises amplitude and changes waveform shape. [2]\n\nCentral venous pressure: a high CVP rounds the waveform. [6]\n\nTechnical: a damped or faulty transducer can distort the trace.\n\nHow amplitude and shape change with compliance\n\nGood compensatory reserve (flat part of the curve): small amplitude that barely changes as ICP rises, with RAP near 0. Waveform shape is P1 dominant. [1][9]\n\nShrinking reserve (steep part of the curve): amplitude rises in step with ICP, with RAP approaching +1. Waveform shape is P2 ≥ P1, then rounded, then triangular or pyramidal with a single peak. [1][3][12]\n\nCritically high ICP (above the upper breakpoint): amplitude falls even as ICP keeps rising, and RAP turns negative. This means the cerebral vessels are collapsing, autoregulation is lost and herniation is imminent. [1][9][13]\n\nClinical use:\n\nA P2 > P1 waveform can signal poor compliance before mean ICP crosses 22 mmHg. Pathological shapes predict worse outcome even when ICP is low. [11][14]\n\nHigh amplitude and high pulse shape index (PSI) are linked to higher mortality. [11]\n\nTreat RAP as a qualitative index, not a precise number. [1]\n\nThe figure from Bögli et al. shows the pressure–volume curve with RAP zones and the matching waveform shapes:\n\nFigure 5. Cerebrospinal pressure volume curve and pulse shape index.\nUnlocking the potential of high-resolution multimodality neuromonitoring for traumatic brain injury management: lessons and insights from cases, events, and patterns. Crit Care. 31 March 2025.\nUsed under license from Springer Nature\n\nWould you like to explore how waveform-derived compliance markers (P2/P1, RAP, PSI) should change TBI management when mean ICP is still under threshold?\n\nFollow-Up Questions\nLundberg A and B wave management\nNoninvasive ICP waveform monitoring accuracy\nRAP-guided optimal ICP targets\n\nRead aloud: 3 minutes</div><h4>منابع</h4><div class="refs" dir="ltr" lang="en"><ol><li>Intracranial compliance monitoring using pulse shape index in traumatic brain injury: relation to cerebral physiology and clinical outcome. Critical Care. 2026. Svedung Wettervik T, Beqiri E, Hånell A, et al. Recent</li><li>Impact of age and mean intracranial pressure on the morphology of intracranial pressure waveform and its association with mortality in traumatic brain injury. Critical Care. 2025. Kasprowicz M, Mataczyński C, Uryga A, et al.</li><li>Intracranial pulse pressure waveform analysis using the higher harmonics centroid. Acta Neurochirurgica. 2021. Zakrzewska AP, Placek MM, Czosnyka M, Kasprowicz M, Lang EW.</li><li>Observational study of intracranial compliance analysis in neurologically healthy pediatric patients using a non-invasive device. Scientific Reports. 2024. Karuta SCV, Folchini CM, Fachi MM, et al. Observational</li><li>Analysis of Intracranial Pressure. The Neuroscientist : A Review Journal Bringing Neurobiology, Neurology and Psychiatry. 2013. Di Ieva A, Schmitz EM, Cusimano MD. Review</li><li>Cerebrospinal fluid dynamics in idiopathic intracranial hypertension: a literature review and validation of contemporary findings. Acta Neurochirurgica. 2021. Kaipainen AL, Martoma E, Puustinen T, et al. Review</li><li>The best marker for guiding the clinical management of patients with raised intracranial pressure—the RAP index or the mean pulse amplitude? Acta Neurochirurgica. 2016. Hall A, O\'Kane R. Review</li><li>Noninvasive detection of elevated ICP using spontaneous tympanic membrane pulsation. Scientific Reports. 2021. Dhar R, Sandler RH, Manwaring K, Kostick N, Mansy HA.</li><li>Unlocking the potential of high-resolution multimodality neuromonitoring for traumatic brain injury management: lessons and insights from cases, events, and patterns. Critical Care. 2025. Bögli SY, Beqiri E, Olakorede I, et al. Review</li><li>Noninvasive intracranial pressure monitoring in women with migraine. Scientific Reports. 2022. Rossi DM, Bevilaqua-Grossi D, Mascarenhas S, et al.</li><li>Analysis of Intracranial Pressure Pulse Waveform in Traumatic Brain Injury Patients: A CENTER-TBI Study. Journal of Neurosurgery. 2023. Uryga A, Ziółkowski A, Kazimierska A, et al.</li><li>Relationship between the shape of intracranial pressure pulse waveform and computed tomography characteristics in patients after traumatic brain injury. Critical Care. 2023. Kazimierska A, Uryga A, Mataczyński C, et al.</li><li>Developmental Physiology of the Central Nervous System. Gregory\'s Pediatric Anesthesia. 2020. Zoel Quinonez, R. Blaine Easley, Bruno Bissonnette, et al.</li><li>Intracranial Pressure Monitoring in Adult Patients With Traumatic Brain Injury: Challenges and Innovations. The Lancet. Neurology. 2024. Zoerle T, Beqiri E, Åkerlund CAI, et al. Review</li></ol></div><h4>پرسش‌های پیگیری</h4><ul><li>مدیریت امواج Lundberg A و B</li><li>دقت پایش غیرتهاجمی موج ICP</li><li>اهداف بهینه ICP هدایت‌شده با RAP</li></ul>'
+  }
+];
+
+var FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+function faNum(n){ return String(n).replace(/[0-9]/g, function(d){ return FA_DIGITS[+d]; }); }
+
+var grid = document.getElementById("grid");
+var emptyState = document.getElementById("emptyState");
+var resultCount = document.getElementById("resultCount");
+var footCount = document.getElementById("footCount");
+var searchInput = document.getElementById("searchInput");
+var activeFilter = "all";
+
+function cardHTML(s){
+  var tags = s.tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
+  return '<article class="card" tabindex="0" role="button" data-id="' + s.id + '" style="--card-accent:' + s.accent + ';--cat-bg:' + s.catBg + ';--cat-fg:' + s.catFg + '" aria-label="خواندن خلاصه: ' + s.title + '">' +
+    '<div class="card-top"><span class="cat">' + s.catLabel + '</span><span class="num">خلاصه‌ی ' + s.num + '</span></div>' +
+    '<h3>' + s.title + '</h3>' +
+    '<p>' + s.excerpt + '</p>' +
+    '<div class="tags">' + tags + '</div>' +
+    '<div class="card-foot"><span>' + s.meta + '</span><span class="open-link">خواندن ←</span></div>' +
+    '</article>';
+}
+
+function matches(s){
+  if (activeFilter === "imaging" && s.cat !== "imaging") return false;
+  if (activeFilter === "physics" && s.cat !== "physics") return false;
+  if (activeFilter === "endovascular" && s.cat !== "endovascular") return false;
+  if (activeFilter === "pearls" && !s.hasPearls) return false;
+  if (activeFilter === "openevidence" && s.cat !== "openevidence") return false;
+  var q = searchInput.value.trim().toLowerCase();
+  if (!q) return true;
+  var hay = (s.title + " " + s.excerpt + " " + s.tags.join(" ") + " " + s.keywords + " " + (s.question || "") + " " + (s.body || "")).toLowerCase();
+  return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+}
+
+function render(){
+  var list = SUMMARIES.filter(matches);
+  grid.innerHTML = list.map(cardHTML).join("");
+  emptyState.classList.toggle("show", list.length === 0);
+  grid.style.display = list.length === 0 ? "none" : "";
+  resultCount.textContent = faNum(list.length) + " خلاصه";
+  footCount.textContent = "مجموع کتابخانه: " + faNum(SUMMARIES.length) + " خلاصه";
+  grid.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("click", function(){ openDetail(c.getAttribute("data-id")); });
+    c.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(c.getAttribute("data-id")); } });
+  });
+}
+
+document.getElementById("chips").addEventListener("click", function(e){
+  var btn = e.target.closest(".chip");
+  if (!btn) return;
+  activeFilter = btn.getAttribute("data-filter");
+  this.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch === btn ? "true" : "false"); });
+  render();
+});
+searchInput.addEventListener("input", render);
+document.getElementById("resetBtn").addEventListener("click", function(){
+  searchInput.value = "";
+  activeFilter = "all";
+  document.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch.getAttribute("data-filter") === "all" ? "true" : "false"); });
+  render();
+  searchInput.focus();
+});
+
+/* ---------- Detail ---------- */
+var listView = document.getElementById("listView");
+var detailView = document.getElementById("detailView");
+var detailContent = document.getElementById("detailContent");
+var relatedBox = document.getElementById("relatedBox");
+
+var currentSummaryId = null;
+
+function openDetail(id){
+  var s = null;
+  SUMMARIES.forEach(function(x){ if (x.id === id) s = x; });
+  if (!s) return;
+  currentSummaryId = id;
+  var tags = s.tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
+  detailContent.innerHTML =
+    '<div class="detail-head">' +
+      '<span class="cat" style="--cat-bg:' + s.catBg + ';background:' + s.catBg + ';color:' + s.catFg + ';font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:999px">' + s.catLabel + ' · خلاصه‌ی ' + s.num + '</span>' +
+      '<h2>' + s.title + '</h2>' +
+      '<p class="sub">' + s.excerpt + '</p>' +
+      '<div class="detail-meta">' + tags + '<span class="tag">' + s.meta + '</span></div>' +
+      (s.sourceUrl ? '<div class="source-box"><span>منبع: <b>' + (s.sourceLabel || 'OpenEvidence') + '</b></span><span class="sep">·</span><span>' + (s.sourceDate || '۱۵ نوامبر ۲۰۲۶ — 15 November 2026') + '</span><span class="sep">·</span><a href="' + s.sourceUrl + '" target="_blank" rel="noopener">' + (s.sourceLinkText || 'مشاهده‌ی گفت‌وگو در OpenEvidence ↗') + '</a></div>' : '') +
+    '</div>' +
+    '<div class="article">' + (s.question ? '<p class="oe-q" dir="ltr" lang="en"><b>Question:</b> ' + s.question + '</p>' : '') + s.body + '</div>';
+
+  var others = SUMMARIES.filter(function(x){ return x.id !== id; });
+  relatedBox.innerHTML = '<h4>خلاصه‌های دیگر کتابخانه</h4><div class="grid">' + others.map(cardHTML).join("") + '</div>';
+  relatedBox.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("click", function(){ openDetail(c.getAttribute("data-id")); });
+    c.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(c.getAttribute("data-id")); } });
+  });
+
+  listView.classList.add("hide");
+  detailView.classList.add("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("backBtn").addEventListener("click", function(){
+  detailView.classList.remove("show");
+  listView.classList.remove("hide");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------- Export: Markdown ---------- */
+function getCurrentSummary(){
+  var found = null;
+  SUMMARIES.forEach(function(x){ if (x.id === currentSummaryId) found = x; });
+  return found;
+}
+
+function collapseWs(t){ return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
+function escapeCell(t){ return collapseWs(t).replace(/\|/g, "\\|"); }
+
+function inlineMd(node){
+  var out = "";
+  node.childNodes.forEach(function(ch){
+    if (ch.nodeType === 3) { out += ch.textContent; return; }
+    if (ch.nodeType !== 1) return;
+    var tag = ch.tagName.toLowerCase();
+    if (tag === "br") { out += "\n"; return; }
+    if (tag === "b" || tag === "strong") { out += "**" + collapseWs(inlineMd(ch)) + "**"; return; }
+    if (tag === "i" || tag === "em") { out += "*" + collapseWs(inlineMd(ch)) + "*"; return; }
+    if (tag === "a") {
+      var href = ch.getAttribute("href") || "";
+      var txt = collapseWs(inlineMd(ch)) || href;
+      out += href ? ("[" + txt + "](" + href + ")") : txt;
+      return;
+    }
+    if (tag === "ul" || tag === "ol") return; /* nested lists handled by block converter */
+    out += inlineMd(ch);
+  });
+  return out;
+}
+
+function listMd(listEl, ordered, indent){
+  indent = indent || "";
+  var lines = [];
+  var idx = 0;
+  Array.prototype.forEach.call(listEl.children, function(li){
+    if (li.tagName.toLowerCase() !== "li") return;
+    idx++;
+    var marker = ordered ? (idx + ". ") : "- ";
+    var text = collapseWs(inlineMd(li));
+    lines.push(indent + marker + text);
+    Array.prototype.forEach.call(li.children, function(sub){
+      var t = sub.tagName.toLowerCase();
+      if (t === "ul") lines.push(listMd(sub, false, indent + "  "));
+      else if (t === "ol") lines.push(listMd(sub, true, indent + "  "));
+    });
+  });
+  return lines.join("\n");
+}
+
+function tableMd(tableEl){
+  var headCells = [];
+  var headRow = tableEl.querySelector("thead tr");
+  if (headRow) {
+    Array.prototype.forEach.call(headRow.children, function(c){ headCells.push(escapeCell(c.textContent)); });
+  }
+  var bodyRows = [];
+  var body = tableEl.querySelector("tbody") || tableEl;
+  Array.prototype.forEach.call(body.querySelectorAll("tr"), function(tr){
+    if (headRow && tr === headRow) return;
+    var cells = [];
+    Array.prototype.forEach.call(tr.children, function(c){ cells.push(escapeCell(c.textContent)); });
+    if (cells.length) bodyRows.push(cells);
+  });
+  if (!headCells.length && bodyRows.length) headCells = bodyRows.shift();
+  if (!headCells.length) return "";
+  var cols = headCells.length;
+  bodyRows.forEach(function(r){ while (r.length < cols) r.push(""); });
+  var lines = [];
+  lines.push("| " + headCells.join(" | ") + " |");
+  lines.push("| " + headCells.map(function(){ return "---"; }).join(" | ") + " |");
+  bodyRows.forEach(function(r){ lines.push("| " + r.slice(0, cols).join(" | ") + " |"); });
+  return lines.join("\n");
+}
+
+function blocksMd(node){
+  var parts = [];
+  node.childNodes.forEach(function(ch){
+    if (ch.nodeType === 3) {
+      var t = collapseWs(ch.textContent);
+      if (t) parts.push(t);
+      return;
+    }
+    if (ch.nodeType !== 1) return;
+    var tag = ch.tagName.toLowerCase();
+    var cls = ch.getAttribute("class") || "";
+    if (tag === "h4") { parts.push("## " + collapseWs(inlineMd(ch))); return; }
+    if (tag === "h5") { parts.push("### " + collapseWs(inlineMd(ch))); return; }
+    if (tag === "p") { var pt = collapseWs(inlineMd(ch)); if (pt) parts.push(pt); return; }
+    if (tag === "ul") { parts.push(listMd(ch, false, "")); return; }
+    if (tag === "ol") {
+      if (cls.indexOf("steps") !== -1) {
+        var stepLines = [];
+        Array.prototype.forEach.call(ch.children, function(li, i){
+          if (li.tagName.toLowerCase() !== "li") return;
+          var bEl = li.querySelector("b");
+          var spanEl = li.querySelector("span");
+          var title = bEl ? collapseWs(bEl.textContent) : "";
+          var desc = spanEl ? collapseWs(spanEl.textContent) : collapseWs(inlineMd(li));
+          stepLines.push((i + 1) + ". **" + title + "**" + (desc ? " — " + desc : ""));
+        });
+        parts.push(stepLines.join("\n"));
+      } else {
+        parts.push(listMd(ch, true, ""));
+      }
+      return;
+    }
+    if (tag === "table") { parts.push(tableMd(ch)); return; }
+    if (tag === "div" && cls.indexOf("table-scroll") !== -1) {
+      var tbl = ch.querySelector("table");
+      if (tbl) parts.push(tableMd(tbl));
+      return;
+    }
+    if (tag === "div" && cls.indexOf("oe-text") !== -1) {
+      parts.push(ch.textContent.replace(/[ \t]+\n/g, "\n").trim());
+      return;
+    }
+    if (tag === "div" && cls.indexOf("hook") !== -1) {
+      var big = ch.querySelector(".big");
+      var hp = ch.querySelector("p");
+      var bigTxt = big ? collapseWs(big.textContent) : "";
+      var hookTxt = hp ? collapseWs(inlineMd(hp)) : collapseWs(inlineMd(ch));
+      parts.push((bigTxt ? "**" + bigTxt + "** — " : "") + hookTxt);
+      return;
+    }
+    /* .pearls, .refs, .oe-q wrapper and any other container: recurse */
+    var inner = blocksMd(ch);
+    if (inner) parts.push(inner);
+  });
+  return parts.filter(function(p){ return p && String(p).trim(); }).join("\n\n");
+}
+
+function summaryDateLabel(s){
+  if (s.sourceDate) return s.sourceDate.split(" — ")[0].trim();
+  if (s.meta && s.meta.indexOf("·") !== -1) return s.meta.split("·").slice(1).join("·").trim();
+  return "";
+}
+
+function buildMarkdown(s){
+  var lines = [];
+  lines.push("# " + s.title);
+  lines.push("");
+  lines.push("- **دسته:** " + s.catLabel);
+  var d = summaryDateLabel(s);
+  if (d) lines.push("- **تاریخ:** " + d);
+  if (s.sourceUrl) {
+    lines.push("- **منبع:** [" + (s.sourceLabel || "OpenEvidence") + "](" + s.sourceUrl + ")");
+  } else if (s.meta) {
+    lines.push("- **مشخصات:** " + s.meta);
+  }
+  if (s.tags && s.tags.length) lines.push("- **برچسب‌ها:** " + s.tags.join("، "));
+  lines.push("");
+  lines.push("---");
+  lines.push("");
+  if (s.excerpt) { lines.push(s.excerpt); lines.push(""); }
+  if (s.question) { lines.push("> **Question:** " + s.question); lines.push(""); }
+  var tmp = document.createElement("div");
+  tmp.innerHTML = s.body || "";
+  var bodyMd = blocksMd(tmp);
+  if (bodyMd) lines.push(bodyMd);
+  lines.push("");
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+}
+
+function downloadMarkdown(){
+  var s = getCurrentSummary();
+  if (!s) return;
+  var md = buildMarkdown(s);
+  var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = s.id + ".md";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+}
+
+document.getElementById("exportMdBtn").addEventListener("click", downloadMarkdown);
+document.getElementById("exportPdfBtn").addEventListener("click", function(){
+  if (!getCurrentSummary()) return;
+  window.print();
+});
+
+render();
+</script>
+</body>
+</html>
