@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>CSF Leak Alarm Signs — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-openevidence">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/openevidence.html">OpenEvidence Lessons</a><span class="sep">/</span>Lesson 14</p>
+  <div class="read-meta">LESSON 14 OF 21 <span class="dot">·</span> OPENEVIDENCE LESSONS <span class="dot">·</span> ~11 MIN READ <span class="dot">·</span> OPENEVIDENCE · 18 NOVEMBER 2026 <span class="dot">·</span> 18 NOVEMBER 2026</div>
+  <h1 class="read-title">CSF Leak Alarm Signs</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<h4>Key summary</h4><p>The key alarm signs of a CSF leak are: clear watery (often unilateral) rhinorrhea or otorrhea after trauma or skull base/sinus surgery, an orthostatic headache that improves when lying down, and — urgently — fever, meningismus, altered level of consciousness, or a new focal deficit. These point to meningitis, pneumocephalus, subdural hematoma, cerebral venous thrombosis, or severe brain sagging. Untreated skull base leaks lead to meningitis in 25–50% of cases, with mortality up to 10%.</p><h4>Cranial (skull base) CSF leak: presentation</h4><ul><li>Rhinorrhea: clear, watery, usually unilateral, without congestion. It gets worse when upright or leaning forward and may taste salty or metallic.</li><li>Otorrhea or middle ear effusion: clear fluid from the ear, often after a temporal bone fracture or a tegmen defect. It may present as persistent clear drainage after myringotomy tubes, along with conductive hearing loss and aural fullness.</li><li>Context: trauma causes 80–90% of leaks. About 80% appear within the first 48 hours and 95% within 3 months. Iatrogenic causes include endoscopic sinus, pituitary, and lateral skull base surgery.</li><li>Spontaneous leaks: consider these in obese women with features of idiopathic intracranial hypertension (headache, pulsatile tinnitus).</li><li>Recurrent bacterial meningitis, especially from pneumococcus or nonencapsulated H. influenzae, should prompt a search for an occult fistula.</li><li>Confirmation: test the fluid for β2-transferrin or β2-trace protein. The glucose test is outdated.</li></ul><h4>Spinal CSF leak / intracranial hypotension: presentation</h4><ul><li>Orthostatic headache: worse when upright, better lying down, and often worse with Valsalva. It may be a "second-half-of-the-day" headache, and the positional quality can fade over time.</li><li>Atypical forms are common, so the absence of a classic feature does not rule out a leak. About 3% of patients have no headache, and about 8% have a headache without the orthostatic pattern. Some even have a reverse-orthostatic headache.</li><li>Associated symptoms: neck or interscapular pain, nausea, muffled hearing, pulsatile tinnitus, vertigo, photophobia, and cognitive slowing.</li><li>Cranial neuropathies: diplopia from sixth nerve palsy, and facial paresthesias.</li><li>Rare presentations: radiculopathy or myelopathy, bibrachial amyotrophy, galactorrhea or hyperprolactinemia, and encephalopathy.</li><li>Risk factors: recent lumbar puncture, epidural, or spinal surgery; trauma; and connective tissue disorders (Marfan, Ehlers-Danlos).</li></ul><h4>Signs that need urgent or emergent evaluation</h4><ul><li>Fever, neck stiffness, photophobia, or confusion in any patient with a known or suspected leak: treat as bacterial meningitis. Obtain cultures and start empiric antibiotics without delay. Neck stiffness and photophobia can also occur in intracranial hypotension itself, so fever and altered mental status are the features that separate the two.</li><li>Falling level of consciousness or coma: this suggests severe brain sagging with brainstem compression. Placing the patient in the Trendelenburg position may help until definitive treatment is arranged.</li><li>A headache that changes from orthostatic to constant or non-positional, or a new focal deficit: suspect a subdural hematoma.</li><li>New seizures, focal deficits, or papilledema: suspect cerebral venous thrombosis.</li><li>Clear rhinorrhea after head trauma or recent skull base/sinus surgery, especially with headache or altered mental status: suspect pneumocephalus, which can become tension pneumocephalus. Get a CT.</li><li>Penetrating skull base injury: carries higher morbidity and infection risk.</li><li>Persistent incisional or wound leak after craniotomy or spine surgery: sharply increases the risk of meningitis and wound infection. In one study, a postoperative leak predicted meningitis with an OR of 48.</li><li>Severe headache after an epidural blood patch or leak repair (often worse lying down, with nausea or blurred vision): consider rebound intracranial hypertension.</li></ul><h4>Complications to watch for</h4><div class="table-scroll"><table><thead><tr><th>Complication</th><th>Main setting</th><th>Clues</th></tr></thead><tbody><tr><td>Bacterial meningitis (often recurrent)</td><td>Cranial leaks; postoperative leaks</td><td>Fever, meningismus, altered mental status; recurrence despite repair or vaccination</td></tr><tr><td>Pneumocephalus / brain abscess</td><td>Traumatic or iatrogenic skull base leaks</td><td>Headache, deterioration, focal signs</td></tr><tr><td>Subdural hygroma or hematoma</td><td>Spinal leak / intracranial hypotension</td><td>Headache loses its positional pattern, focal deficits</td></tr><tr><td>Cerebral venous thrombosis</td><td>Spinal leak / intracranial hypotension</td><td>Persistent headache, seizures, deficits</td></tr><tr><td>Brain sagging → coma</td><td>Spinal leak / intracranial hypotension</td><td>Declining consciousness</td></tr><tr><td>Superficial siderosis</td><td>Long-standing spinal leak</td><td>Progressive hearing loss, ataxia</td></tr><tr><td>Rebound intracranial hypertension</td><td>After blood patch or repair</td><td>New headache that is not orthostatic or is worse lying down</td></tr></tbody></table></div><h4>First-line imaging</h4><ul><li>Suspected cranial leak: high-resolution CT of the skull base, combined with MR or CT cisternography for localization.</li><li>Suspected spinal leak: contrast-enhanced brain and spine MRI. Look for pachymeningeal enhancement, brain sagging, venous engorgement, pituitary hyperemia, and subdural collections. Then use myelography (CT or digital subtraction) to localize the leak.</li><li>A normal MRI or normal opening pressure does not rule out a leak. Brain MRI is normal in about 20% of patients, and opening pressure is normal in up to two-thirds of cases.</li></ul><h4>Full English text (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">The key red flags of a CSF leak are clear watery (often unilateral) rhinorrhea or otorrhea after trauma or skull base/sinus surgery, an orthostatic headache that eases lying flat, and — urgently — fever, meningismus, altered consciousness, or new focal deficits. These point to meningitis, pneumocephalus, subdural hematoma, cerebral venous thrombosis, or severe brain sagging. Untreated skull base leaks lead to meningitis in 25–50% of cases, with mortality up to 10%.
+
+Cranial (skull base) CSF leak: presentation
+
+Rhinorrhea: clear, watery, usually unilateral, without congestion. It gets worse when upright or leaning forward and may taste salty or metallic.
+Otorrhea or middle ear effusion: clear fluid from the ear, often after a temporal bone fracture or a tegmen defect. It may also show up as persistent clear drainage after myringotomy tubes, along with conductive hearing loss and aural fullness.
+Context: trauma causes 80–90% of leaks. About 80% appear within 48 hours and 95% within 3 months. Iatrogenic causes include endoscopic sinus, pituitary, and lateral skull base surgery.
+Spontaneous leaks: think of these in obese women with features of idiopathic intracranial hypertension (headache, pulsatile tinnitus).
+Recurrent bacterial meningitis, especially from pneumococcus or nonencapsulated H. influenzae, should prompt a search for an occult fistula.
+Confirmation: test the fluid for β2-transferrin or β2-trace protein. A glucose test is outdated.
+
+Spinal CSF leak / intracranial hypotension: presentation
+
+Orthostatic headache: worse when upright, better lying flat, and often worse with Valsalva. It may be a "second-half-of-the-day" headache, and the positional quality can fade over time.
+Atypical forms are common, so a missing classic feature does not rule out a leak. About 3% of patients have no headache, and about 8% have a headache without the orthostatic pattern. Some even have a reverse-orthostatic headache.
+Associated symptoms: neck or interscapular pain, nausea, muffled hearing, pulsatile tinnitus, vertigo, photophobia, and cognitive slowing.
+Cranial neuropathies: diplopia from a sixth nerve palsy, and facial paresthesias.
+Rare presentations: radiculopathy or myelopathy, bibrachial amyotrophy, galactorrhea or hyperprolactinemia, and encephalopathy.
+Risk factors: recent lumbar puncture, epidural, or spinal surgery; trauma; and connective tissue disorders (Marfan, Ehlers-Danlos).
+
+Signs that need urgent or emergent evaluation
+
+Fever, neck stiffness, photophobia, or confusion in any patient with known or suspected leak: treat as bacterial meningitis. Obtain cultures and start empiric antibiotics without delay. Neck stiffness and photophobia can also occur in intracranial hypotension itself, so fever and altered mental status are the features that separate the two.
+Falling level of consciousness or coma: this suggests severe brain sagging with brainstem compression. Placing the patient in Trendelenburg may help while definitive treatment is arranged.
+Headache that changes from orthostatic to constant or non-positional, or a new focal deficit: suspect a subdural hematoma.
+New seizures, focal deficits, or papilledema: suspect cerebral venous thrombosis.
+Clear rhinorrhea after head trauma or recent skull base/sinus surgery, especially with headache or altered mentation: suspect pneumocephalus, which can become tension pneumocephalus. Get a CT.
+Penetrating skull base injury: carries higher morbidity and infection risk.
+Persistent incisional or wound leak after craniotomy or spine surgery: this sharply raises the risk of meningitis and wound infection. In one study, a postoperative leak predicted meningitis with an OR of 48.
+Severe headache after an epidural blood patch or leak repair (often worse lying down, with nausea or blurred vision): consider rebound intracranial hypertension.
+
+Complications to watch for
+
+Complication | Main setting | Clues
+Bacterial meningitis (often recurrent) | Cranial leaks; postoperative leaks | Fever, meningismus, altered mental status; recurrence despite repair or vaccination
+Pneumocephalus / brain abscess | Traumatic or iatrogenic skull base leaks | Headache, deterioration, focal signs
+Subdural hygroma or hematoma | Spinal leak / intracranial hypotension | Headache loses its positional pattern, focal deficits
+Cerebral venous thrombosis | Spinal leak / intracranial hypotension | Persistent headache, seizures, deficits
+Brain sagging → coma | Spinal leak / intracranial hypotension | Declining consciousness
+Superficial siderosis | Long-standing spinal leak | Progressive hearing loss, ataxia
+Rebound intracranial hypertension | After blood patch or repair | New headache that is not orthostatic or is worse lying down
+
+First-line imaging
+
+Suspected cranial leak: high-resolution CT of the skull base, combined with MR or CT cisternography for localization.
+Suspected spinal leak: contrast-enhanced brain and spine MRI. Look for pachymeningeal enhancement, brain sagging, venous engorgement, pituitary hyperemia, and subdural collections. Then use myelography (CT or digital subtraction) to localize the leak.
+A normal MRI or normal opening pressure does not rule out a leak. Brain MRI is normal in about 20% of patients, and opening pressure is normal in up to two-thirds.
+
+Figure 2. Imaging Findings Included in the Final Diagnostic Score A, Coronal T2-weighted magnetic resonance imaging (MRI) with subdural effusion (white arrowhead 1). B, Coronal T1-weighted MRI after gadolinium injection of the same patient, with dural enhancement (white arrowhead 2) and venous engorgement (white arrowhead 3). C, Sagittal T2-weighted MRI with effaced suprasellar cistern (black arrowhead 4; pathologic ≤4 mm), decreased mamillopontine distance (black arrowhead 5; pathologic ≤6.5 mm), and effaced prepontine cistern (black arrowhead 6; pathologic ≤5 mm).
+Assessing Spinal Cerebrospinal Fluid Leaks in Spontaneous Intracranial Hypotension With a Scoring System Based on Brain Magnetic Resonance Imaging Findings. JAMA Neurol. 1 May 2019.
+Content used under license from the JAMA Network®
+© American Medical Association
+
+Would you like to explore whether vaccination or antibiotic prophylaxis is recommended for patients with a skull base CSF leak?
+
+Follow-Up Questions
+Bern score for spinal CSF leak probability
+CSF-venous fistula diagnosis and embolization
+Spontaneous skull base leaks and intracranial hypertension
+
+Read aloud: 4 minutes</div><h4>References</h4><div class="refs" dir="ltr" lang="en"><ol><li>Rhinitis 2020: A practice Parameter Update. The Journal of Allergy and Clinical Immunology. 2020. Dykewicz MS, Wallace DV, Amrol DJ, et al. Guideline Summary</li><li>ACR Appropriateness Criteria® Head Trauma: 2021 Update. Journal of the American College of Radiology : JACR. 2021. Expert Panel on Neurological Imaging, Shih RY, Burns J, et al. Guideline Summary</li><li>Spontaneous Intracranial Hypotension. The New England Journal of Medicine. 2021. Schievink WI. Review Summary</li><li>Surgical Repair of Skull Base CSF Leaks after Cisternography Diagnosis: Analysis of Validity and Surgical Outcome and Impact on Future Treatment Strategies. BioMed Research International. 2021. Steiert C, Kraus LM, Roelz R, et al.</li><li>Clinical Presentation and Epidemiology of Spontaneous Cerebrospinal Fluid Leaks. Otolaryngologic Clinics of North America. 2026. Purcell C, Illing EA. Recent Review</li><li>Middle Fossa Approach to Repair Cerebrospinal Fluid Leak. Journal of Medical Insight. 2024. Calhoun D. Cunningham III, MD, Benjamin Park, C. Scott Brown, MD</li><li>Clinical Presentation and Epidemiology of Traumatic and Iatrogenic Cerebrospinal Fluid Leaks. Otolaryngologic Clinics of North America. 2026. Erickson TS, Patel EJ, Loftus PA. Recent Review</li><li>Community-Acquired Bacterial Meningitis in Adults With Cerebrospinal Fluid Leakage. Clinical Infectious Diseases : An Official Publication of the Infectious Diseases Society of America. 2020. Ter Horst L, Brouwer MC, van der Ende A, van de Beek D.</li><li>Detecting the drip: pediatric neuroradiologist guide to spinal CSF leaks. Pediatric Radiology. 2026. Mamlouk MD. Recent Review</li><li>Spontaneous Intracranial Hypotension in Pregnancy. Current Pain and Headache Reports. 2023. Rohatgi VK, Robbins MS, Roytman M, Chazen JL. Review</li><li>Quality of Life in Patients With Confirmed and Suspected Spinal CSF Leaks. Neurology. 2023. Liaw V, McCreary M, Friedman DI. Observational Summary</li><li>Clinical Reasoning: A 32-Year-Old Man With Painless Bilateral Shoulder Girdle Weakness and Atrophy. Neurology. 2024. Gutti NB, Kalita J, Kumar D, Das KK, Neyaz Z. Case Summary</li><li>Abnormal [18F]FDG PET/MRI findings in paraspinal structures of patients with suspected cerebrospinal fluid leak. Scientific Reports. 2021. Yoon D, Cipriano PW, Penticuff R, et al.</li><li>Spontaneous Intracranial Hypotension: Clinical Presentation, Diagnosis, and Treatment Strategies. Neurologic Clinics. 2024. Wu JW, Wang SJ. Review</li><li>Risk Factors for Postoperative Cerebrospinal Fluid Fistulas After Craniotomy and Craniectomy: A Systematic Review and Meta-Analysis. Acta Neurochirurgica. 2025. Palermo M, Zeoli F, Rastegar V, Sturiale CL, Signorelli F. SR</li><li>Outcome of Uncorrected CSF Leak and Consequent Recurrent Meningitis in a Patient: A Case Presentation and Literature Review. British Journal of Neurosurgery. 2020. Soni AJ, Modi G. Review</li><li>Spinal Cerebrospinal Fluid Leaks/Intracranial Hypotension. Neurosurgery Clinics of North America. 2025. Amoozegar F. Review</li><li>Assessing Spinal Cerebrospinal Fluid Leaks in Spontaneous Intracranial Hypotension With a Scoring System Based on Brain Magnetic Resonance Imaging Findings. JAMA Neurology. 2019. Dobrocky T, Grunder L, Breiding PS, et al. Observational Summary</li></ol></div><h4>Follow-up questions</h4><ul><li>Bern score for spinal CSF leak probability</li><li>CSF-venous fistula diagnosis and embolization</li><li>Spontaneous skull base leaks and intracranial hypertension</li></ul>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="oe-slic-tlics.html"><span class="pn-label">← Previous</span><div class="pn-title">13 · The Difference Between SLIC and TLICS — Both Systems Explained</div></a>
+    <a class="pn next" href="oe-icp-waveform-amplitude.html"><span class="pn-label">Next →</span><div class="pn-title">15 · ICP Waveform Amplitude</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html" class="current"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
