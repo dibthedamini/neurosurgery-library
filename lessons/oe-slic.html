@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Subaxial Injury Classification (SLIC) and Severity Score — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-openevidence">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/openevidence.html">OpenEvidence Lessons</a><span class="sep">/</span>Lesson 12</p>
+  <div class="read-meta">LESSON 12 OF 21 <span class="dot">·</span> OPENEVIDENCE LESSONS <span class="dot">·</span> ~9 MIN READ <span class="dot">·</span> OPENEVIDENCE · 17 NOVEMBER 2026 <span class="dot">·</span> 17 NOVEMBER 2026</div>
+  <h1 class="read-title">Subaxial Injury Classification (SLIC) and Severity Score</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<h4>Definition</h4><p>SLIC is a point-based system for C3–C7 injuries that adds three subscores: injury morphology (0–4), disco-ligamentous complex (DLC) integrity (0–2), and neurological status (0–3, plus 1 for ongoing cord compression with a deficit). A total of 1–3 favors nonoperative care, 5 or more favors surgery, and 4 is left to surgeon judgment. The Spine Trauma Study Group developed it in 2007. It is the subaxial counterpart of TLICS. Note that the incomplete cord injury scoring higher than the complete one is intentional.</p><h4>Scoring table</h4><div class="table-scroll"><table><thead><tr><th>Category</th><th>Finding</th><th>Points</th></tr></thead><tbody><tr><td>Morphology (CT-based)</td><td>No abnormality</td><td>0</td></tr><tr><td></td><td>Compression (visible loss of vertebral body height)</td><td>1</td></tr><tr><td></td><td>Burst</td><td>2 (+1 over compression)</td></tr><tr><td></td><td>Distraction (facet perch, hyperextension)</td><td>3</td></tr><tr><td></td><td>Rotation/translation (facet dislocation, unstable teardrop, advanced flexion-compression)</td><td>4</td></tr><tr><td>DLC</td><td>Intact</td><td>0</td></tr><tr><td></td><td>Indeterminate (isolated interspinous widening, MRI signal change only)</td><td>1</td></tr><tr><td></td><td>Disrupted (disc space widening, facet perch/dislocation, abnormal facet alignment)</td><td>2</td></tr><tr><td>Neurology</td><td>Intact</td><td>0</td></tr><tr><td></td><td>Root injury</td><td>1</td></tr><tr><td></td><td>Complete cord injury</td><td>2</td></tr><tr><td></td><td>Incomplete cord injury</td><td>3</td></tr><tr><td></td><td>Ongoing cord compression with a neurologic deficit</td><td>+1</td></tr></tbody></table></div><h4>Morphology</h4><ul><li>Score only the most severe pattern at a level. The maximum is 4 points.</li><li>Compression and burst: vertebral body height loss. This group also includes nondisplaced or minimally displaced lateral mass and facet fractures caused by lateral compression.</li><li>Distraction: dissociation in the sagittal plane. Two patterns count: flexion-distraction with facet perch, which disrupts the facet capsules; extension-distraction, which disrupts the ALL, disc, and vertebral body.</li><li>Rotation/translation: one segment displaced horizontally on another. Examples are unilateral or bilateral facet fracture-dislocations, a "floating" lateral mass, and pedicle fractures.</li><li>The displacement must not be degenerative.</li><li>Axial angulation of 11° or more suggests rotation.</li><li>Not scored: isolated spinous process fractures and nondisplaced facet fractures.</li></ul><h4>Disco-ligamentous complex</h4><ul><li>What it includes: the ALL and PLL, the intervertebral disc, the ligamentum flavum, the interspinous and supraspinous ligaments, and the facet capsules.</li><li>How to assess it: MRI is best. Injury can also be inferred from CT or radiographs.</li><li>Why it matters: DLC status is a key driver of treatment.</li><li>Main pitfall: MRI has low specificity. A false-positive "indeterminate" or "disrupted" read can raise the score and lead to unnecessary surgery. AO Spine likewise advises against judging posterior ligamentous integrity from MRI alone.</li></ul><h4>Neurological status</h4><ul><li>Points are not in order of severity: an incomplete cord injury (3) scores higher than a complete one (2). This reflects the urgency of decompressing salvageable cord.</li><li>The +1 modifier applies to ongoing cord compression in a patient with a deficit. One example is congenital or spondylotic stenosis causing central cord syndrome without a fracture or ligamentous injury.</li></ul><h4>Management thresholds</h4><ul><li>1–3 points: nonoperative management, such as an orthosis.</li><li>4 points: equipoise. The decision rests on surgeon experience, comorbidities, and patient factors.</li><li>5 or more points: operative stabilization, with decompression if there is a deficit.</li></ul><h4>Worked examples</h4><ul><li>Bilateral facet dislocation (4) + disrupted DLC (2) + incomplete cord injury (3) + ongoing compression (1) = 10. This is clearly operative.</li><li>An isolated compression fracture (1) with an intact DLC and intact neurology = 1. This is nonoperative.</li></ul><h4>Validation and limitations</h4><ul><li>External validation: in 185 patients, actual treatment matched SLIC in 93.6% of nonoperative and 96.3% of operative cases.</li><li>Score ≤3: 94% were managed nonoperatively.</li><li>Score ≥5: 95% had surgery.</li><li>Score 4: 65% were managed nonoperatively.</li><li>Higher scores correlated with more complex treatment (r = 0.77).</li><li>Surgical approach: SLIC does not predict whether to operate anteriorly, posteriorly, or circumferentially.</li><li>Reliability: early studies showed moderate reliability. A later study found poor agreement on morphology (κ = 0.29) and only moderate agreement on DLC (κ = 0.46). This is part of why the AO Spine subaxial classification was developed, with separate facet descriptors and neurologic modifiers.</li><li>What the score leaves out: other factors that affect management include osteoporosis, how long a patient can tolerate immobilization, and institutional resources. Ankylosing spondylitis and DISH are high-risk for unstable extension fractures and are often under-scored.</li></ul><h4>Full English text (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">The SLIC is a point-based system for C3–C7 injuries that adds three subscores: injury morphology (0–4), disco-ligamentous complex (DLC) integrity (0–2), and neurological status (0–3, plus 1 for ongoing cord compression with a deficit). A total of 1–3 favors nonoperative care, ≥5 favors surgery, and 4 is left to surgeon judgment. The Spine Trauma Study Group developed it in 2007. It is the subaxial counterpart of TLICS. Note that the incomplete cord injury scoring higher than the complete one is intentional.
+
+Scoring table
+
+Category | Finding | Points
+Morphology (CT-based) | No abnormality | 0
+ | Compression (visible loss of vertebral body height) | 1
+ | Burst | 2 (+1 over compression)
+ | Distraction (facet perch, hyperextension) | 3
+ | Rotation/translation (facet dislocation, unstable teardrop, advanced flexion-compression) | 4
+DLC | Intact | 0
+ | Indeterminate (isolated interspinous widening, MRI signal change only) | 1
+ | Disrupted (disc space widening, facet perch/dislocation, abnormal facet alignment) | 2
+Neurology | Intact | 0
+ | Root injury | 1
+ | Complete cord injury | 2
+ | Incomplete cord injury | 3
+ | Ongoing cord compression with a neurologic deficit | +1
+
+Morphology
+
+Score only the most severe pattern at a level. The maximum is 4 points.
+Compression and burst: vertebral body height loss. This group also includes nondisplaced or minimally displaced lateral mass and facet fractures caused by lateral compression.
+Distraction: dissociation in the sagittal plane. Two patterns count:
+flexion-distraction with facet perch, which disrupts the facet capsules;
+extension-distraction, which disrupts the ALL, disc, and vertebral body.
+Rotation/translation: one segment displaced horizontally on another. Examples are unilateral or bilateral facet fracture-dislocations, a "floating" lateral mass, and pedicle fractures.
+The displacement must not be degenerative.
+Axial angulation of 11° or more suggests rotation.
+Not scored: isolated spinous process fractures and nondisplaced facet fractures.
+
+Disco-ligamentous complex
+
+What it includes: the ALL and PLL, the intervertebral disc, the ligamentum flavum, the interspinous and supraspinous ligaments, and the facet capsules.
+How to assess it: MRI is best. Injury can also be inferred from CT or radiographs.
+Why it matters: DLC status is a key driver of treatment.
+Main pitfall: MRI has low specificity. A false-positive "indeterminate" or "disrupted" read can raise the score and lead to unnecessary surgery. AO Spine likewise advises against judging posterior ligamentous integrity from MRI alone.
+
+Neurological status
+
+Points are not in order of severity: an incomplete cord injury (3) scores higher than a complete one (2). This reflects the urgency of decompressing salvageable cord.
+The +1 modifier applies to ongoing cord compression in a patient with a deficit. One example is congenital or spondylotic stenosis causing central cord syndrome without a fracture or ligamentous injury.
+
+Management thresholds
+
+1–3 points: nonoperative management, such as an orthosis.
+4 points: equipoise. The decision rests on surgeon experience, comorbidities, and patient factors.
+5 or more points: operative stabilization, with decompression if there is a deficit.
+
+Worked examples:
+Bilateral facet dislocation (4) + disrupted DLC (2) + incomplete cord injury (3) + ongoing compression (1) = 10. This is clearly operative.
+An isolated compression fracture (1) with an intact DLC and intact neurology = 1. This is nonoperative.
+
+Subaxial Injury Classification (SLIC) and Severity Score
+
+Grades a subaxial cervical spine injury (SLICS) and suggests a treatment.
+
+Morphology
+No abnormality +0
+Compression +1
+Burst +2
+Distraction (e.g. facet perch, hyperextension) +3
+Rotation/translation (e.g., facet dislocation, unstable teardrop or advanced staged flexion compression injury) +4
+
+Discoligamentous complex (DLC)
+From imaging (x-ray or MRI)
+Intact +0
+Indeterminate (e.g., isolated interspinous widening, MRI signal change only) +1
+Disrupted (e.g., widening of anterior disc space, facet perch or dislocation, kyphotic deformity) +2
+
+Neurological status
+Judged on physical examination
+Intact +0
+Root injury +1
+Complete cord injury +2
+Incomplete cord injury +3
+
+Please provide more information to compute the score.
+
+Validation and limitations
+
+External validation: in 185 patients, actual treatment matched SLIC in 93.6% of nonoperative and 96.3% of operative cases.
+Score ≤3: 94% were managed nonoperatively.
+Score ≥5: 95% had surgery.
+Score 4: 65% were managed nonoperatively.
+Higher scores correlated with more complex treatment (r = 0.77).
+Surgical approach: SLIC does not predict whether to operate anteriorly, posteriorly, or circumferentially.
+Reliability: early studies showed moderate reliability. A later study found poor agreement on morphology (κ = 0.29) and only moderate agreement on DLC (κ = 0.46). This is part of why the AO Spine subaxial classification was developed, with separate facet descriptors and neurologic modifiers.
+What the score leaves out: other factors that affect management include osteoporosis, how long a patient can tolerate immobilization, and institutional resources. Ankylosing spondylitis and DISH are high-risk for unstable extension fractures and are often under-scored.
+
+Would you like to explore how the AO Spine subaxial classification compares with SLIC, including for choosing the surgical approach?
+
+Follow-Up Questions
+Timing of decompression in cervical spinal cord injury
+Management of unilateral facet fracture-dislocation
+Central cord syndrome without fracture surgical timing
+
+Read aloud: 4 minutes</div><h4>References</h4><div class="refs" dir="ltr" lang="en"><ol><li>Spine Injury. American College of Surgeons. Guideline</li><li>AOSpine subaxial cervical spine injury classification system. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2016. Vaccaro AR, Koerner JD, Radcliff KE, et al.</li><li>Subaxial cervical spine trauma. Current Reviews in Musculoskeletal Medicine. 2016. Feuchtbaum E, Buchowski J, Zebala L. Review</li><li>Subaxial Injury Classification Scoring System Treatment Recommendations: External Agreement Study Based on Retrospective Review of 185 Patients. Spine. 2015. Samuel S, Lin JL, Smith MM, et al.</li><li>When is the circumferential stabilization necessary for subaxial cervical fracture dislocations? The posterior ligament-bone injury classification and severity score: a novel treatment algorithm. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2021. Yang JS, Liu P, Liu TJ, et al.</li><li>The Development and Evaluation of the Subaxial Injury Classification Scoring System for Cervical Spine Trauma. Clinical Orthopaedics and Related Research. 2011. Whang PG, Patel AA, Vaccaro AR. Case</li><li>Subaxial Spine Trauma: Radiological Approach and Practical Implications. Clinical Radiology. 2021. Masson de Almeida Prado R, Masson de Almeida Prado JL, Ueta RHS, Guimarães JB, Yamada AF. Review</li><li>An international validation of the AO spine subaxial injury classification system. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2023. Karamian BA, Schroeder GD, Lambrechts MJ, et al.</li><li>A Comprehensive Subaxial Cervical Spine Injury Severity Assessment Model Using Numeric Scores and Its Predictive Value for Surgical Intervention. Journal of Neurotrauma. 2012. Tsou PM, Daffner SD, Holly LT, Shamie AN, Wang JC.</li><li>Early versus delayed decompression for traumatic cervical spinal cord injury: application of the AOSpine subaxial cervical spinal injury classification system to guide surgical timing. European Spine Journal : Official Publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2019. Du JP, Fan Y, Zhang JN, et al.</li></ol></div><h4>Follow-up questions</h4><ul><li>Timing of decompression in cervical spinal cord injury</li><li>Management of unilateral facet dislocation</li><li>Surgical timing of central cord syndrome without fracture</li></ul>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="oe-eye-scores.html"><span class="pn-label">← Previous</span><div class="pn-title">11 · Eye Scores: GCS vs FOUR</div></a>
+    <a class="pn next" href="oe-slic-tlics.html"><span class="pn-label">Next →</span><div class="pn-title">13 · The Difference Between SLIC and TLICS — Both Systems Explained</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html" class="current"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
