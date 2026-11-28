@@ -8,303 +8,343 @@
 <title>کتابخانه‌ی خلاصه‌های نوروسرجری</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F4F1EA;
-    --bg-2:#ECE8DD;
-    --surface:#FFFFFF;
-    --surface-2:#FAF8F3;
-    --ink:#0E1E38;
-    --ink-2:#2B3A52;
-    --muted:#4E5A65;
-    --line:#DDD6C6;
-    --line-2:#CFC7B2;
-    --navy:#0E1E38;
-    --teal:#1F8A95;
-    --teal-dark:#004C54;
-    --sage:#4A7A6E;
-    --ochre:#DDA15E;
-    --ochre-soft:#F7E8D2;
-    --teal-soft:#E1F0F1;
-    --sage-soft:#E4EFEA;
-    --shadow:0 1px 2px rgba(14,30,56,.06),0 10px 28px -18px rgba(14,30,56,.35);
-    --radius:14px;
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0B1526;
-      --bg-2:#0E1E38;
-      --surface:#13233D;
-      --surface-2:#162941;
-      --ink:#F1EDE2;
-      --ink-2:#D8DEE8;
-      --muted:#9AA7B8;
-      --line:#263A58;
-      --line-2:#33496E;
-      --navy:#F1EDE2;
-      --teal:#4FB3BC;
-      --teal-dark:#7ECFD6;
-      --sage:#7FB3A4;
-      --ochre:#DDA15E;
-      --ochre-soft:#2A2418;
-      --teal-soft:#14323A;
-      --sage-soft:#17302A;
-      --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 30px -18px rgba(0,0,0,.7);
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-    line-height:1.75;-webkit-font-smoothing:antialiased;
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Vazirmatn", system-ui, sans-serif;
+    font-size:17px;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
   }
+  .mono{font-family:"Courier Prime", ui-monospace, monospace}
   a{color:inherit}
-  button,input{font:inherit;color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 72px}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
-  /* ---------- Header ---------- */
-  header{padding:38px 0 8px}
-  .topline{display:flex;align-items:center;gap:10px;color:var(--teal-dark);font-weight:700;font-size:.86rem;letter-spacing:.01em}
-  .topline .dot{width:7px;height:7px;border-radius:50%;background:var(--ochre);flex:none}
-  h1{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.25;font-weight:900;margin:10px 0 8px;letter-spacing:-.01em}
-  h1 .accent{color:var(--teal)}
-  .lead{color:var(--muted);font-size:1.02rem;max-width:56ch;margin:0}
-  .lead b{color:var(--ink-2);font-weight:700}
-
-  /* ---------- Toolbar ---------- */
-  .toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:18px 0 14px;margin-top:22px;border-bottom:1px solid var(--line)}
-  .searchbox{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:6px 8px 6px 18px;box-shadow:var(--shadow)}
-  .searchbox svg{flex:none;color:var(--muted);margin-inline-start:8px}
-  .searchbox input{flex:1;border:0;background:transparent;outline:none;font-size:1rem;padding:8px 0;min-width:0}
-  .searchbox input::placeholder{color:var(--muted)}
-  .count{flex:none;font-size:.82rem;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:5px 12px;white-space:nowrap}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  .chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:7px 16px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s ease}
-  .chip:hover{border-color:var(--teal);color:var(--teal-dark)}
-  .chip[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
-  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{background:var(--ochre);color:#0E1E38;border-color:var(--ochre)} }
-
-  /* ---------- Shelf / Cards ---------- */
-  .shelf-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 2px 14px}
-  .shelf-label h2{font-size:1.05rem;font-weight:800;margin:0}
-  .shelf-label span{font-size:.85rem;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:580px){.grid{grid-template-columns:1fr}}
-
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px 20px 16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;
-    box-shadow:var(--shadow);text-align:right;position:relative;overflow:hidden;
-    transition:transform .16s ease,border-color .16s ease;
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
   }
-  .card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--card-accent,var(--teal))}
-  .card:hover{transform:translateY(-3px);border-color:var(--line-2)}
-  .card:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .cat{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--cat-bg,var(--teal-soft));color:var(--cat-fg,var(--teal-dark))}
-  .num{font-size:.8rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
-  .card h3{font-size:1.18rem;font-weight:800;line-height:1.5;margin:0}
-  .card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-  .tag{font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface-2)}
-  .card-foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--muted)}
-  .open-link{color:var(--teal-dark);font-weight:800;display:inline-flex;align-items:center;gap:6px}
-  .card:hover .open-link{gap:9px}
-  .open-link{transition:gap .15s ease}
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:900; font-size:19px; letter-spacing:-.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-en{
+    font-family:"Courier Prime", monospace;
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
 
-  .empty{display:none;text-align:center;padding:56px 20px;border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--surface-2)}
-  .empty.show{display:block}
-  .empty h3{margin:0 0 6px;font-size:1.1rem}
-  .empty p{margin:0;color:var(--muted)}
-  .empty button{margin-top:14px;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:500;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-family:"Courier Prime", monospace; font-size:12px; opacity:.75; margin-inline-start:5px}
 
-  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
 
-  /* ---------- Detail view ---------- */
-  #detailView{display:none}
-  #detailView.show{display:block}
-  #listView.hide{display:none}
-  .backbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;margin:26px 0 18px}
-  .backbtn:hover{border-color:var(--teal);color:var(--teal-dark)}
-  .detail-head{max-width:760px}
-  .detail-head h2{font-size:clamp(1.55rem,4.4vw,2.2rem);font-weight:900;line-height:1.35;margin:10px 0 8px}
-  .detail-head .sub{color:var(--muted);margin:0;font-size:1rem}
-  .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 26px;margin-top:22px;box-shadow:var(--shadow)}
-  @media (max-width:580px){.article{padding:20px 16px}}
-  .article h4{font-size:1.06rem;font-weight:800;margin:26px 0 10px;color:var(--teal-dark)}
-  .article h4:first-child{margin-top:0}
-  .article p{color:var(--ink-2);margin:0 0 12px}
-  .article ul{margin:0;padding-inline-start:20px;color:var(--ink-2)}
-  .article li{margin-bottom:6px}
-  .article li::marker{color:var(--ochre)}
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-family:"Courier Prime", monospace; font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-family:"Courier Prime", monospace;
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.6; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.8; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-family:"Courier Prime", monospace; font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted); direction:ltr;
+  }
+  .l-side{text-align:left; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-family:"Courier Prime", monospace; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
 
-  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:6px 0 4px}
-  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
-  thead th{background:var(--bg-2);color:var(--ink);text-align:right;font-weight:800;padding:11px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
-  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
-  tbody tr:last-child td{border-bottom:0}
-  tbody td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
-  .ltr{direction:ltr;unicode-bidi:embed;font-weight:700}
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-family:"Courier Prime", monospace;
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:900; line-height:1.55;
+    margin:10px 0 4px; letter-spacing:-.3px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:2.05}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:900;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-inline-start:22px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed; font-family:"Courier Prime", monospace; font-size:.94em}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.08em; line-height:1.95;
+    border-inline-start:3px solid var(--line);
+    padding-inline-start:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.75; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:right;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; font-family:"Courier Prime", monospace; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    direction:ltr; text-align:left;
+    font-family:"Courier Prime", monospace; font-size:14px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    direction:ltr; text-align:left;
+    font-family:"Courier Prime", monospace; font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-family:"Courier Prime", monospace; font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-family:"Courier Prime", monospace; font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.7; margin-top:5px}
+  .pn.next{text-align:left}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:900; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:900}
+  .read-index .ri-num{font-family:"Courier Prime", monospace; font-size:12.5px; color:var(--muted); flex:0 0 auto}
 
-  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
-  .steps li{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
-  .steps li:last-child{border-bottom:0}
-  .step-n{counter-increment:step;flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:.92rem;margin-top:2px}
-  @media (prefers-color-scheme: dark){.step-n{background:var(--ochre);color:#0E1E38}}
-  .steps b{display:block;font-size:1rem}
-  .steps span{color:var(--muted);font-size:.93rem}
-
-  .pearls{background:var(--ochre-soft);border:1px solid color-mix(in srgb,var(--ochre) 45%,transparent);border-radius:12px;padding:16px 18px;margin-top:8px}
-  .pearls h5{margin:0 0 8px;font-size:.95rem;font-weight:800;color:var(--ink)}
-  .pearls ul{margin:0;padding-inline-start:18px;color:var(--ink-2);font-size:.94rem}
-  .hook{display:flex;gap:12px;align-items:flex-start;background:var(--teal-soft);border-radius:12px;padding:14px 16px;margin-bottom:6px}
-  .hook .big{font-size:1.5rem;font-weight:900;color:var(--teal-dark);line-height:1.2;white-space:nowrap}
-  .hook p{margin:0;color:var(--ink-2);font-size:.94rem}
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-family:"Courier Prime", monospace; font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
 
   @media (max-width:640px){
-    table{min-width:0;font-size:.82rem}
-    thead th{white-space:normal;padding:9px 8px}
-    tbody td{padding:9px 8px}
-    tbody td:first-child{white-space:normal}
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:right; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-inline-start:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:right}
+    .read-index ol{columns:1}
+    .brand{font-size:17px}
   }
-
-
-  .refs{direction:ltr;text-align:left;font-size:.88rem;line-height:1.65;color:var(--ink-2)}
-  .refs ol{margin:0;padding-left:20px}
-  .refs li{margin-bottom:5px;overflow-wrap:anywhere}
-  .article ul ul{margin-top:6px}
-  .oe-text{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;line-height:1.75;color:var(--ink-2)}
-  .oe-q{direction:ltr;text-align:left;background:var(--teal-soft);border-radius:12px;padding:14px 16px;margin:0 0 16px;color:var(--ink-2);font-size:.96rem}
-  .oe-q b{color:var(--ink)}
-  .source-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:.9rem;color:var(--muted)}
-  .source-box a{color:var(--teal-dark);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
-  .source-box .sep{opacity:.5}
-  .related{margin-top:22px}
-  .related h4{font-size:1rem;font-weight:800;margin:0 0 12px}
-
-  /* ---------- Detail toolbar / Export ---------- */
-  .detail-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 18px}
-  .detail-toolbar .backbtn{margin:0}
-  .export-actions{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
-  .export-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px;font-weight:800;font-size:.92rem;cursor:pointer;border:1px solid transparent;transition:all .15s ease;white-space:nowrap}
-  .export-btn svg{flex:none}
-  .export-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-  .export-md{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
-  .export-md:hover{background:var(--teal);border-color:var(--teal)}
-  .export-pdf{background:var(--ochre);color:#0E1E38;border-color:var(--ochre)}
-  .export-pdf:hover{filter:brightness(1.06)}
-  @media (max-width:580px){
-    .detail-toolbar{align-items:stretch}
-    .export-actions{margin-inline-start:0;width:100%}
-    .export-btn{flex:1;justify-content:center;padding:10px 10px}
-    .detail-toolbar .backbtn{justify-content:center}
-  }
-
-  /* ---------- Print (PDF export) ---------- */
   @media print{
-    @page{margin:16mm 13mm}
-    html,body{background:#fff!important}
-    body{color:#0E1E38;font-size:11.5pt;line-height:1.75}
-    .wrap{max-width:none;margin:0;padding:0}
-    #listView,.detail-toolbar,#relatedBox,.no-print{display:none!important}
-    #detailView.show{display:block!important}
-    .detail-head{max-width:none}
-    .detail-head h2{color:#0E1E38}
-    .detail-head .sub{color:#333}
-    .article{background:#fff!important;border:0;box-shadow:none;border-radius:0;padding:10px 0 0;margin-top:14px}
-    .article h4{color:#004C54;break-after:avoid;page-break-after:avoid}
-    .article p,.article li{color:#1a1a1a}
-    .table-scroll{overflow:visible;border:1px solid #bbb;border-radius:0}
-    table{min-width:0;width:100%;font-size:10pt}
-    thead{display:table-header-group}
-    thead th{background:#ECE8DD!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;white-space:normal}
-    tbody td,tbody th{color:#1a1a1a}
-    tr,.pearls,.hook,.source-box{break-inside:avoid;page-break-inside:avoid}
-    .pearls{background:#F7E8D2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .hook,.oe-q{background:#E1F0F1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .step-n{background:#0E1E38!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .cat{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .source-box{background:#fff;border-color:#bbb;color:#333;break-inside:avoid}
-    .source-box a{color:#004C54;text-decoration:none}
-    .oe-text,.refs{color:#1a1a1a}
-    a{color:inherit;text-decoration:none}
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
   }
-  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- ============ LIST VIEW ============ -->
-  <div id="listView">
-    <header>
-      <div class="topline"><span class="dot"></span> کتابخانه‌ی شخصی مطالعه</div>
-      <h1>خلاصه‌های <span class="accent">نوروسرجری</span></h1>
-      <p class="lead">همه‌ی خلاصه‌های مطالعه‌ات اینجاست — <b>سکانس‌های MRI مغز</b>، <b>فیزیک MRI</b> و <b>سازوکار CT</b>، <b>تکنیک هرنیاسیون اطلس در آنوریسم PCoA</b> — به‌همراه‌ی <b>درس‌های OpenEvidence</b> به‌صورت جزوه‌ی فارسی تخصصی، آماده‌ی مرور سریع قبل از راند و کشیک.</p>
-    </header>
-
-    <div class="toolbar">
-      <div class="searchbox" role="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="searchInput" type="search" placeholder="جستجو در خلاصه‌ها… مثلاً GOSE، BCR، DAI، FOUR، SLIC، TLICS، CSF، ICP، گلیبن کلامید" aria-label="جستجو در خلاصه‌ها" />
-        <span class="count" id="resultCount">۱۵ خلاصه</span>
-      </div>
-      <div class="chips" id="chips">
-        <button class="chip" data-filter="all" aria-pressed="true">همه</button>
-        <button class="chip" data-filter="imaging" aria-pressed="false">تصویربرداری عصبی</button>
-        <button class="chip" data-filter="physics" aria-pressed="false">فیزیک تصویربرداری</button>
-        <button class="chip" data-filter="endovascular" aria-pressed="false">آنوریسم و اندوواسکولار</button>
-        <button class="chip" data-filter="openevidence" aria-pressed="false">درس‌های OpenEvidence</button>
-        <button class="chip" data-filter="pearls" aria-pressed="false">دارای نکته‌ی امتحانی</button>
-      </div>
-    </div>
-
-    <div class="shelf-label">
-      <h2>قفسه‌ی خلاصه‌ها</h2>
-      <span>برای خواندن کامل، روی هر خلاصه بزن</span>
-    </div>
-
-    <div class="grid" id="grid"></div>
-
-    <div class="empty" id="emptyState">
-      <h3>چیزی پیدا نشد</h3>
-      <p>برای این جستجو یا فیلتر، خلاصه‌ای در کتابخانه نیست.</p>
-      <button id="resetBtn">نمایش همه‌ی خلاصه‌ها</button>
-    </div>
-
-    <footer>
-      <span>کتابخانه‌ی خلاصه‌های نوروسرجری — آرشیو شخصی مطالعه</span>
-      <span id="footCount"></span>
-    </footer>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">کتابخانه‌ی خلاصه‌های نوروسرجری <span class="brand-en">Neurosurgery Library</span></div>
+    <div class="search"><input id="searchInput" type="search" placeholder="جستجو در درس‌ها…" autocomplete="off" /></div>
   </div>
+</header>
 
-  <!-- ============ DETAIL VIEW ============ -->
-  <div id="detailView">
-    <div class="detail-toolbar no-print">
-      <button class="backbtn" id="backBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        برگشت به کتابخانه
-      </button>
-      <div class="export-actions" role="group" aria-label="خروجی گرفتن از این خلاصه">
-        <button class="export-btn export-md" id="exportMdBtn" type="button">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-          دانلود .md
-        </button>
-        <button class="export-btn export-pdf" id="exportPdfBtn" type="button">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
-          دانلود PDF
-        </button>
-      </div>
+<nav class="cats" id="catBar" aria-label="دسته‌بندی‌ها"></nav>
+
+<main>
+  <section id="indexView">
+    <div class="index-head">
+      <span class="count" id="countLabel"></span>
+      <span class="hint">روی هر درس بزن تا باز شود</span>
     </div>
-    <div id="detailContent"></div>
-    <div class="related" id="relatedBox"></div>
-  </div>
+    <ol class="lesson-list" id="lessonList"></ol>
+    <p class="empty" id="emptyMsg" hidden>چیزی پیدا نشد — جستجو را ساده‌تر کن.</p>
+  </section>
 
-</div>
+  <article id="readView" hidden>
+    <a class="back" href="#" id="backLink">→ بازگشت به فهرست</a>
+    <div class="read-meta" id="readMeta"></div>
+    <h1 class="read-title" id="readTitle"></h1>
+    <hr class="read-rule" />
+    <div class="read-body" id="readBody"></div>
+    <div class="read-tools">
+      <button class="tool-btn" id="copyLinkBtn" type="button">کپی لینک این درس</button>
+      <button class="tool-btn" id="printBtn" type="button">چاپ / PDF</button>
+    </div>
+    <nav class="prevnext" id="prevNext"></nav>
+    <div class="read-index">
+      <h3>همه‌ی درس‌ها</h3>
+      <ol id="readIndexList"></ol>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span id="footCount"></span>
+</footer>
 
 <script>
 var SUMMARIES = [
@@ -690,296 +730,156 @@ var SUMMARIES = [
   }
 ];
 
-var FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
-function faNum(n){ return String(n).replace(/[0-9]/g, function(d){ return FA_DIGITS[+d]; }); }
+</script>
+<script>
+(function(){
+  "use strict";
+  var state = { cat: "all", q: "" };
 
-var grid = document.getElementById("grid");
-var emptyState = document.getElementById("emptyState");
-var resultCount = document.getElementById("resultCount");
-var footCount = document.getElementById("footCount");
-var searchInput = document.getElementById("searchInput");
-var activeFilter = "all";
+  function $(id){ return document.getElementById(id); }
+  function stripTags(html){
+    var d = document.createElement("div");
+    d.innerHTML = html || "";
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function readMinutes(s){
+    var words = stripTags(s.body).split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 180));
+  }
+  function faNum(n){ return String(n).replace(/\d/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[+d]; }); }
 
-function cardHTML(s){
-  var tags = s.tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
-  return '<article class="card" tabindex="0" role="button" data-id="' + s.id + '" style="--card-accent:' + s.accent + ';--cat-bg:' + s.catBg + ';--cat-fg:' + s.catFg + '" aria-label="خواندن خلاصه: ' + s.title + '">' +
-    '<div class="card-top"><span class="cat">' + s.catLabel + '</span><span class="num">خلاصه‌ی ' + s.num + '</span></div>' +
-    '<h3>' + s.title + '</h3>' +
-    '<p>' + s.excerpt + '</p>' +
-    '<div class="tags">' + tags + '</div>' +
-    '<div class="card-foot"><span>' + s.meta + '</span><span class="open-link">خواندن ←</span></div>' +
-    '</article>';
-}
-
-function matches(s){
-  if (activeFilter === "imaging" && s.cat !== "imaging") return false;
-  if (activeFilter === "physics" && s.cat !== "physics") return false;
-  if (activeFilter === "endovascular" && s.cat !== "endovascular") return false;
-  if (activeFilter === "pearls" && !s.hasPearls) return false;
-  if (activeFilter === "openevidence" && s.cat !== "openevidence") return false;
-  var q = searchInput.value.trim().toLowerCase();
-  if (!q) return true;
-  var hay = (s.title + " " + s.excerpt + " " + s.tags.join(" ") + " " + s.keywords + " " + (s.question || "") + " " + (s.body || "")).toLowerCase();
-  return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
-}
-
-function render(){
-  var list = SUMMARIES.filter(matches);
-  grid.innerHTML = list.map(cardHTML).join("");
-  emptyState.classList.toggle("show", list.length === 0);
-  grid.style.display = list.length === 0 ? "none" : "";
-  resultCount.textContent = faNum(list.length) + " خلاصه";
-  footCount.textContent = "مجموع کتابخانه: " + faNum(SUMMARIES.length) + " خلاصه";
-  grid.querySelectorAll(".card").forEach(function(c){
-    c.addEventListener("click", function(){ openDetail(c.getAttribute("data-id")); });
-    c.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(c.getAttribute("data-id")); } });
-  });
-}
-
-document.getElementById("chips").addEventListener("click", function(e){
-  var btn = e.target.closest(".chip");
-  if (!btn) return;
-  activeFilter = btn.getAttribute("data-filter");
-  this.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch === btn ? "true" : "false"); });
-  render();
-});
-searchInput.addEventListener("input", render);
-document.getElementById("resetBtn").addEventListener("click", function(){
-  searchInput.value = "";
-  activeFilter = "all";
-  document.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch.getAttribute("data-filter") === "all" ? "true" : "false"); });
-  render();
-  searchInput.focus();
-});
-
-/* ---------- Detail ---------- */
-var listView = document.getElementById("listView");
-var detailView = document.getElementById("detailView");
-var detailContent = document.getElementById("detailContent");
-var relatedBox = document.getElementById("relatedBox");
-
-var currentSummaryId = null;
-
-function openDetail(id){
-  var s = null;
-  SUMMARIES.forEach(function(x){ if (x.id === id) s = x; });
-  if (!s) return;
-  currentSummaryId = id;
-  var tags = s.tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
-  detailContent.innerHTML =
-    '<div class="detail-head">' +
-      '<span class="cat" style="--cat-bg:' + s.catBg + ';background:' + s.catBg + ';color:' + s.catFg + ';font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:999px">' + s.catLabel + ' · خلاصه‌ی ' + s.num + '</span>' +
-      '<h2>' + s.title + '</h2>' +
-      '<p class="sub">' + s.excerpt + '</p>' +
-      '<div class="detail-meta">' + tags + '<span class="tag">' + s.meta + '</span></div>' +
-      (s.sourceUrl ? '<div class="source-box"><span>منبع: <b>' + (s.sourceLabel || 'OpenEvidence') + '</b></span><span class="sep">·</span><span>' + (s.sourceDate || '۱۵ نوامبر ۲۰۲۶ — 15 November 2026') + '</span><span class="sep">·</span><a href="' + s.sourceUrl + '" target="_blank" rel="noopener">' + (s.sourceLinkText || 'مشاهده‌ی گفت‌وگو در OpenEvidence ↗') + '</a></div>' : '') +
-    '</div>' +
-    '<div class="article">' + (s.question ? '<p class="oe-q" dir="ltr" lang="en"><b>Question:</b> ' + s.question + '</p>' : '') + s.body + '</div>';
-
-  var others = SUMMARIES.filter(function(x){ return x.id !== id; });
-  relatedBox.innerHTML = '<h4>خلاصه‌های دیگر کتابخانه</h4><div class="grid">' + others.map(cardHTML).join("") + '</div>';
-  relatedBox.querySelectorAll(".card").forEach(function(c){
-    c.addEventListener("click", function(){ openDetail(c.getAttribute("data-id")); });
-    c.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(c.getAttribute("data-id")); } });
+  /* categories */
+  var cats = [];
+  var seen = {};
+  SUMMARIES.forEach(function(s){
+    if (!seen[s.cat]){ seen[s.cat] = true; cats.push({ key: s.cat, label: s.catLabel }); }
   });
 
-  listView.classList.add("hide");
-  detailView.classList.add("show");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-document.getElementById("backBtn").addEventListener("click", function(){
-  detailView.classList.remove("show");
-  listView.classList.remove("hide");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-/* ---------- Export: Markdown ---------- */
-function getCurrentSummary(){
-  var found = null;
-  SUMMARIES.forEach(function(x){ if (x.id === currentSummaryId) found = x; });
-  return found;
-}
-
-function collapseWs(t){ return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
-function escapeCell(t){ return collapseWs(t).replace(/\|/g, "\\|"); }
-
-function inlineMd(node){
-  var out = "";
-  node.childNodes.forEach(function(ch){
-    if (ch.nodeType === 3) { out += ch.textContent; return; }
-    if (ch.nodeType !== 1) return;
-    var tag = ch.tagName.toLowerCase();
-    if (tag === "br") { out += "\n"; return; }
-    if (tag === "b" || tag === "strong") { out += "**" + collapseWs(inlineMd(ch)) + "**"; return; }
-    if (tag === "i" || tag === "em") { out += "*" + collapseWs(inlineMd(ch)) + "*"; return; }
-    if (tag === "a") {
-      var href = ch.getAttribute("href") || "";
-      var txt = collapseWs(inlineMd(ch)) || href;
-      out += href ? ("[" + txt + "](" + href + ")") : txt;
-      return;
-    }
-    if (tag === "ul" || tag === "ol") return; /* nested lists handled by block converter */
-    out += inlineMd(ch);
-  });
-  return out;
-}
-
-function listMd(listEl, ordered, indent){
-  indent = indent || "";
-  var lines = [];
-  var idx = 0;
-  Array.prototype.forEach.call(listEl.children, function(li){
-    if (li.tagName.toLowerCase() !== "li") return;
-    idx++;
-    var marker = ordered ? (idx + ". ") : "- ";
-    var text = collapseWs(inlineMd(li));
-    lines.push(indent + marker + text);
-    Array.prototype.forEach.call(li.children, function(sub){
-      var t = sub.tagName.toLowerCase();
-      if (t === "ul") lines.push(listMd(sub, false, indent + "  "));
-      else if (t === "ol") lines.push(listMd(sub, true, indent + "  "));
+  function renderCats(){
+    var bar = $("catBar");
+    bar.innerHTML = "";
+    var all = document.createElement("button");
+    all.className = "cat-chip" + (state.cat === "all" ? " active" : "");
+    all.innerHTML = "همه<span class=\"n\">" + faNum(SUMMARIES.length) + "</span>";
+    all.onclick = function(){ state.cat = "all"; renderCats(); renderList(); };
+    bar.appendChild(all);
+    cats.forEach(function(c){
+      var n = SUMMARIES.filter(function(s){ return s.cat === c.key; }).length;
+      var b = document.createElement("button");
+      b.className = "cat-chip" + (state.cat === c.key ? " active" : "");
+      b.innerHTML = c.label + "<span class=\"n\">" + faNum(n) + "</span>";
+      b.onclick = function(){ state.cat = c.key; renderCats(); renderList(); };
+      bar.appendChild(b);
     });
-  });
-  return lines.join("\n");
-}
-
-function tableMd(tableEl){
-  var headCells = [];
-  var headRow = tableEl.querySelector("thead tr");
-  if (headRow) {
-    Array.prototype.forEach.call(headRow.children, function(c){ headCells.push(escapeCell(c.textContent)); });
   }
-  var bodyRows = [];
-  var body = tableEl.querySelector("tbody") || tableEl;
-  Array.prototype.forEach.call(body.querySelectorAll("tr"), function(tr){
-    if (headRow && tr === headRow) return;
-    var cells = [];
-    Array.prototype.forEach.call(tr.children, function(c){ cells.push(escapeCell(c.textContent)); });
-    if (cells.length) bodyRows.push(cells);
-  });
-  if (!headCells.length && bodyRows.length) headCells = bodyRows.shift();
-  if (!headCells.length) return "";
-  var cols = headCells.length;
-  bodyRows.forEach(function(r){ while (r.length < cols) r.push(""); });
-  var lines = [];
-  lines.push("| " + headCells.join(" | ") + " |");
-  lines.push("| " + headCells.map(function(){ return "---"; }).join(" | ") + " |");
-  bodyRows.forEach(function(r){ lines.push("| " + r.slice(0, cols).join(" | ") + " |"); });
-  return lines.join("\n");
-}
 
-function blocksMd(node){
-  var parts = [];
-  node.childNodes.forEach(function(ch){
-    if (ch.nodeType === 3) {
-      var t = collapseWs(ch.textContent);
-      if (t) parts.push(t);
-      return;
-    }
-    if (ch.nodeType !== 1) return;
-    var tag = ch.tagName.toLowerCase();
-    var cls = ch.getAttribute("class") || "";
-    if (tag === "h4") { parts.push("## " + collapseWs(inlineMd(ch))); return; }
-    if (tag === "h5") { parts.push("### " + collapseWs(inlineMd(ch))); return; }
-    if (tag === "p") { var pt = collapseWs(inlineMd(ch)); if (pt) parts.push(pt); return; }
-    if (tag === "ul") { parts.push(listMd(ch, false, "")); return; }
-    if (tag === "ol") {
-      if (cls.indexOf("steps") !== -1) {
-        var stepLines = [];
-        Array.prototype.forEach.call(ch.children, function(li, i){
-          if (li.tagName.toLowerCase() !== "li") return;
-          var bEl = li.querySelector("b");
-          var spanEl = li.querySelector("span");
-          var title = bEl ? collapseWs(bEl.textContent) : "";
-          var desc = spanEl ? collapseWs(spanEl.textContent) : collapseWs(inlineMd(li));
-          stepLines.push((i + 1) + ". **" + title + "**" + (desc ? " — " + desc : ""));
-        });
-        parts.push(stepLines.join("\n"));
-      } else {
-        parts.push(listMd(ch, true, ""));
-      }
-      return;
-    }
-    if (tag === "table") { parts.push(tableMd(ch)); return; }
-    if (tag === "div" && cls.indexOf("table-scroll") !== -1) {
-      var tbl = ch.querySelector("table");
-      if (tbl) parts.push(tableMd(tbl));
-      return;
-    }
-    if (tag === "div" && cls.indexOf("oe-text") !== -1) {
-      parts.push(ch.textContent.replace(/[ \t]+\n/g, "\n").trim());
-      return;
-    }
-    if (tag === "div" && cls.indexOf("hook") !== -1) {
-      var big = ch.querySelector(".big");
-      var hp = ch.querySelector("p");
-      var bigTxt = big ? collapseWs(big.textContent) : "";
-      var hookTxt = hp ? collapseWs(inlineMd(hp)) : collapseWs(inlineMd(ch));
-      parts.push((bigTxt ? "**" + bigTxt + "** — " : "") + hookTxt);
-      return;
-    }
-    /* .pearls, .refs, .oe-q wrapper and any other container: recurse */
-    var inner = blocksMd(ch);
-    if (inner) parts.push(inner);
-  });
-  return parts.filter(function(p){ return p && String(p).trim(); }).join("\n\n");
-}
-
-function summaryDateLabel(s){
-  if (s.sourceDate) return s.sourceDate.split(" — ")[0].trim();
-  if (s.meta && s.meta.indexOf("·") !== -1) return s.meta.split("·").slice(1).join("·").trim();
-  return "";
-}
-
-function buildMarkdown(s){
-  var lines = [];
-  lines.push("# " + s.title);
-  lines.push("");
-  lines.push("- **دسته:** " + s.catLabel);
-  var d = summaryDateLabel(s);
-  if (d) lines.push("- **تاریخ:** " + d);
-  if (s.sourceUrl) {
-    lines.push("- **منبع:** [" + (s.sourceLabel || "OpenEvidence") + "](" + s.sourceUrl + ")");
-  } else if (s.meta) {
-    lines.push("- **مشخصات:** " + s.meta);
+  function matches(s){
+    if (state.cat !== "all" && s.cat !== state.cat) return false;
+    if (!state.q) return true;
+    var hay = (s.title + " " + (s.excerpt||"") + " " + (s.keywords||"") + " " + (s.tags||[]).join(" ") + " " + s.catLabel + " " + stripTags(s.body)).toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
   }
-  if (s.tags && s.tags.length) lines.push("- **برچسب‌ها:** " + s.tags.join("، "));
-  lines.push("");
-  lines.push("---");
-  lines.push("");
-  if (s.excerpt) { lines.push(s.excerpt); lines.push(""); }
-  if (s.question) { lines.push("> **Question:** " + s.question); lines.push(""); }
-  var tmp = document.createElement("div");
-  tmp.innerHTML = s.body || "";
-  var bodyMd = blocksMd(tmp);
-  if (bodyMd) lines.push(bodyMd);
-  lines.push("");
-  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
-}
 
-function downloadMarkdown(){
-  var s = getCurrentSummary();
-  if (!s) return;
-  var md = buildMarkdown(s);
-  var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement("a");
-  a.href = url;
-  a.download = s.id + ".md";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
-}
+  function renderList(){
+    var list = $("lessonList");
+    list.innerHTML = "";
+    var items = SUMMARIES.filter(matches);
+    $("countLabel").textContent = faNum(items.length) + " درس";
+    $("emptyMsg").hidden = items.length !== 0;
+    items.forEach(function(s){
+      var a = document.createElement("a");
+      a.className = "lesson-row";
+      a.href = "#" + s.id;
+      var tags = (s.tags||[]).map(function(t){ return "<span class=\"l-tag\">" + t + "</span>"; }).join("");
+      a.innerHTML =
+        "<span class=\"l-num\">" + (s.num || "") + "</span>" +
+        "<span class=\"l-main\">" +
+          "<span class=\"l-title\">" + s.title + "</span>" +
+          (s.excerpt ? "<p class=\"l-excerpt\">" + s.excerpt + "</p>" : "") +
+          (tags ? "<span class=\"l-tags\">" + tags + "</span>" : "") +
+        "</span>" +
+        "<span class=\"l-side\">" +
+          "<span class=\"l-cat\">" + s.catLabel + "</span>" +
+          "<span class=\"l-time\">" + faNum(readMinutes(s)) + " دقیقه</span>" +
+        "</span>";
+      list.appendChild(a);
+    });
+  }
 
-document.getElementById("exportMdBtn").addEventListener("click", downloadMarkdown);
-document.getElementById("exportPdfBtn").addEventListener("click", function(){
-  if (!getCurrentSummary()) return;
-  window.print();
-});
+  function openLesson(id){
+    var idx = -1;
+    for (var i = 0; i < SUMMARIES.length; i++){ if (SUMMARIES[i].id === id){ idx = i; break; } }
+    if (idx === -1){ showIndex(); return; }
+    var s = SUMMARIES[idx];
+    $("indexView").hidden = true;
+    $("readView").hidden = false;
+    document.title = s.title + " — کتابخانه‌ی خلاصه‌های نوروسرجری";
+    $("readMeta").innerHTML =
+      "<span>" + (s.num || "") + "</span><span class=\"dot\">/</span>" +
+      "<span>" + s.catLabel + "</span><span class=\"dot\">/</span>" +
+      "<span>" + faNum(readMinutes(s)) + " دقیقه خواندن</span>" +
+      (s.meta ? "<span class=\"dot\">/</span><span>" + s.meta + "</span>" : "");
+    $("readTitle").textContent = s.title;
+    $("readBody").innerHTML = s.body || "";
 
-render();
+    var prev = SUMMARIES[idx - 1], next = SUMMARIES[idx + 1];
+    var pn = $("prevNext");
+    pn.innerHTML =
+      (prev
+        ? "<a class=\"pn prev\" href=\"#" + prev.id + "\"><span class=\"pn-label\">← درس قبلی</span><div class=\"pn-title\">" + prev.title + "</div></a>"
+        : "<span class=\"pn prev disabled\"><span class=\"pn-label\">← درس قبلی</span><div class=\"pn-title\">—</div></span>") +
+      (next
+        ? "<a class=\"pn next\" href=\"#" + next.id + "\"><span class=\"pn-label\">درس بعدی →</span><div class=\"pn-title\">" + next.title + "</div></a>"
+        : "<span class=\"pn next disabled\"><span class=\"pn-label\">درس بعدی →</span><div class=\"pn-title\">—</div></span>");
+
+    var ri = $("readIndexList");
+    ri.innerHTML = "";
+    SUMMARIES.forEach(function(x){
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + x.id;
+      if (x.id === id) a.className = "current";
+      a.innerHTML = "<span class=\"ri-num\">" + (x.num || "") + "</span><span>" + x.title + "</span>";
+      li.appendChild(a);
+      ri.appendChild(li);
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  function showIndex(){
+    $("readView").hidden = true;
+    $("indexView").hidden = false;
+    document.title = "کتابخانه‌ی خلاصه‌های نوروسرجری";
+  }
+
+  function route(){
+    var id = (location.hash || "").replace(/^#/, "");
+    if (id) openLesson(id); else showIndex();
+  }
+
+  $("searchInput").addEventListener("input", function(e){
+    state.q = e.target.value.trim();
+    if (!$("readView").hidden) location.hash = "";
+    renderList();
+  });
+  $("copyLinkBtn").addEventListener("click", function(){
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        $("copyLinkBtn").textContent = "کپی شد ✓";
+        setTimeout(function(){ $("copyLinkBtn").textContent = "کپی لینک این درس"; }, 1600);
+      });
+    }
+  });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  $("footCount").textContent = SUMMARIES.length + " LESSONS";
+  renderCats();
+  renderList();
+  route();
+  window.addEventListener("hashchange", route);
+})();
 </script>
 </body>
 </html>
