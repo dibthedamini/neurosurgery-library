@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Diffuse Axonal Injury (DAI) — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-openevidence">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/openevidence.html">OpenEvidence Lessons</a><span class="sep">/</span>Lesson 10</p>
+  <div class="read-meta">LESSON 10 OF 21 <span class="dot">·</span> OPENEVIDENCE LESSONS <span class="dot">·</span> ~8 MIN READ <span class="dot">·</span> OPENEVIDENCE · 16 NOVEMBER 2026 <span class="dot">·</span> 16 NOVEMBER 2026</div>
+  <h1 class="read-title">Diffuse Axonal Injury (DAI)</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<h4>Definition</h4><p>Diffuse axonal injury (DAI) is a primary traumatic brain injury caused by rotational (angular) acceleration–deceleration forces; these forces stretch axons and adjacent small vessels at the gray–white matter junction, the corpus callosum, and the brainstem. The classic picture: coma out of proportion to a near-normal CT. MRI with SWI/GRE plus DWI is the diagnostic method. Grading follows the Adams/Gentry scheme (grades 1–3), and brainstem involvement carries the worst prognosis. There is no specific treatment for DAI; management follows standard severe TBI care to prevent secondary injury, followed by rehabilitation.</p><h4>Pathophysiology</h4><ul><li>Mechanism: high-energy inertial forces, usually motor vehicle collisions, falls, or assault; tissues of differing density accelerate at different rates and axons are stretched.</li><li>Primary axotomy is uncommon; stretching mainly disrupts the cytoskeleton and axonal transport; transported material accumulates as axonal swellings (&quot;retraction bulbs&quot;), and over hours to days this may progress to secondary axotomy or the axon may recover.</li><li>Secondary cascades: calcium influx, calpain activation, mitochondrial failure, glutamate excitotoxicity, inflammation, and apoptosis; this offers a potential therapeutic window, but no neuroprotectant has yet succeeded in clinical trials.</li><li>Vascular component: capillaries adjacent to axons tear, producing petechial microhemorrhages (traumatic microbleeds); however, about 80% of axonal injuries are non-hemorrhagic, so microbleeds underestimate the overall burden.</li><li>Chronic course: progressive white matter loss and disconnection of brain networks, which may contribute to later neurodegeneration.</li></ul><h4>Grading</h4><div class="table-scroll"><table><thead><tr><th>System</th><th>Grade/stage</th><th>Lesion site</th></tr></thead><tbody><tr><td>Adams (histopathological, 1989), adapted to MRI by Gentry</td><td>1</td><td>Hemispheric white matter, especially the gray–white matter junction; may also include the cerebellum</td></tr><tr><td></td><td>2</td><td>Grade 1 plus a focal lesion in the corpus callosum (often the splenium)</td></tr><tr><td></td><td>3</td><td>Grades 1–2 plus a lesion in the dorsolateral rostral brainstem</td></tr><tr><td>Abu Hamdeh extended MRI grading</td><td>IV</td><td>Substantia nigra or mesencephalic tegmentum; independently predicts poor outcome</td></tr><tr><td>NIH/NINDS imaging common data elements</td><td>TAI vs DAI</td><td>TAI = 1–3 foci; DAI = 4 or more foci in more than one lobe or region</td></tr></tbody></table></div><p>Additional prognostic points: bilateral brainstem lesions are worse than unilateral ones. The 2024 NINDS initiative now calls these lesions &quot;traumatic axonal and/or microvascular injury&quot;. The Adams scheme has never been formally validated for MRI.</p><h4>Imaging</h4><ul><li>CT (first-line in the acute phase) is insensitive; it may be normal or show only a few punctate hyperdense hemorrhages at the gray–white matter junction, corpus callosum, or brainstem, plus diffuse swelling. Intraventricular hemorrhage on the initial CT is a marker of deeper DAI (stage 2–3) and should prompt MRI.</li><li>SWI/T2*-GRE is the most sensitive method for detecting microbleeds, seen as punctate hypointensities; SWI is clearly more sensitive than GRE and CT, although it can exaggerate lesion size; microbleeds remain visible for months to years after injury.</li><li>DWI shows restriction in non-hemorrhagic lesions within the first 24 hours, often before FLAIR changes appear; restriction (cytotoxic edema), especially in the corpus callosum, indicates more severe injury.</li><li>FLAIR/T2: non-hemorrhagic hyperintense foci; these fade over time, so early MRI (within a few days) has the best yield.</li><li>Advanced techniques (DTI, MRS, multidimensional MRI) reveal microstructural white matter injury that appears normal on standard sequences; they are mainly research tools, and their prognostic use in individual patients is not yet established.</li></ul><h4>Clinical Presentation</h4><ul><li>Immediate loss of consciousness at the time of injury, without a lucid interval; severity ranges from transient confusion (mild TBI) to prolonged coma; DAI is found in about 72% of moderate-to-severe TBI and in nearly all fatal TBIs.</li><li>A neurological deficit out of proportion to the CT is the key clinical clue.</li><li>Severe or brainstem DAI: prolonged coma, autonomic dysregulation (paroxysmal sympathetic hyperactivity), posturing, and abnormal pupils; these patients may progress to a disorder of consciousness.</li><li>In survivors: deficits in attention, processing speed, executive function, and memory, plus behavioral change and disconnection syndromes; callosal injury disrupts interhemispheric communication.</li><li>Mild DAI or TAI after mild TBI with a normal CT also predicts a worse 6-month outcome.</li></ul><h4>Prognosis</h4><ul><li>Outcomes are highly variable and better than is often assumed; in a cohort of 185 patients with a median follow-up of 54 months, 51% achieved a favorable GOSE (6–8), including some with grade 3 DAI, and 62% reported good quality of life.</li><li>Independent predictors of function: age, pupillary reactivity, hemoglobin, DAI grade, and return of consciousness within 7 days.</li><li>Location matters most; brainstem lesions are the most consistent MRI predictor; lesions of the substantia nigra or mesencephalic tegmentum and deep gray matter (thalamus, basal ganglia) predict poor outcome; genu of the corpus callosum lesions have been associated with persistent disability.</li><li>Grade 3 is consistently associated with poor outcome; results for grades 1 and 2 are inconsistent, so grade alone should not guide individual prognosis or decisions to withdraw care.</li><li>Standard models (IMPACT, CRASH) do not include MRI findings; serum biomarkers such as NSE trends are under investigation.</li></ul><h4>Management</h4><ul><li>Acute care: per the Brain Trauma Foundation severe TBI guidelines; that is, airway control, avoidance of hypoxia and hypotension, ICP and CPP management when indicated, normothermia, normonatremia, euglycemia, early seizure prophylaxis, VTE prophylaxis, and early nutrition; look for an accompanying surgical mass lesion and evacuate it.</li><li>DAI-specific or neuroprotective agents: none are proven; avoid corticosteroids in TBI, because CRASH showed increased mortality.</li><li>Disorders of consciousness: amantadine (usually 100–200 mg twice daily), when started 4–16 weeks after injury, accelerates functional recovery (based on the Giacino RCT of 184 patients).</li><li>Paroxysmal sympathetic hyperactivity: treat with propranolol, gabapentin, opioids, and/or clonidine/dexmedetomidine.</li><li>Rehabilitation: early inpatient multidisciplinary rehabilitation, followed by cognitive and neuropsychological rehabilitation; screening for post-traumatic hypopituitarism, mood disorders, and sleep disturbance.</li><li>Long term: prognostic counseling should take into account that recovery can continue for months to years.</li></ul><h4>References</h4><div class="refs" dir="ltr" lang="en"><ol><li>Neuroimaging Characterization of Acute Traumatic Brain Injury with Focus on Frontline Clinicians: Recommendations from the 2024 National Institute of Neurological Disorders and Stroke Traumatic Brain Injury Classification and Nomenclature Initiative Imaging Working Group. Journal of Neurotrauma. 2025. Mac Donald CL, Yuh EL, Vande Vyvere T, et al. Review</li><li>Extended Anatomical Grading in Diffuse Axonal Injury Using MRI: Hemorrhagic Lesions in the Substantia Nigra and Mesencephalic Tegmentum Indicate Poor Long-Term Outcome. Journal of Neurotrauma. 2017. Abu Hamdeh S, Marklund N, Lannsjö M, et al.</li><li>Extended Analysis of Axonal Injuries Detected Using Magnetic Resonance Imaging in Critically Ill Traumatic Brain Injury Patients. Journal of Neurotrauma. 2022. Tjerkaski J, Nyström H, Raj R, et al.</li><li>Imaging Findings in Acute Traumatic Brain Injury: a National Institute of Neurological Disorders and Stroke Common Data Element-Based Pictorial Review and Analysis of Over 4000 Admission Brain Computed Tomography Scans from the Collaborative European NeuroTrauma Effectiveness Research in Traumatic Brain Injury (CENTER-TBI) Study. Journal of Neurotrauma. 2024. Vande Vyvere T, Pisică D, Wilms G, et al. Review</li><li>Moderate and severe traumatic brain injury: abbreviated injury scale scoring and coding of traumatic axonal injury from early MRI. BMC Emergency Medicine. 2025. Bergstrøm IA, Uleberg O, Vik A, et al.</li><li>Frequency of Diffuse Axonal Injury and Its Outcomes in Severe Traumatic Brain Injury (sTBI): A Systematic Review and Meta-Analysis. Journal of Neurotrauma. 2025. Sanker V, Nordin EOR, Heesen P, et al. SR</li><li>Neuroprotection Trials in Traumatic Brain Injury. Current Neurology and Neuroscience Reports. 2016. Chakraborty S, Skolnick B, Narayan RK. Review</li><li>Traumatic axonal injury (TAI): definitions, pathophysiology and imaging—a narrative review. Acta Neurochirurgica. 2021. Bruggeman GF, Haitsma IK, Dirven CMF, Volovici V. Review</li><li>Current Opportunities for Clinical Monitoring of Axonal Pathology in Traumatic Brain Injury. Frontiers in Neurology. 2017. Tsitsopoulos PP, Abu Hamdeh S, Marklund N. Review</li><li>Non‐invasive diagnosis and treatment strategies for traumatic brain injury: an update. Journal of Neuroscience Research. 2018. Joseph B, Khan M, Rhee P. Review</li><li>Multimodal magnetic resonance imaging after experimental moderate and severe traumatic brain injury: A longitudinal correlative assessment of structural and cerebral blood flow changes. PloS One. 2023. Sanchez-Molano J, Blaya MO, Padgett KR, et al.</li><li>Traumatic brain injury: neuropathological, neurocognitive and neurobehavioral sequelae. Pituitary. 2019. Pavlovic D, Pekic S, Stojanovic M, Popovic V. Review</li><li>Patterns of abnormal magnetic susceptibility in the brain: an image-based review. Neuroradiology. 2025. Weger K, Carr C, Silvera VM, et al. Review</li><li>Early computed tomography for acute post-traumatic diffuse axonal injury: a systematic review. Neuroradiology. 2020. Figueira Rodrigues Vieira G, Guedes Correa JF. SR</li><li>Intraventricular Hemorrhage on Initial Computed Tomography as Marker of Diffuse Axonal Injury after Traumatic Brain Injury. Journal of Neurotrauma. 2015. Mata-Mbemba D, Mugikura S, Nakagawa A, et al.</li><li>Diffuse axonal injury in children: Clinical correlation with hemorrhagic lesions. Annals of Neurology. 2004. Tong KA, Ashwal S, Holshouser BA, et al.</li><li>Clinical applications of diffusion-weighted sequence in brain imaging: beyond stroke. Neuroradiology. 2022. Gaddamanugu S, Shafaat O, Sotoudeh H, et al. Review</li><li>Diffuse Axonal Injury Has a Characteristic Multidimensional MRI Signature in the Human Brain. Brain : A Journal of Neurology. 2021. Benjamini D, Iacono D, Komlosh ME, et al.</li><li>Application of Advanced Neuroimaging Modalities in Pediatric Traumatic Brain Injury. Journal of Child Neurology. 2014. Ashwal S, Tong KA, Ghosh N, Bartnik-Olson B, Holshouser BA. Review</li><li>Patients with Diffuse Axonal Injury Can Recover to a Favorable Long-Term Functional and Quality of Life Outcome. Journal of Neurotrauma. 2018. van Eijck M, van der Naalt J, de Jongh M, et al.</li><li>Dynamic changes in neuron-specific enolase level to glasgow coma scale score ratio predict long-term neurological function of diffuse axonal injury patients. BMC Neurology. 2025. Chen W, Wu J, Li S, et al. Observational</li><li>Lesion Frequency Distribution Maps of Traumatic Axonal Injury on Early Magnetic Resonance Imaging After Moderate and Severe Traumatic Brain Injury and Associations to 12 Months Outcome. Journal of Neurotrauma. 2024. Flusund AH, Bø LE, Reinertsen I, et al.</li></ol></div><h4>Follow-Up Questions</h4><ul><li>Paroxysmal sympathetic hyperactivity after severe TBI</li><li>Serum GFAP and neurofilament light in axonal injury</li><li>Screening for post-traumatic hypopituitarism</li></ul>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="pcoa-atlas-herniation.html"><span class="pn-label">← Previous</span><div class="pn-title">09 · The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</div></a>
+    <a class="pn next" href="oe-eye-scores.html"><span class="pn-label">Next →</span><div class="pn-title">11 · Eye Scores: GCS vs FOUR</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html" class="current"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
