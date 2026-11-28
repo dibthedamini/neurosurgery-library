@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ICP Waveform Amplitude — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-openevidence">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/openevidence.html">OpenEvidence Lessons</a><span class="sep">/</span>Lesson 15</p>
+  <div class="read-meta">LESSON 15 OF 21 <span class="dot">·</span> OPENEVIDENCE LESSONS <span class="dot">·</span> ~7 MIN READ <span class="dot">·</span> OPENEVIDENCE · 21 NOVEMBER 2026 <span class="dot">·</span> 21 NOVEMBER 2026</div>
+  <h1 class="read-title">ICP Waveform Amplitude</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<h4>Definition</h4><p>The <span class="ltr">ICP</span> pulse amplitude (<span class="ltr">AmpICP</span>) is the peak-to-trough height of the cardiac pulse wave, usually about 1–4 <span class="ltr">mmHg</span> with normal compliance. It reflects the cerebral arterial blood volume pushed in with each <span class="ltr">stroke volume</span>, multiplied by the steepness (elastance) of the pressure–volume curve at the current ICP. Amplitude rises as compliance falls, and <span class="ltr">P2</span> grows until it is taller than <span class="ltr">P1</span>. The 1–4 mmHg figure is a commonly quoted range, not a validated cutoff; amplitude has no universal abnormal threshold.</p><p>This answer was obtained on OpenEvidence using the <span class="ltr">.succinct</span> Dotflow.</p><h4>Components of the ICP waveform</h4><ul><li><b>Cardiac pulse wave:</b> P1, P2, and P3, described below.</li><li><b>Respiratory wave:</b> venous pressure changes driven by intrathoracic pressure.</li><li><b>Slow waves:</b> <span class="ltr">Lundberg A</span> (plateau) and <span class="ltr">B</span> waves.</li></ul><h4>The three peaks</h4><div class="table-scroll"><table><thead><tr><th>Peak</th><th>Name</th><th>Description and significance</th></tr></thead><tbody><tr><td><span class="ltr">P1</span></td><td>percussive wave</td><td>Arterial systolic pulse transmitted through the choroid plexus and arteries. Its height mostly tracks arterial pressure and pulse pressure. It is normally the tallest peak.</td></tr><tr><td><span class="ltr">P2</span></td><td>tidal wave</td><td>The arterial pulse rebounding off the brain parenchyma. It reflects the elastic properties of the brain, so it is the main compliance marker.</td></tr><tr><td><span class="ltr">P3</span></td><td>dicrotic wave</td><td>Aortic valve closure. It follows the <span class="ltr">dicrotic notch</span>.</td></tr></tbody></table></div><p>Normal pattern: <b><span class="ltr">P1 &gt; P2 &gt; P3</span></b>.</p><h4>What determines the amplitude</h4><ul><li><b>Pulsatile volume:</b> cerebral arterial stroke volume, driven by cardiac output, arterial pulse pressure, and vessel diameter. Vasodilation, for example from hypercapnia, increases it.</li><li><b>Elastance:</b> the position on the exponential pressure–volume curve. The same pulse of volume gives a bigger pressure swing where the curve is steep.</li><li><b>Mean ICP:</b> amplitude increases roughly linearly with mean ICP in <span class="ltr">TBI</span>.</li></ul><p><b>Confounders:</b></p><ul><li>Arterial pressure can change amplitude independently of compliance.</li><li>Age: vascular and brain stiffening raises amplitude and changes waveform shape.</li><li>Central venous pressure: a high <span class="ltr">CVP</span> rounds the waveform.</li><li>Technical: a <span class="ltr">damped</span> or faulty transducer can distort the trace.</li></ul><h4>How amplitude and shape change with compliance</h4><div class="table-scroll"><table><thead><tr><th>Compensatory reserve</th><th>Amplitude</th><th>RAP</th><th>Waveform shape</th></tr></thead><tbody><tr><td>Good (flat part of the curve)</td><td>Small; barely changes as ICP rises</td><td>Near 0</td><td>P1 dominant</td></tr><tr><td>Shrinking (steep part of the curve)</td><td>Rises in step with ICP</td><td>Approaching +1</td><td>P2 ≥ P1, then rounded, then triangular or pyramidal with a single peak</td></tr><tr><td>Critically high ICP (above the upper breakpoint)</td><td>Falls, even as ICP keeps rising</td><td>Negative</td><td>Sign of cerebral vessel collapse</td></tr></tbody></table></div><p>At critically high ICP, falling amplitude and a negative RAP mean the cerebral vessels are collapsing, autoregulation is lost, and herniation is imminent.</p><h4>Clinical use</h4><ul><li>A <span class="ltr">P2 &gt; P1</span> waveform can signal poor compliance before mean ICP crosses 22 <span class="ltr">mmHg</span>. Pathological shapes predict worse outcome even when ICP is low.</li><li>High amplitude and a high pulse shape index (<span class="ltr">PSI</span>) are linked to higher mortality.</li><li>Treat <span class="ltr">RAP</span> as a qualitative index, not a precise number.</li></ul><h4>Full English text (OpenEvidence)</h4><div class="oe-text" dir="ltr" lang="en">The ICP pulse amplitude (AmpICP) is the peak-to-trough height of the cardiac pulse wave, usually about 1–4 mmHg with normal compliance. It reflects the cerebral arterial blood volume pushed in with each stroke volume, multiplied by the steepness (elastance) of the pressure–volume curve at the current ICP. [1-2] Amplitude rises as compliance falls, and P2 grows until it is taller than P1. [1][3-4] The 1–4 mmHg figure is a commonly quoted range, not a validated cutoff; amplitude has no universal abnormal threshold.
+
+Components of the ICP waveform
+
+Cardiac pulse wave: P1, P2 and P3, described below. [5]
+
+Respiratory wave: venous pressure changes driven by intrathoracic pressure. [6-7]
+
+Slow waves: Lundberg A (plateau) and B waves. [5]
+
+The three peaks
+
+P1 (percussion wave): arterial systolic pulse transmitted through the choroid plexus and arteries. Its height mostly tracks arterial pressure and pulse pressure. Normally it is the tallest peak. [8-10]
+
+P2 (tidal wave): the arterial pulse rebounding off brain parenchyma. It reflects the brain's elastic properties, so it is the main compliance marker. [8-9]
+
+P3 (dicrotic wave): aortic valve closure. It follows the dicrotic notch. [9-10]
+
+Normal pattern: P1 > P2 > P3. [3-4][10]
+
+What sets the amplitude
+
+Pulsatile volume: cerebral arterial stroke volume, driven by cardiac output, arterial pulse pressure and vessel diameter. Vasodilation, for example from hypercapnia, increases it. [1-2]
+
+Elastance: the position on the exponential pressure–volume curve. The same pulse of volume gives a bigger pressure swing where the curve is steep. [3][6]
+
+Mean ICP: amplitude increases roughly linearly with mean ICP in TBI. [11]
+
+Confounders:
+
+Arterial pressure can change amplitude independently of compliance. [1][5]
+
+Age: vascular and brain stiffening raises amplitude and changes waveform shape. [2]
+
+Central venous pressure: a high CVP rounds the waveform. [6]
+
+Technical: a damped or faulty transducer can distort the trace.
+
+How amplitude and shape change with compliance
+
+Good compensatory reserve (flat part of the curve): small amplitude that barely changes as ICP rises, with RAP near 0. Waveform shape is P1 dominant. [1][9]
+
+Shrinking reserve (steep part of the curve): amplitude rises in step with ICP, with RAP approaching +1. Waveform shape is P2 ≥ P1, then rounded, then triangular or pyramidal with a single peak. [1][3][12]
+
+Critically high ICP (above the upper breakpoint): amplitude falls even as ICP keeps rising, and RAP turns negative. This means the cerebral vessels are collapsing, autoregulation is lost and herniation is imminent. [1][9][13]
+
+Clinical use:
+
+A P2 > P1 waveform can signal poor compliance before mean ICP crosses 22 mmHg. Pathological shapes predict worse outcome even when ICP is low. [11][14]
+
+High amplitude and high pulse shape index (PSI) are linked to higher mortality. [11]
+
+Treat RAP as a qualitative index, not a precise number. [1]
+
+The figure from Bögli et al. shows the pressure–volume curve with RAP zones and the matching waveform shapes:
+
+Figure 5. Cerebrospinal pressure volume curve and pulse shape index.
+Unlocking the potential of high-resolution multimodality neuromonitoring for traumatic brain injury management: lessons and insights from cases, events, and patterns. Crit Care. 31 March 2025.
+Used under license from Springer Nature
+
+Would you like to explore how waveform-derived compliance markers (P2/P1, RAP, PSI) should change TBI management when mean ICP is still under threshold?
+
+Follow-Up Questions
+Lundberg A and B wave management
+Noninvasive ICP waveform monitoring accuracy
+RAP-guided optimal ICP targets
+
+Read aloud: 3 minutes</div><h4>References</h4><div class="refs" dir="ltr" lang="en"><ol><li>Intracranial compliance monitoring using pulse shape index in traumatic brain injury: relation to cerebral physiology and clinical outcome. Critical Care. 2026. Svedung Wettervik T, Beqiri E, Hånell A, et al. Recent</li><li>Impact of age and mean intracranial pressure on the morphology of intracranial pressure waveform and its association with mortality in traumatic brain injury. Critical Care. 2025. Kasprowicz M, Mataczyński C, Uryga A, et al.</li><li>Intracranial pulse pressure waveform analysis using the higher harmonics centroid. Acta Neurochirurgica. 2021. Zakrzewska AP, Placek MM, Czosnyka M, Kasprowicz M, Lang EW.</li><li>Observational study of intracranial compliance analysis in neurologically healthy pediatric patients using a non-invasive device. Scientific Reports. 2024. Karuta SCV, Folchini CM, Fachi MM, et al. Observational</li><li>Analysis of Intracranial Pressure. The Neuroscientist : A Review Journal Bringing Neurobiology, Neurology and Psychiatry. 2013. Di Ieva A, Schmitz EM, Cusimano MD. Review</li><li>Cerebrospinal fluid dynamics in idiopathic intracranial hypertension: a literature review and validation of contemporary findings. Acta Neurochirurgica. 2021. Kaipainen AL, Martoma E, Puustinen T, et al. Review</li><li>The best marker for guiding the clinical management of patients with raised intracranial pressure—the RAP index or the mean pulse amplitude? Acta Neurochirurgica. 2016. Hall A, O'Kane R. Review</li><li>Noninvasive detection of elevated ICP using spontaneous tympanic membrane pulsation. Scientific Reports. 2021. Dhar R, Sandler RH, Manwaring K, Kostick N, Mansy HA.</li><li>Unlocking the potential of high-resolution multimodality neuromonitoring for traumatic brain injury management: lessons and insights from cases, events, and patterns. Critical Care. 2025. Bögli SY, Beqiri E, Olakorede I, et al. Review</li><li>Noninvasive intracranial pressure monitoring in women with migraine. Scientific Reports. 2022. Rossi DM, Bevilaqua-Grossi D, Mascarenhas S, et al.</li><li>Analysis of Intracranial Pressure Pulse Waveform in Traumatic Brain Injury Patients: A CENTER-TBI Study. Journal of Neurosurgery. 2023. Uryga A, Ziółkowski A, Kazimierska A, et al.</li><li>Relationship between the shape of intracranial pressure pulse waveform and computed tomography characteristics in patients after traumatic brain injury. Critical Care. 2023. Kazimierska A, Uryga A, Mataczyński C, et al.</li><li>Developmental Physiology of the Central Nervous System. Gregory's Pediatric Anesthesia. 2020. Zoel Quinonez, R. Blaine Easley, Bruno Bissonnette, et al.</li><li>Intracranial Pressure Monitoring in Adult Patients With Traumatic Brain Injury: Challenges and Innovations. The Lancet. Neurology. 2024. Zoerle T, Beqiri E, Åkerlund CAI, et al. Review</li></ol></div><h4>Follow-up questions</h4><ul><li>Management of Lundberg A and B waves</li><li>Accuracy of noninvasive ICP waveform monitoring</li><li>RAP-guided optimal ICP targets</li></ul>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="oe-csf-leak-alarm-signs.html"><span class="pn-label">← Previous</span><div class="pn-title">14 · CSF Leak Alarm Signs</div></a>
+    <a class="pn next" href="brain-anatomy-1.html"><span class="pn-label">Next →</span><div class="pn-title">16 · Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html" class="current"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
