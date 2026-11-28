@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>MRI Physics — From Proton to Image — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-physics">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/physics.html">Imaging Physics</a><span class="sep">/</span>Lesson 02</p>
+  <div class="read-meta">LESSON 02 OF 21 <span class="dot">·</span> IMAGING PHYSICS <span class="dot">·</span> ~1 MIN READ <span class="dot">·</span> 5 SEQUENTIAL STEPS</div>
+  <h1 class="read-title">MRI Physics — From Proton to Image</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<div class="hook"><div class="big">30,000×</div><p>The 1.5-tesla MRI magnet's field is about <b>thirty thousand times Earth's magnetic field</b> — this strong field is the starting point of the entire image.</p></div><h4>Five steps to the image</h4><ol class="steps"><li><div class="step-n">1</div><div><b>The main magnet — 1.5 tesla</b><span>The scanner's constant, strong magnetic field (B₀) on which the whole process rides.</span></div></li><li><div class="step-n">2</div><div><b>Proton alignment</b><span>The body's hydrogen protons align along the field and spin around the field axis (precession).</span></div></li><li><div class="step-n">3</div><div><b>Radiofrequency pulse — 63.87 MHz</b><span>An RF pulse is sent exactly at the proton Larmor frequency at 1.5 tesla, knocking the protons out of equilibrium (resonance).</span></div></li><li><div class="step-n">4</div><div><b>Echo</b><span>When the pulse stops, the protons return to their previous state and emit signal back; these echoes are the raw image data.</span></div></li><li><div class="step-n">5</div><div><b>Image formation, line by line</b><span>The signals are spatially localized with magnetic gradients, and the image is built slice by slice and line by line.</span></div></li></ol><h4>Numbers to remember</h4><ul><li>Common clinical field strength: <b>1.5 tesla</b> (and 3 tesla in stronger scanners).</li><li>Hydrogen Larmor frequency at 1.5 tesla: <b>63.87 MHz</b>.</li><li>Relative to Earth: the MRI field is about <b>30,000 times</b> stronger.</li></ul>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="mri-sequences.html"><span class="pn-label">← Previous</span><div class="pn-title">01 · Brain MRI Sequences</div></a>
+    <a class="pn next" href="ct-how-it-works.html"><span class="pn-label">Next →</span><div class="pn-title">03 · How Does CT Work?</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html" class="current"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
