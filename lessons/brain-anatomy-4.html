@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-anatomy">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/anatomy.html">Surgical Anatomy of the Brain</a><span class="sep">/</span>Lesson 19</p>
+  <div class="read-meta">LESSON 19 OF 21 <span class="dot">·</span> SURGICAL ANATOMY OF THE BRAIN <span class="dot">·</span> ~12 MIN READ <span class="dot">·</span> SURGICAL ANATOMY OF THE BRAIN HANDOUT · SESSION 4 OF 6</div>
+  <h1 class="read-title">Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<h5>6. Key Numbers / Variants</h5><ul><li>MCA bifurcation before the limen insulae: about 86%</li><li>PComA perforators: 4 to 14 when present</li><li>ICA choroidal perforators: 1 to 9</li><li>Fetal PCA variant: considerable anatomic variation (clinical importance in stroke)</li></ul><h5>7. Imaging Correlation</h5><ul><li>AChA infarct ← restricted diffusion of the posterior limb of the internal capsule</li><li>PComA aneurysm ← dilatation of the ICA–PCA junction</li><li>MPChA ← angiographic "figure-3" loop</li><li>LPChA ← choroid plexus enhancement of the atrium</li><li>Lenticulostriate infarct ← deep basal ganglia lacunar stroke pattern</li></ul><h5>8. Surgical Approaches &amp; Operative Pearls</h5><div class="table-scroll"><table><thead><tr><th>Approach</th><th>Exposure</th><th>Key Landmarks</th><th>Risks</th><th>Pearls</th></tr></thead><tbody><tr><td>Pterional</td><td>ICA bifurcation, MCA, PComA</td><td>Sylvian fissure, clinoid</td><td>AChA injury</td><td>Early identification of the dural ring</td></tr><tr><td>Transsylvian</td><td>Insula, MCA branches</td><td>M1 bifurcation</td><td>Lenticulostriates</td><td>Sharp arachnoid dissection</td></tr><tr><td>Subtemporal</td><td>PCA P2/P3</td><td>Tentorial edge</td><td>Venous injury</td><td>Preservation of Labbé</td></tr><tr><td>Anterior clinoidectomy</td><td>Ophthalmic ICA</td><td>Optic nerve</td><td>Carotid injury</td><td>Extradural drilling plane</td></tr></tbody></table></div><p><b>ICA vs MCA vs PCA perforator risk</b></p><div class="table-scroll"><table><thead><tr><th>Vessel</th><th>Perforator Zone</th><th>Functional Consequence</th></tr></thead><tbody><tr><td>ICA (AChA/PComA)</td><td>Internal capsule/thalamus</td><td>Hemiplegia + cognitive deficits</td></tr><tr><td>MCA M1</td><td>Basal ganglia</td><td>Dense motor deficits</td></tr><tr><td>PCA P1</td><td>Midbrain</td><td>Coma/CN III–IV palsy</td></tr></tbody></table></div><div class="pearls"><h5>Board Pearls</h5><ul><li>AChA is the clinically "most unforgiving" branch of the ICA</li><li>P1 perforators define midbrain survival</li><li>MCA M1 is the dominant generator of internal capsule stroke</li><li>MPChA is the most characteristic angiographic choroidal vessel</li><li>The dural ring defines the surgical transition between cavernous and supraclinoid ICA</li><li>AChA does not supply only the optic pathway ← a wide deep nuclear territory</li></ul></div><h5>11. Memory Optimization Layer</h5><ul><li>ICA = "5-layer corridor system" (neck ← skull base ← cavernous ← transition ← brain)</li><li>PCA = "brainstem-to-cortex ladder"</li><li>MCA = "lenticulostriate danger axis"</li><li>Choroidal arteries = "ventricular access network"</li></ul><h5>12. Misconception Points</h5><ul><li>The clinoid ICA is not truly outside the cavernous sinus</li><li>PComA is not always the dominant supply of the PCA (only in the fetal variant)</li><li>MCA bifurcation is often proximal (not at the limen insulae)</li></ul><h5>13. Red Flags &amp; Exam Alerts</h5><ul><li>AChA injury ← catastrophic internal capsule stroke</li><li>PComA aneurysm rupture risk near perforators ← memory deficit</li><li>MCA M1 perforator injury ← dense hemiplegia</li><li>PCA P1 injury ← midbrain syndrome/coma</li><li>Choroidal artery injury ← risk of ventricular hemorrhage</li></ul><h5>14. Ultra-Compressed Board Abstraction Table</h5><div class="table-scroll"><table><thead><tr><th>Structure</th><th>Key Relationship</th><th>Surgical Importance</th><th>Clinical Correlation</th><th>Imaging Clue</th></tr></thead><tbody><tr><td>ICA segments</td><td>Dural ring boundary</td><td>Skull base transition</td><td>Aneurysm localization</td><td>Cavernous vs supraclinoid displacement</td></tr><tr><td>AChA</td><td>Optic pathway + IC</td><td>Temporal horn surgical risk</td><td>Dense hemiplegia</td><td>Deep infarct pattern</td></tr><tr><td>PComA</td><td>ICA–PCA junction</td><td>Aneurysm site</td><td>Memory/thalamic deficit</td><td>Fetal PCA variant</td></tr><tr><td>MCA M1</td><td>Lenticulostriates</td><td>Basal ganglia supply</td><td>Internal capsule stroke</td><td>Deep perforator infarct</td></tr><tr><td>PCA P1</td><td>Midbrain perforators</td><td>Brainstem survival</td><td>Coma risk</td><td>Midbrain infarct</td></tr><tr><td>MPChA</td><td>Pulvinar loop</td><td>Ventricular roof access</td><td>Thalamic syndrome</td><td>"Figure-3" vessel</td></tr><tr><td>LPChA</td><td>Atrial choroid plexus</td><td>Tumor surgery</td><td>Visual/temporal deficit</td><td>Atrial enhancement</td></tr><tr><td>Lenticulostriates</td><td>APS entry</td><td>Deep nuclei supply</td><td>Pure motor stroke</td><td>Lacunar infarct</td></tr></tbody></table></div><h4>Block 5 — Superficial Venous Drainage of the Basal Surface, Basal Vein of Rosenthal, Medial Surface of the Hemispheres, Cingulate, Calcarine, and Uncus</h4><h5>A. Superficial Venous Drainage of the Basal Surface</h5><p><b>Inferior Frontal Veins</b></p><ul><li>Anterior group ← superior sagittal sinus (SSS): frontopolar veins; olfactory veins; anterior fronto-orbital veins</li><li>Posterior group ← deep Sylvian vein: posterior fronto-orbital veins</li></ul><p><b>Inferior Temporal Veins</b></p><p><b>1. Lateral group</b></p><ul><li>Drainage ← anterolateral tentorial sinuses</li><li>Components: anterior temporobasal veins; middle temporobasal veins; posterior temporobasal veins</li><li>Pattern: radiate over the temporal base from the preoccipital notch</li></ul><p><b>2. Medial group</b></p><ul><li>Drainage ← basal vein of Rosenthal</li><li>Functional importance: deep venous link with the limbic system</li></ul><p><b>Occipitobasal Vein</b></p><ul><li>Course: anterolateral ← preoccipital notch</li><li>Drainage: lateral tentorial sinus</li><li>Common anastomosis: posterior temporobasal vein</li></ul><h5>B. Deep Venous System of the Basal Surface</h5><p><b>Basal Vein of Rosenthal (BVR) — core structure</b></p><p><b>Origin</b></p><ul><li>Beneath the anterior perforated substance (APS)</li><li>Confluence: ACA veins; fronto-orbital veins; inferior striate veins; deep middle cerebral vein; olfactory veins</li></ul><p><b>Segmental organization</b></p><p><b>1. Anterior (striate) segment</b></p><ul><li>Early deep venous confluence zone</li><li>Course: APS ← posteriorly beneath the optic tract; medial to the cerebral peduncle</li><li>Key relationships: APS (superior landmark); optic tract (inferior/medial); apex of the uncus (lateral imaging marker)</li></ul><p><b>2. Middle (peduncular) segment</b></p><ul><li>Course: around the cerebral peduncle (lateral turn); between the uncus (medial) and the midbrain peduncle (lateral)</li><li>Main branches: peduncular/interpeduncular veins; inferior ventricular vein; inferior choroidal vein; hippocampal veins</li><li>Surgical landmark: "inferior ventricular vein junction" = the lateral turning point of the BVR</li></ul><p><b>3. Posterior (mesencephalic) segment</b></p><ul><li>Course: lateral mesencephalic sulcus ← posterior/superior; beneath the pulvinar ← quadrigeminal cistern ← vein of Galen</li><li>Branches: longitudinal hippocampal veins; lateral mesencephalic veins; medial temporal and occipital veins; posterior thalamic veins; occasionally atrial/subependymal veins</li></ul><p><b>Angiographic configuration (high-yield)</b></p><ul><li>"Frog-leg sign":<ul><li>Striate segment = foot</li><li>Peduncular segment = leg + knee</li><li>Mesencephalic segment = thigh</li></ul></li><li>Overall function: maps the deep limbic + diencephalic drainage axis</li></ul><h5>C. Medial Hemispheric Surface — Structural Layers</h5><p><b>Three-layer organization ("cortical roll model")</b></p><ul><li>Inner layer: corpus callosum</li><li>Middle layer: cingulate gyrus</li><li>Outer layer: medial frontal gyrus; paracentral lobule; precuneus; cuneus; lingual gyrus</li></ul><h5>D. Cingulate Gyrus Organization</h5><p><b>Borders</b></p><ul><li>Inferior: callosal sulcus</li><li>Superior: cingulate sulcus</li></ul><p><b>Secondary rami (critical landmarks)</b></p><div class="table-scroll"><table><thead><tr><th>Ramus</th><th>Origin</th><th>Function</th></tr></thead><tbody><tr><td>Paracentral ramus</td><td>Medial surface of the corpus callosum</td><td>Separates the frontal gyrus from the paracentral lobule</td></tr><tr><td>Marginal ramus</td><td>Splenial surface</td><td>Separates the paracentral lobule from the precuneus</td></tr></tbody></table></div><p><b>Clinical importance</b></p><ul><li>Marginal ramus ≈ a reliable marker for localizing the postcentral gyrus on sagittal MRI (about 100% consistency)</li></ul><h5>E. Medial Parietal–Occipital Organization</h5><p><b>Precuneus</b></p><ul><li>Equivalent of the superior parietal lobule on the superior medial surface</li><li>Contains the subparietal sulcus (H-shaped)</li><li>Functional importance: visuospatial integration; hub of the motor planning network</li></ul><p><b>Cuneus</b></p><ul><li>Borders: superior: parieto-occipital sulcus; inferior: calcarine sulcus</li></ul><p><b>Lingual Gyrus</b></p><ul><li>Inferior medial occipital cortex</li><li>Visual association cortex</li></ul><h5>F. Calcarine Sulcus System</h5><p><b>Parts</b></p><ul><li>Anterior calcarine sulcus: interrupted by the cuneolingual gyrus; its anterior continuation protrudes ← calcar avis (atrial ventricular impression); visual cortex: lower bank only</li><li>Posterior calcarine sulcus: primary visual cortex (V1); both upper + lower banks are active cortex</li></ul><h5>G. Medial Frontal–Limbic System</h5><p><b>Paracentral Lobule</b></p><ul><li>Composition: anterior: postcentral gyrus; posterior: precentral gyrus; posterior: superior frontal gyrus [as given in the source]</li><li>Function: motor + sensory cortex of the contralateral leg; sphincter control (defecation, urination)</li></ul><p><b>Subcallosal Region</b></p><ul><li>Paraterminal gyrus: between the rostrum + lamina terminalis</li><li>Paraolfactory sulci: anterior + posterior parts</li><li>Subcallosal region: limbic integration (olfactory–autonomic link)</li></ul><h5>H. Medial Temporal Lobe Anatomy</h5><p><b>Components</b></p><ul><li>Intraventricular: hippocampus; fimbria; amygdala; choroidal fissure</li><li>Extraventricular: parahippocampal gyrus; uncus; dentate gyrus</li></ul><p><b>Parahippocampal Gyrus</b></p><ul><li>Borders: medial: tentorium + ambient cistern; lateral: collateral sulcus (posterior), rhinal sulcus (anterior); superior: hippocampal sulcus (dentate separation)</li><li>Subcomponents: subiculum; presubiculum; parasubiculum; entorhinal cortex (gateway to the hippocampus)</li></ul><p><b>Uncus — critical surgical structure</b></p><ul><li>Morphology: hook-shaped medial temporal expansion of the parahippocampal gyrus</li></ul><div class="table-scroll"><table><thead><tr><th>Part</th><th>Components</th><th>Relationships</th></tr></thead><tbody><tr><td>Anteromedial</td><td>Semilunar + ambient gyri + entorhinal area</td><td>ICA, Sylvian fissure, APS border</td></tr><tr><td>Posterior</td><td>Uncinate gyrus + band of Giacomini + intralimbic gyrus</td><td>Hippocampus + midbrain cisterns</td></tr></tbody></table></div><p><b>Critical relationships</b></p><ul><li>Apex of the uncus: PCA P2A below-inside; CN III crossing above</li><li>Superior uncus: lateral adjacency of the amygdala; globus pallidus continuity</li><li>Posterior uncus: AChA below-inside</li><li>Lateral uncus: rhinal sulcus ← temporal pole border</li></ul><p><b>Inferior Choroidal Point</b></p><ul><li>Intersection: AChA entry; inferior ventricular vein exit</li><li>Location: choroidal fissure of the temporal horn</li><li>Surgical importance: hotspot for ventricular tumor risk and AChA injury</li></ul><p><b>Dentate Gyrus System</b></p><ul><li>Continuity: anterior: band of Giacomini; posterior: fasciolar gyrus ← indusium griseum ← paraterminal gyrus</li><li>Function: component of the hippocampal trisynaptic circuit</li></ul><h5>A. Core Board-Testable Facts</h5><ul><li>BVR segments map directly to: striate (APS); peduncular (midbrain–uncus link); mesencephalic (pulvinar/quadrigeminal system)</li><li>The BVR is the main deep venous drainage axis linking APS ← midbrain ← vein of Galen</li><li>Inferior frontal veins divide into superficial sagittal vs deep Sylvian drainage pathways</li><li>Inferior temporal veins divide into: tentorial (lateral); basal vein (medial)</li><li>The anterior/posterior division of the calcarine sulcus determines visual cortex distribution (lower bank vs both banks)</li><li>The paracentral lobule controls the lower limb + autonomic sphincters</li><li>The uncus is the key landmark of CN III compression in transtentorial herniation</li><li>Inferior choroidal point = AChA + ventricular venous transition zone</li></ul><h5>4. Surgical Anatomy Relationships</h5><ul><li>BVR ↔ optic tract / midbrain ← deep venous infarct risk</li><li>APS ↔ venous confluence + perforator entry zone</li><li>Uncus ↔ ICA + CN III ← herniation compression site</li><li>Inferior temporal veins ↔ tentorial sinus ← subtemporal surgical drainage risk</li><li>Calcarine sulcus ↔ V1 cortex ← occipital lobe surgical mapping</li></ul><h5>5. Clinical &amp; Operative Decision Logic</h5><ul><li>Preservation of the basal vein is critical in: temporal lobectomy; pineal region surgery</li><li>The subtemporal approach requires avoiding the inferior temporal venous group (especially the temporobasal veins)</li><li>Medial parietal approaches must preserve the marginal ramus region because of motor cortex localization</li><li>Uncus manipulation must respect: ICA adjacency; AChA + P2A perforators</li></ul><h5>6. Imaging Correlation</h5><ul><li>BVR "frog-leg sign" ← angiographic hallmark of deep venous anatomy</li><li>Calcar avis ← ventricular protrusion of the anterior calcarine sulcus on MRI</li><li>Paracentral lobule ← leg motor cortex localization on sagittal MRI</li><li>Uncal herniation ← CN III compression + midbrain displacement</li><li>Inferior choroidal point ← choroid plexus vascular entry on angiography</li></ul><h5>7. Surgical Approaches &amp; Operative Pearls</h5><div class="table-scroll"><table><thead><tr><th>Approach</th><th>Target</th><th>Venous Risk</th><th>Key Structure</th><th>Pearl</th></tr></thead><tbody><tr><td>Subtemporal</td><td>PCA/P2</td><td>Inferior temporal veins</td><td>BVR</td><td>Preserve temporobasal drainage</td></tr><tr><td>Transsylvian</td><td>Uncus/insula</td><td>Deep Sylvian vein</td><td>BVR origin</td><td>Avoid injuring the venous confluence</td></tr><tr><td>Pineal region</td><td>Vein of Galen system</td><td>Mesencephalic BVR</td><td>Quadrigeminal cistern</td><td>Identify BVR branches early</td></tr><tr><td>Interhemispheric</td><td>Medial cortex</td><td>Marginal/paracentral veins</td><td>SSS branches</td><td>Sagittal sinus preservation</td></tr></tbody></table></div><p><b>Venous drainage strategy</b></p><div class="table-scroll"><table><thead><tr><th>Region</th><th>Superficial Drainage</th><th>Deep Drainage</th></tr></thead><tbody><tr><td>Frontal base</td><td>SSS / Sylvian vein</td><td>Deep Sylvian vein</td></tr><tr><td>Temporal base</td><td>Tentorial sinuses</td><td>Basal vein of Rosenthal</td></tr><tr><td>Occipital base</td><td>Tentorial sinus</td><td>Vein of Galen system</td></tr></tbody></table></div><p><b>Basal vein segments</b></p><div class="table-scroll"><table><thead><tr><th>Segment</th><th>Landmark</th><th>Function</th></tr></thead><tbody><tr><td>Striate</td><td>APS</td><td>Confluence zone</td></tr><tr><td>Peduncular</td><td>Uncus–midbrain link</td><td>Limbic drainage</td></tr><tr><td>Mesencephalic</td><td>Pulvinar ← Galen</td><td>Final deep outflow</td></tr></tbody></table></div><div class="pearls"><h5>Board Pearls</h5><ul><li>The BVR is the most important deep venous axis in mesial temporal + diencephalic surgery</li><li>The marginal ramus is the most reliable sagittal landmark for motor cortex localization</li><li>The uncus is simultaneously a vascular (ICA), functional (amygdala), and cisternal (CN III) link</li><li>The inferior choroidal point is a dual arterial/venous surgical danger node</li></ul></div><h5>11. Memory Optimization Layer</h5><ul><li>"Uncus = vascular + cranial nerve chokepoint"</li><li>"Calcarine = inverted visual cortex map"</li><li>"Three-layer medial brain" = callosal core ← cingulate belt ← cortical shell</li><li>"BVR = deep venous spine" from APS ← midbrain ← Galen system</li></ul><h5>12. Misconception Points</h5><ul><li>Inferior frontal veins are not purely superficial ← part drains to the deep Sylvian system</li><li>The anterior part of the calcarine sulcus does not have complete visual cortex (only lower-bank cortex)</li><li>The uncus is not uniform cortex ← it contains distinct gyri with separate functional roles</li><li>The BVR is not linear ← it is highly segmental and cistern-dependent</li></ul><h5>13. Red Flags &amp; Exam Alerts</h5><ul><li>BVR injury ← catastrophic deep venous infarct (midbrain + thalamus)</li><li>AChA adjacency at the uncus ← internal capsule stroke risk</li><li>Misidentification of the marginal ramus ← motor cortex localization error</li><li>Inferior choroidal point injury ← ventricular hemorrhage + visual pathway injury</li><li>Uncal herniation ← CN III compression + ipsilateral pupil dilation</li></ul><h5>14. Ultra-Compressed Board Abstraction Table</h5><div class="table-scroll"><table><thead><tr><th>Structure</th><th>Key Relationship</th><th>Surgical Importance</th><th>Clinical Correlation</th><th>Imaging Clue</th></tr></thead><tbody><tr><td>Basal vein of Rosenthal</td><td>APS ← midbrain ← Galen</td><td>Deep venous drainage axis</td><td>Thalamic/midbrain infarct</td><td>Angiographic frog-leg sign</td></tr><tr><td>Inferior frontal veins</td><td>SSS vs deep Sylvian</td><td>Cortical drainage division</td><td>Venous infarct risk</td><td>Frontal base venous pattern</td></tr><tr><td>Inferior temporal veins</td><td>Tentorial vs BVR</td><td>Subtemporal surgical risk</td><td>Temporal venous congestion</td><td>Preoccipital confluence</td></tr><tr><td>Paracentral lobule</td><td>Marginal/paracentral ramus</td><td>Motor/sphincter cortex</td><td>Leg weakness/incontinence</td><td>Sagittal MRI localization</td></tr><tr><td>Calcarine sulcus</td><td>V1 cortex</td><td>Occipital mapping</td><td>Hemianopia</td><td>Calcar avis</td></tr><tr><td>Uncus</td><td>ICA + CN III + amygdala</td><td>Herniation zone</td><td>Pupil dilation/coma</td><td>Medial temporal displacement</td></tr><tr><td>Inferior choroidal point</td><td>AChA + vein junction</td><td>Ventricular surgical risk</td><td>Deep visual deficit</td><td>Choroid plexus entry</td></tr></tbody></table></div><h4>Block 6 — Arterial System of the Medial Surface (ACA), Arterial System of the Basal Surface (ICA–MCA–PCA Axis), Deep Venous System, Central Core, and White Matter Systems</h4><h5>A. Arterial System of the Medial Surface (ACA Dominance)</h5><p><b>ACA segments</b></p><ul><li>A1: ICA bifurcation ← AComA</li><li>A2: AComA ← rostrum/genu junction (ascending system begins)</li><li>A3: genu ← posterior callosal bend</li><li>A4–A5: pericallosal (horizontal callosal course)</li></ul><p><b>Overall functional organization:</b> pericallosal artery = A2–A5</p><p><b>ACA cortical supply</b></p><ul><li>Orbitofrontal + frontopolar: A2</li><li>Paracentral lobule: A3–A5</li><li>Pericallosal dominance &gt; callosomarginal variation</li></ul><h5>B. Arterial System of the Basal Surface (ICA–MCA–PCA Axis)</h5><p><b>ICA segments</b></p><ul><li>Cervical ← petrous ← cavernous ← clinoid ← supraclinoid</li></ul><p><b>Supraclinoid ICA branches</b></p><ul><li>Ophthalmic segment ← ophthalmic artery</li><li>Communicating segment ← PComA</li><li>Choroidal segment ← AChA</li></ul><h5>C. Posterior Circulation (PCA System)</h5><ul><li>P1: basilar bifurcation ← PComA</li><li>P2A/P2P: ambient cistern (cerebral peduncle + uncus relationships)</li><li>P3: parieto-occipital/calcarine bifurcation</li><li>P4: cortical branches</li></ul><h5>D. Deep Venous System</h5><ul><li>Superficial system = outer 1/5 of the cortex</li><li>Deep system = inner 4/5 of the cortex</li></ul><p><b>Key veins:</b></p><ul><li>Superficial Sylvian vein</li><li>Vein of Labbé (inferior anastomotic)</li><li>Vein of Trolard (superior anastomotic)</li><li>Basal vein of Rosenthal (main deep collector)</li></ul><h5>E. Central Core Composition (Lateral ← Medial)</h5><p>Insula ← extreme capsule ← claustrum ← external capsule ← putamen ← globus pallidus ← internal capsule ← caudate ← thalamus</p><h5>F. White Matter Systems</h5><ul><li>Association fibers — U fibers, fasciculi</li><li>Commissural fibers — CC, AC, hippocampal commissure</li><li>Projection fibers — corona radiata ← internal capsule</li></ul><h5>ICA–Perforator System</h5><ul><li>A1 perforators ← medial lenticulostriates ← APS (medial basal ganglia supply)</li><li>AComA perforators ← hypothalamus + subcallosal + optic chiasm</li><li>PComA perforators ← thalamus (anterior perforator system)</li><li>AChA perforates ← optic tract + internal capsule (posterior limb) + LGN</li><li>ICA choroidal segment = zone of greatest perforator density</li></ul><h5>MCA System</h5><ul><li>M1 = lenticulostriates ← APS (lateral basal ganglia + internal capsule)</li><li>Early cortical branches ← temporal pole</li><li>Bifurcation occurs before the limen insulae in 86%</li></ul><h5>PCA System</h5><ul><li>P1 perforators ← posterior thalamus + midbrain nuclei</li><li>P2A ← uncus + optic tract + AChA adjacency</li><li>P2P ← ambient cistern + hippocampal region</li><li>P3 ← calcarine + parieto-occipital cortex</li></ul><h5>Basal Vein (of Rosenthal)</h5><ul><li>Formed from: anterior cerebral + striate + deep Sylvian veins</li><li>Segments:<ul><li>Striate (APS region)</li><li>Peduncular (uncus–cerebral peduncle corridor)</li><li>Posterior mesencephalic (ambient cistern ← Galen system)</li></ul></li><li>Terminates ← vein of Galen</li></ul><h5>MCA–ICA–PCA Perforator Intersection Zone</h5><ul><li>APS = confluence of: ACA + MCA + AChA + ICA perforators</li></ul><h5>Venous Drainage Rules</h5><ul><li>Frontal basal veins ← sagittal sinus or Sylvian vein</li><li>Temporal basal veins ← tentorial sinuses or basal vein</li><li>Occipital veins ← transverse sinus or vein of Galen</li></ul><h5>4. Surgical Anatomy Relationships</h5><div class="table-scroll"><table><thead><tr><th>Structure</th><th>Relationship</th><th>Surgical Risk</th></tr></thead><tbody><tr><td>ICA–AChA</td><td>Optic tract below</td><td>Hemianopia if injured</td></tr><tr><td>M1 lenticulostriates</td><td>Deep APS penetration</td><td>Internal capsule stroke</td></tr><tr><td>PComA perforators</td><td>Hypothalamus</td><td>Memory/autonomic deficit</td></tr><tr><td>Basal vein</td><td>Uncus + midbrain corridor</td><td>Venous infarct risk</td></tr><tr><td>Sylvian vein</td><td>MCA exposure landmark</td><td>Venous hemorrhage risk</td></tr><tr><td>Pericallosal ACA</td><td>Callosal dissection plane</td><td>Disconnection syndromes</td></tr></tbody></table></div><h5>5. Clinical &amp; Operative Decision Logic</h5><p><b>Transsylvian approach:</b></p><ul><li>Advantage: ICA–PComA–AChA access</li><li>Risk: MCA (M1) perforators</li></ul><p><b>Interhemispheric approach:</b></p><ul><li>Targets: ACA A2–A5</li><li>Risk: bridging veins ← superior sagittal sinus</li></ul><p><b>Subtemporal approach:</b></p><ul><li>PCA exposure (P2–P3)</li><li>Risk: vein of Labbé injury</li></ul><p><b>Insula surgery:</b></p><ul><li>M2–M3 segment zone</li><li>Critical: preservation of the Sylvian vein</li></ul><h5>6. Key Numbers / Measurements</h5><ul><li>AComA perforators: 0 to 4 (mean 1.6)</li><li>A1 lenticulostriates: 1 to 11 (mean about 6.4)</li><li>MCA bifurcation before the limen: 86%</li><li>PComA perforators: 4 to 14</li><li>ACA bifurcation dominance: about 75% single-channel AComA complex</li></ul>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="brain-anatomy-3.html"><span class="pn-label">← Previous</span><div class="pn-title">18 · Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</div></a>
+    <a class="pn next" href="brain-anatomy-5.html"><span class="pn-label">Next →</span><div class="pn-title">20 · Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">16</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">17</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">18</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html" class="current"><span class="ri-num">19</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
