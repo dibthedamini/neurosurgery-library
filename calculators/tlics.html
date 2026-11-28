@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TLICS — Thoracolumbar Injury Classification and Severity Score — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- calculators ---------- */
+  .calc-comp{border:1.5px solid var(--line); border-radius:var(--radius); margin:0 0 16px; background:var(--bg)}
+  .calc-comp-head{padding:12px 16px 8px; border-bottom:1px solid var(--hair)}
+  .calc-comp-title{font-weight:700; font-size:16.5px; margin:0}
+  .calc-comp-hint{font-size:12.5px; color:var(--muted); margin:2px 0 0}
+  .calc-opt{display:flex; align-items:flex-start; gap:10px; padding:10px 16px; cursor:pointer; border-bottom:1px dashed var(--hair-2)}
+  .calc-opt:last-child{border-bottom:none}
+  .calc-opt:hover{background:var(--surface)}
+  .calc-opt input{margin-top:5px; accent-color:var(--ink); flex:0 0 auto}
+  .calc-opt .o-label{flex:1; font-size:15.5px; line-height:1.6}
+  .calc-opt .o-pts{font-weight:700; font-size:14px; border:1px solid var(--line); border-radius:var(--radius); padding:0 8px; flex:0 0 auto}
+  .calc-opt.sel{background:var(--surface-2)}
+  .calc-result{
+    position:sticky; bottom:0; z-index:15; margin-top:22px;
+    border:2px solid var(--line); background:var(--bg);
+    padding:14px 18px; display:flex; gap:18px; align-items:center; flex-wrap:wrap;
+  }
+  .calc-total{font-size:34px; font-weight:700; line-height:1; white-space:nowrap}
+  .calc-total .of{font-size:15px; color:var(--muted); font-weight:400}
+  .calc-rec{flex:1; min-width:220px}
+  .calc-rec .r-title{font-weight:700; font-size:17px; line-height:1.5}
+  .calc-rec .r-text{font-size:13.5px; color:var(--muted); line-height:1.7; margin-top:2px}
+  .calc-result.rec-op{background:var(--mark); color:var(--on-mark)}
+  .calc-result.rec-op .calc-total .of, .calc-result.rec-op .calc-rec .r-text{color:var(--on-mark); opacity:.85}
+  .calc-result.rec-indet{border-style:dashed}
+  .calc-break{font-size:13px; color:var(--muted); margin-top:10px; letter-spacing:.5px}
+  .calc-tools{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .calc-disclaimer{font-size:12.5px; color:var(--faint); margin-top:26px; border-top:1px solid var(--hair); padding-top:12px; line-height:1.8}
+  @media print{ .calc-result{position:static} }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="calc-tlics">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Calculators</a><span class="sep">/</span>TLICS</p>
+  <div class="read-meta">THORACOLUMBAR · 3 COMPONENTS · MAX 10</div>
+  <h1 class="read-title">TLICS — Thoracolumbar Injury Classification and Severity Score</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<p>TLICS (Vaccaro et al., 2005) grades a thoracolumbar spine injury and suggests a treatment. The total is the sum of three subscores — injury morphology (0–4), posterior ligamentous complex (PLC) integrity (0–3), and neurologic status (0–3); range 0–10.</p>
+<p>Score only the most severe morphology pattern at the injured level. The PLC is the supraspinous ligament, interspinous ligament, ligamentum flavum, and facet joint capsules. An incomplete injury scores higher than a complete one on purpose: decompression has more to offer when some function remains.</p>
+  </div>
+  <form id="calcForm" autocomplete="off">
+<div class="calc-comp">
+    <div class="calc-comp-head"><p class="calc-comp-title">Injury morphology</p><p class="calc-comp-hint">Score only the most severe pattern at the injured level</p></div>
+<label class="calc-opt sel"><input type="radio" name="morphology" value="0" checked /><span class="o-label">No fracture or abnormality</span><span class="o-pts">+0</span></label>
+<label class="calc-opt"><input type="radio" name="morphology" value="1" /><span class="o-label">Compression — anterior vertebral body fails, causing kyphosis</span><span class="o-pts">+1</span></label>
+<label class="calc-opt"><input type="radio" name="morphology" value="2" /><span class="o-label">Burst — fracture extends into the posterior vertebral body</span><span class="o-pts">+2</span></label>
+<label class="calc-opt"><input type="radio" name="morphology" value="3" /><span class="o-label">Translation / rotation — torsional or shear forces (spinous processes separated horizontally, pedicles out of line, translation on sagittal/coronal images)</span><span class="o-pts">+3</span></label>
+<label class="calc-opt"><input type="radio" name="morphology" value="4" /><span class="o-label">Distraction — upper segment pulled apart from the lower segment all the way around</span><span class="o-pts">+4</span></label>
+  </div>
+<div class="calc-comp">
+    <div class="calc-comp-head"><p class="calc-comp-title">Posterior ligamentous complex (PLC) integrity</p><p class="calc-comp-hint">Supraspinous + interspinous ligaments, ligamentum flavum, facet capsules</p></div>
+<label class="calc-opt sel"><input type="radio" name="plc" value="0" checked /><span class="o-label">Intact</span><span class="o-pts">+0</span></label>
+<label class="calc-opt"><input type="radio" name="plc" value="2" /><span class="o-label">Suspected / indeterminate — e.g. MRI signal change without a clear tear</span><span class="o-pts">+2</span></label>
+<label class="calc-opt"><input type="radio" name="plc" value="3" /><span class="o-label">Disrupted — wider interspinous space, facet diastasis, perched facets, subluxation, or clear tear on MRI</span><span class="o-pts">+3</span></label>
+  </div>
+<div class="calc-comp">
+    <div class="calc-comp-head"><p class="calc-comp-title">Neurologic status</p><p class="calc-comp-hint">Judged on physical examination</p></div>
+<label class="calc-opt sel"><input type="radio" name="neuro" value="0" checked /><span class="o-label">Intact</span><span class="o-pts">+0</span></label>
+<label class="calc-opt"><input type="radio" name="neuro" value="2" /><span class="o-label">Nerve root injury</span><span class="o-pts">+2</span></label>
+<label class="calc-opt"><input type="radio" name="neuro" value="2" /><span class="o-label">Complete cord or conus medullaris injury</span><span class="o-pts">+2</span></label>
+<label class="calc-opt"><input type="radio" name="neuro" value="3" /><span class="o-label">Incomplete cord or conus medullaris injury</span><span class="o-pts">+3</span></label>
+<label class="calc-opt"><input type="radio" name="neuro" value="3" /><span class="o-label">Cauda equina syndrome</span><span class="o-pts">+3</span></label>
+  </div>
+  </form>
+  <div class="calc-result" id="resultBox">
+    <div class="calc-total"><span id="totalNum">0</span> <span class="of">/ 10</span></div>
+    <div class="calc-rec"><div class="r-title" id="recTitle"></div><div class="r-text" id="recText"></div></div>
+  </div>
+  <p class="calc-break" id="breakLine"></p>
+  <div class="calc-tools">
+    <button class="tool-btn" id="resetBtn" type="button">Reset</button>
+    <button class="tool-btn" id="copyBtn" type="button">Copy result</button>
+  </div>
+  <div class="read-body" style="margin-top:26px">
+    <h4>Scoring notes</h4>
+    <ul>
+<li>Nerve root injury: 2 points in Vaccaro&#x27;s original 2005 TLICS and the standard calculator (used here); the ACS Spine Injury guideline table lists 1 point — sources disagree.</li>
+<li>Examples: burst fracture + intact PLC + neurologically intact = 2+0+0 = 2 (nonoperative); burst + disrupted PLC + intact = 2+3+0 = 5 (operative).</li>
+<li>Real-world agreement: 13.7% of patients scoring ≤3 had surgery and 6.1% scoring ≥5 were treated nonoperatively — disagreement clustered where the PLC was uncertain, morphology borderline, or patient factors weighed in. The score supports judgment rather than replacing it.</li>
+    </ul>
+    <h4>Related lesson</h4>
+    <p><a href="../lessons/oe-slic-tlics.html">The Difference Between SLIC and TLICS — Both Systems Explained</a></p>
+  </div>
+  <p class="calc-disclaimer">Scoring details verified via OpenEvidence on 28 November 2026 (<a href="https://www.openevidence.com/ask/40327a0f-7bde-4de0-ba17-06913ac12b4a">source answer</a>). This calculator is a decision-support aid and does not replace surgical judgment.</p>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>21 LESSONS</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var BANDS = [{"lo": 0, "hi": 3, "cls": "nonop", "title": "Nonoperative treatment suggested", "text": "A total of 3 or less points to nonoperative care."}, {"lo": 4, "hi": 4, "cls": "indet", "title": "Indeterminate \u2014 surgeon's judgment", "text": "A total of 4 can go either way; about 50% of score-4 patients had surgery in a 2026 pooled analysis (14 studies, 1,221 patients)."}, {"lo": 5, "hi": 10, "cls": "op", "title": "Operative treatment suggested", "text": "A total of 5 or more points to surgery."}];
+  var KEYS = ["morphology", "plc", "neuro"];
+  var LABELS = {"morphology": "Injury morphology", "plc": "Posterior ligamentous complex (PLC) integrity", "neuro": "Neurologic status"};
+  var HAS_MOD = false;
+  var form = document.getElementById("calcForm");
+  var box = document.getElementById("resultBox");
+  var totalEl = document.getElementById("totalNum");
+  var recTitle = document.getElementById("recTitle");
+  var recText = document.getElementById("recText");
+  var breakLine = document.getElementById("breakLine");
+  var mod = document.getElementById("modifier");
+  var modLabel = document.getElementById("modLabel");
+  function val(name){
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? parseInt(el.value, 10) : 0;
+  }
+  function compute(){
+    var parts = [], total = 0;
+    KEYS.forEach(function(k){ var v = val(k); total += v; parts.push(LABELS[k].split(" (")[0] + " " + v); });
+    if (HAS_MOD && mod) {
+      var neuro = val("neuro");
+      mod.disabled = neuro === 0;
+      if (neuro === 0) mod.checked = false;
+      modLabel.style.opacity = neuro === 0 ? ".45" : "1";
+      if (mod.checked) { total += parseInt(mod.value, 10); parts.push("Modifier +" + mod.value); }
+    }
+    totalEl.textContent = total;
+    breakLine.textContent = parts.join("  +  ") + "  =  " + total;
+    var band = BANDS[0];
+    BANDS.forEach(function(b){ if (total >= b.lo && total <= b.hi) band = b; });
+    box.className = "calc-result rec-" + band.cls;
+    recTitle.textContent = band.title;
+    recText.textContent = band.text;
+    form.querySelectorAll(".calc-opt").forEach(function(l){
+      var inp = l.querySelector("input");
+      l.classList.toggle("sel", !!inp.checked);
+    });
+    return { total: total, band: band, parts: parts };
+  }
+  form.addEventListener("change", compute);
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    form.reset();
+    KEYS.forEach(function(k){ var first = form.querySelector('input[name="' + k + '"]'); if (first) first.checked = true; });
+    compute();
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var r = compute();
+    var text = "TLICS = " + r.total + " / 10 (" + r.parts.join(" + ") + ") — " + r.band.title;
+    var btn = this;
+    function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy result"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done();
+  });
+  compute();
+})();
+</script>
+</body>
+</html>
