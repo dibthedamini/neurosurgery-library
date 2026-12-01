@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Clinical Overview of Movement Disorders — Youmans Chapter 105 — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-movement">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/movement.html">Movement Disorders</a><span class="sep">/</span>Lesson 26</p>
+  <div class="read-meta">LESSON 26 OF 26 <span class="dot">·</span> MOVEMENT DISORDERS <span class="dot">·</span> ~18 MIN READ <span class="dot">·</span> YOUMANS AND WINN, CHAPTER 105 · 1 DECEMBER 2026</div>
+  <h1 class="read-title">Clinical Overview of Movement Disorders — Youmans Chapter 105</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<p><b>Source:</b> Youmans and Winn Neurological Surgery, 8th edition, Chapter 105: Clinical Overview of Movement Disorders (Ihtsham ul Haq, Brittany Liebenow, Michael S. Okun), pp. 682-694.e8. This is a specialized study summary of the chapter for neurosurgical review; the chapter text is not reproduced, and all numbers and criteria come from the chapter itself.</p>
+<div class="pearls"><h5>Most important parts — separated for quick review</h5><ul>
+<li><b>A movement disorder is basal ganglia dysfunction</b> in motor and nonmotor pathways; nonmotor features (cognitive, psychiatric, autonomic) are half the diagnosis.</li>
+<li><b>Phenomenology is algorithmic:</b> region involved, then speed (fast, slow, or both), regularity, context (rest, posture, action, sleep), voluntary or not, triggers and relieving factors, then associated nonmotor features.</li>
+<li><b>Essential tremor (ET) vs Parkinson disease (PD):</b> ET usually begins bilaterally and is present during movement only; parkinsonian tremor usually begins unilaterally and is initially present solely at rest.</li>
+<li><b>Chorea vs myoclonus:</b> chorea is complex and continuous across multiple joints; myoclonus is a simple, rapid contraction of a single muscle with no continuity between movements.</li>
+<li><b>Key choreas:</b> Huntington disease and tardive chorea are differentiated by history and nonmotor features, not by appearance.</li>
+<li><b>Myoclonus</b> is most often one symptom among many rather than the primary manifestation; in acute onset, infection and metabolic causes take priority.</li>
+<li><b>Bradykinesia</b> is reported as nonspecific fatigue; examination shows slowing on rapid movements such as finger tapping or foot stamping. Bradykinesia is reduced velocity, hypokinesia reduced amplitude, akinesia failure to initiate.</li>
+<li><b>Dystonia:</b> simultaneous agonist-antagonist cocontraction; a sensory trick (geste antagoniste) and relief with sleep support the diagnosis.</li>
+<li><b>Tics:</b> premonitory urge, relief after the tic, and temporary suppressibility with rebound; they sit between voluntary and involuntary (unvoluntary).</li>
+<li><b>Metabolic movement disorders</b> often carry associated cognitive changes.</li>
+<li><b>Paraneoplastic rule:</b> a rapid-onset unexplained movement disorder, particularly chorea or ataxia without a brain lesion, may be autoantibody-mediated; send antibody panels and imaging.</li>
+<li><b>Do not miss Wilson disease:</b> check every movement disorder presenting before age 50; it is treatable.</li>
+<li><b>Treatable ataxia:</b> ataxia with vitamin E deficiency (AVED) mimics Friedreich ataxia, and timely vitamin E can slow or reverse it.</li>
+<li><b>Parkinson-plus flags:</b> vertical gaze palsy with early falls suggests PSP; dysautonomia with poor levodopa response suggests MSA; apraxia with alien limb suggests CBD; visual hallucinations with fluctuating alertness suggest DLB.</li>
+<li><b>Frequencies:</b> parkinsonian rest tremor is typically 4 to 9 Hz; hand tremor above 11 Hz or below 6 Hz is almost always pathologic; physiologic tremor is 8 to 12 Hz.</li>
+</ul></div>
+<h4>1. Phenomenology: defining symptoms through observation</h4>
+<p>Patients with basal ganglia disorders typically combine motor and nonmotor manifestations. After history and general examination, the movement is classified by speed, anatomy, character, intentionality, triggers, and relieving factors.</p>
+<ul>
+<li><b>Region:</b> focal (one region), regional (two contiguous parts), generalized (both sides or the axis); within a limb, proximal or distal.</li>
+<li><b>Speed:</b> hyperkinetic (excess movement, e.g. tremor) versus hypokinetic (reduced movement, e.g. bradykinesia in PD), or mixed.</li>
+<li><b>Character:</b> rhythmic (tremor) or jerky and irregular (myoclonus); present at rest, in posture, or with action; persistent in sleep; flowing from part to part (chorea); cocontraction (dystonia); premonitory urge with relief (tics); difficulty with skilled movements (apraxia).</li>
+<li><b>Intentionality:</b> voluntary, involuntary, or unvoluntary when unclear.</li>
+<li><b>Triggers and relief:</b> worsened or relieved by action, precipitated by position, relieved by specific sensory input or by sleep.</li>
+<li><b>Nonmotor features</b> point to the diagnosis: autonomic (orthostasis in MSA, drooling in parkinsonism) and psychiatric (depression in Huntington disease and PD).</li>
+</ul>
+<div class="table-scroll"><table><thead><tr><th>Syndrome</th><th>Prevalence (per 100,000)</th><th>Common age group</th></tr></thead><tbody>
+<tr><td>Parkinson disease (PD)</td><td>295.6</td><td>60 to 70</td></tr>
+<tr><td>Progressive supranuclear palsy (PSP)</td><td>0.4 to 6.4</td><td>60 to 70</td></tr>
+<tr><td>Multiple system atrophy (MSA)</td><td>2.2 to 4.4</td><td>50 to 60</td></tr>
+<tr><td>Essential tremor (ET)</td><td>400 to 900</td><td>Over 40</td></tr>
+<tr><td>Huntington disease (HD)</td><td>2 to 6.3</td><td>Under 20 or over 35</td></tr>
+<tr><td>Tourette syndrome</td><td>1850 to 2990</td><td>Under 18</td></tr>
+<tr><td>Cervical dystonia</td><td>5.7 to 8.9</td><td>About 40</td></tr>
+<tr><td>Restless legs syndrome (RLS)</td><td>4200 to 9800</td><td>Over 45</td></tr>
+<tr><td>Friedreich ataxia</td><td>1.2 to 2</td><td>5 to 15</td></tr>
+</tbody></table></div>
+<h4>2. Hyperkinesias</h4>
+<h5>Tremor</h5>
+<p>Tremor is a rhythmic oscillation of a body part about a set point. By appearance: rest (no activity), postural (holding a position), action or kinetic (during movement), and physiologic (nonpathologic postural, 8 to 12 Hz). Drug-induced tremor is usually enhanced physiologic tremor. Frequency alone does not separate subtypes, but hand tremor above 11 Hz or below 6 Hz is almost always pathologic; PD and ET typically do not go below 4 Hz, and lower frequencies implicate brainstem or cerebellum. Amplitude does not differentiate; stress raises amplitude, not frequency. With loading, centrally driven tremor drops in frequency while 8 to 12 Hz physiologic tremor typically does not.</p>
+<div class="table-scroll"><table><thead><tr><th>Tremor</th><th>Rest / postural / action</th><th>Frequency</th><th>Key clue</th></tr></thead><tbody>
+<tr><td>Essential (ET)</td><td>Low / moderate / high</td><td>6 to 8 (or 8 to 12) Hz</td><td>Bilateral, upper limbs in over 90 percent, family history common; frontal cognitive deficits and gait abnormality may coexist</td></tr>
+<tr><td>Parkinsonian (PD)</td><td>High / low / low</td><td>4 to 9 Hz</td><td>Unilateral onset, pill-rolling quality (not diagnostic), worse with distraction; improves with levodopa in 60 percent</td></tr>
+<tr><td>Cerebellar</td><td>Absent / low / high</td><td>2 to 5 Hz</td><td>Jerky, high-amplitude action tremor with ataxia, dysdiadochokinesia, dysarthria, dysmetria</td></tr>
+<tr><td>Rubral (Holmes)</td><td>Moderate / high / high</td><td>2 to 5 Hz (often under 4)</td><td>Large amplitude, sometimes wing-beating; red nucleus region or cerebellar-brainstem pathway damage</td></tr>
+<tr><td>Dystonic</td><td>Low / moderate / moderate</td><td>Irregular, 3 to 8 Hz</td><td>In a dystonic body part, abolished by complete rest, reduced by a sensory trick</td></tr>
+<tr><td>Physiologic</td><td>Absent / moderate / low</td><td>8 to 12 Hz</td><td>Present in everyone, symmetric; enhanced when it impairs performance</td></tr>
+<tr><td>Orthostatic</td><td>Absent / high / absent</td><td>13 to 18 Hz on EMG</td><td>Only on standing still; relieved by walking or sitting; low amplitude, subtle quivering</td></tr>
+<tr><td>Palatal</td><td>Moderate / absent / moderate</td><td>1 to 4 Hz</td><td>Essential: ear click, resolves in sleep; symptomatic: no click, persists in sleep, Guillain-Mollaret triangle</td></tr>
+<tr><td>Psychogenic</td><td>Variable</td><td>Variable</td><td>Incongruity, distractibility, entrainment, active resistance, paradoxical response to loading</td></tr>
+<tr><td>Drug-induced</td><td>Variable / moderate / low</td><td>Variable (often higher)</td><td>Temporal link to a drug; alcohol, amiodarone, antidepressants, antiepileptics, beta-agonists, caffeine, immunosuppressants, lithium, neuroleptics, nicotine, steroids, sympathomimetics</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>ET:</b> the most common tremor disorder; overall prevalence 0.4 to 0.9 percent, up to 4.6 percent over age 60. Adult onset, worsening over time. First complaints are fine tasks (threading a needle, tying knots, writing). Mild rest tremor can appear in advanced ET, but action tremor must dominate; new unilateral rest tremor should always bring PD to mind. Isolated head tremor without upper-limb tremor is more likely dystonic. Cerebellar clues include endpoint tremor, tandem gait difficulty, and subclinical eye-movement abnormalities; lesioning the ventral intermediate thalamic nucleus is an effective ET treatment.</li>
+<li><b>PD tremor:</b> low-amplitude rest tremor; typical spread is hand, then ipsilateral foot, then contralateral hand. Reemergent tremor appears during a sustained posture. Tremor severity does not correlate with dopaminergic neuronal loss, and levodopa improves bradykinesia and rigidity more reliably than tremor.</li>
+<li><b>Posttraumatic tremor</b> is rarely isolated; character follows the injured region and myoclonus often accompanies it.</li>
+<li><b>Task-specific tremor:</b> primary writing tremor is the prototype, unilateral at 4 to 7 Hz during writing; examine these patients for dystonia as well.</li>
+</ul>
+<h5>Chorea</h5>
+<p>Chorea is random, complex involuntary movement that flits from body part to body part across multiple contiguous joints, resembling exaggerated fidgetiness; it is usually absent in sleep. Athetosis is slow and sinuous; ballistic movement is sudden and large-amplitude.</p>
+<ul>
+<li><b>Huntington disease (HD):</b> the most common inherited chorea; onset in the third to fifth decades. Chorea is the most common first symptom, but gait unsteadiness, dystonia, myoclonus, bulbar loss, and cognitive change can come first. Motor impersistence is classic: inability to sustain tongue protrusion or fixed gaze. Genetics: CAG repeat in huntingtin on chromosome 4; 29 to 35 repeats are expected to be asymptomatic; more repeats mean earlier onset and greater decline, with anticipation stronger through paternal transmission. Imaging: caudate atrophy with boxing of the lateral ventricles on coronal views. Dementia and psychiatric features (apathy, depression, impulsivity, paranoia) are prominent; always ask about substance abuse and suicidality. Ataxia is unusual in HD and should suggest another syndrome. Juvenile onset (by age 20) shows more stiffness, eye-movement difficulty, bradykinesia, and seizures.</li>
+<li><b>Sydenham chorea:</b> a delayed complication of group A streptococcal infection, usually 4 to 8 weeks (up to 6 months) later; still the most common cause of acute childhood chorea worldwide. Typical onset 8 to 9 years, rarely under 5. Self-limited over 8 to 9 months, but up to 50 percent still have chorea at 2 years. OCD and ADHD occur in 20 to 30 percent. ASO titer is not useful for diagnosis.</li>
+<li><b>Tardive dyskinesia/chorea:</b> from dopamine receptor blocking agents (typical more than atypical; clozapine least likely). The common pattern is facial, with tongue thrusting and involuntary chewing, often with akathisia. Antiemetics such as metoclopramide can also cause it.</li>
+<li><b>Benign hereditary chorea (BHC):</b> childhood onset (often age 1) without progressive dementia; TITF1 mutations, on the brain-thyroid-lung spectrum. Gait involvement is common in BHC but rare in essential myoclonus; alcohol improvement is the reverse.</li>
+<li><b>Neuroacanthocytosis:</b> choreoacanthocytosis (autosomal recessive, onset 20 to 40, orofacial dystonia with lip and tongue biting and eating dystonia; areflexia with orolingual dystonia is highly suggestive) and McLeod syndrome (X-linked, mean onset about 40, with cardiomyopathy and arrhythmia). Both show acanthocytes, peripheral neuropathy, psychiatric symptoms, and seizures.</li>
+<li><b>DRPLA:</b> chorea plus ataxia, an autosomal dominant triplet-repeat disease; five cardinal features are cerebellar ataxia, dementia or intellectual disability, chorea, seizures, and myoclonus.</li>
+<li><b>Other causes:</b> thyrotoxicosis (resolves when euthyroid), neuroferritinopathy (autosomal dominant, mean onset 39, striatal and pallidal hypointensity on T2), polycythemia vera (often acute in elderly women with hematologic deterioration), chorea gravidarum (first or second trimester, autoimmune associations including SLE and antiphospholipid antibodies, about one third resolve after delivery), and painful legs and moving toes (check joint position sense to separate it from pseudoathetosis). Chorea is an unusual manifestation of Wilson disease (15 percent) and Friedreich ataxia.</li>
+</ul>
+<h5>Myoclonus</h5>
+<p>Myoclonus is a sudden, arrhythmic, shock-like involuntary movement from brief synchronous agonist-antagonist firing, typically 10 to 50 milliseconds. Positive myoclonus is active contraction; negative myoclonus is brief inhibition, as in asterixis. It is classified by phenomenology, extent, trigger, origin (cortical, subcortical, spinal), and epileptic versus nonepileptic. Stimulus-sensitive myoclonus and hyperekplexia (exaggerated startle) belong here.</p>
+<ul>
+<li><b>Focal:</b> peripheral (nerve or root territory, persists in sleep), spinal segmental (after trauma, mass, or inflammation, with a mean delay of 3 years in one series), and epilepsia partialis continua (in childhood, most often Rasmussen encephalitis).</li>
+<li><b>Multifocal and generalized:</b> cortical hyperexcitability. Essential myoclonus is nonprogressive without dementia and with normal EEG. Unverricht-Lundborg disease (EPM1) begins at 6 to 16 years; phenytoin worsens it and valproate is the antiepileptic of choice. Lafora disease (EPM2) brings severe dementia and death usually within 10 years. MERRF combines myoclonus, ataxia, raised lactate, and ragged red fibers. Posthypoxic Lance-Adams syndrome is action myoclonus with asterixis and is nonprogressive because the deficit is static.</li>
+<li><b>Startle:</b> hereditary hyperekplexia (glycine receptor alpha subunit, 5q32) presents in infancy; EEG is normal and myoclonus is absent in sleep.</li>
+</ul>
+<h5>Dyskinesia and paroxysmal dyskinesias</h5>
+<p>Dyskinesia is the broad term for disordered involuntary movement; it most often describes movements on chronic dopaminergic therapy for PD or tardive movements. Paroxysmal dyskinesias occur without loss of consciousness: PKD is triggered by sudden movement and lasts seconds to minutes; PNKD lasts minutes to an hour and is precipitated by alcohol, caffeine, or stress and improves with sleep; PED follows prolonged exercise for 5 to 30 minutes; PHD arises from sleep and has been reclassified as frontal lobe epilepsy.</p>
+<h5>Tics and Tourette syndrome</h5>
+<p>A tic is a brief movement usually preceded by building discomfort (premonitory urge) and followed by temporary relief; tics are temporarily suppressible but rebound. They are clonic, dystonic, or phonic, and simple or complex (coprolalia and copropraxia are complex forms; blocking tics abruptly interrupt activity). Adult onset of a primary tic disorder is highly unusual and demands a search for secondary causes such as infection, neuroleptic exposure, cocaine, or trauma.</p>
+<ul>
+<li><b>Tourette syndrome:</b> motor and vocal tics beginning before age 18, present for at least a year and evolving over time. First tics appear at 5 to 6 years, severity peaks 4 to 5 years later, and frequency is lowest in the early 20s. ADHD typically precedes tics by a mean of 2 years; Tourette-related OCD centers on symmetry, violent thoughts, and exactness. Self-injurious behavior is reported in up to 53 percent. The neurological examination is generally normal.</li>
+<li>Transient tics occur in 20 percent of children under 10; transient tic disorder, chronic tic disorder, and Tourette syndrome form a continuum.</li>
+</ul>
+<h5>Akathisia and restless legs syndrome</h5>
+<p>Akathisia is inner restlessness or the voluntary activity used to relieve it, usually after neuroleptics (acute or tardive). Unlike tics, there is no building tension, and unlike tics and RLS the movements feel neither compelled nor involuntary. <b>RLS</b> is lower-limb dysesthesia relieved by movement, bilateral and worse at night; it is the most common movement disorder (3 to 19 percent of adults). Rule out iron deficiency, whose treatment relieves symptoms in that subgroup.</p>
+<h5>Stereotypies</h5>
+<p>Stereotypies are repetitive movements or vocalizations mimicking a purposeful action outside its normal context. Separate them from seizure automatisms (sudden onset, clouded sensorium, time-limited, possible in sleep, postictal change). They are most typical of autism. <b>Rett syndrome:</b> normal early development, a plateau at 6 to 18 months, then loss of hand dexterity with hand wringing, regression, seizures, ataxia, and rigidity; almost exclusively in females; MECP2 abnormalities in 92 to 95 percent of typical cases.</p>
+<h4>3. Hypokinesias</h4>
+<ul>
+<li><b>Gait freezing:</b> situation-specific akinesia, a sudden arrest or failure to initiate gait, most often on initiation, approaching an obstacle, or turning; seen in advanced PD and Parkinson-plus syndromes.</li>
+<li><b>Stiff person syndrome:</b> progressive proximal rigidity beginning at 40 to 50 years, with prominent lordosis, stiff gait, and a board-like abdomen; superimposed spasms triggered by sudden stimuli can cause dislocations or fractures. It is autoimmune: anti-GAD antibodies in 60 percent or more (about 90 percent in the typical form). Diabetes occurs in most classic cases. As a CNS disorder it disappears in sleep.</li>
+<li><b>Neuromyotonia (Isaacs syndrome):</b> peripheral nerve hyperexcitability; myokymia (continuous muscle rippling) in 90 percent, cramps and stiffness, and pseudomyotonia (difficulty releasing grip) in one third. As a peripheral disorder it persists in sleep. It is generally autoimmune against voltage-gated potassium channels.</li>
+</ul>
+<h4>4. Parkinsonism and Parkinson-plus syndromes</h4>
+<p>The four cardinal features of PD are rest tremor, bradykinesia, rigidity, and postural instability; parkinsonism is bradykinesia plus any one of the other three. Onset is typically in the fifth decade, and rest tremor is the first symptom in 70 percent. Onset before 50 is young-onset PD (earlier dystonia and levodopa-induced dyskinesias); before 20 is rare and suggests genetic or secondary parkinsonism. Gait shows shuffling, reduced arm swing, stooping, en bloc turns, festination, and retropulsion. Rigidity is lead-pipe or cogwheel and typically asymmetric. Clinical disease appears after roughly 80 percent of striatal dopamine and 50 percent of nigral neurons are lost. Exclude drug-induced parkinsonism from phenothiazine antiemetics and dopamine-depleting neuroleptics.</p>
+<div class="table-scroll"><table><thead><tr><th>Syndrome</th><th>Key separator from PD</th></tr></thead><tbody>
+<tr><td>DLB</td><td>Dementia and hallucinations within 1 year of parkinsonism; vivid, well-formed visual hallucinations with retained insight and fluctuating attention; tremor often minimal or absent</td></tr>
+<tr><td>PSP</td><td>Symmetric parkinsonism with early falls and volitional vertical gaze palsy (slow vertical saccades first); startled face, dysarthria, and dysphagia with aspiration as the frequent cause of death; tremor not prominent</td></tr>
+<tr><td>CBD</td><td>Ideomotor apraxia with asymmetric hand clumsiness (the most common first complaint, 50 percent), alien limb, cortical myoclonus, agraphesthesia and astereognosis</td></tr>
+<tr><td>MSA</td><td>Rapid progression, symmetric signs, absent rest tremor, poor levodopa response, plus dysautonomia (impotence, orthostatic hypotension, incontinence); hot cross bun sign on MRI in up to 65 percent</td></tr>
+</tbody></table></div>
+<p>Suspect a Parkinson-plus syndrome with cerebellar deficits, corticospinal signs, vertical gaze restriction, or early autonomic dysfunction, dementia, or postural instability.</p>
+<h4>5. Dystonia</h4>
+<p>Dystonia is abnormal simultaneous cocontraction of agonist and antagonist muscles producing abnormal postures or movements; it may be brief or sustained, focal or generalized (cervical dystonia or torticollis, blepharospasm, spasmodic dysphonia). Voluntary movement worsens it; relaxation or sleep ameliorates or abolishes it. The current classification uses two axes: clinical features (age at onset, distribution, course, associated symptoms) and etiology (genetic or acquired). Younger onset more often generalizes.</p>
+<ul>
+<li><b>DYT1 (Oppenheim):</b> the most common cause of young-onset generalized progressive dystonia; autosomal dominant with 30 to 40 percent penetrance, onset in late childhood or early adolescence in one leg, then generalization; prevalence 1 in 2000 in the Ashkenazi Jewish population.</li>
+<li><b>DYT5 (Segawa):</b> dopa-responsive dystonia; childhood foot dystonia with marked diurnal fluctuation, a marked and sustained levodopa response, and no rest tremor.</li>
+<li><b>DYT11:</b> myoclonus-dystonia; alcohol-responsive proximal jerks with mild dystonia in 50 percent, from epsilon-sarcoglycan mutations at 7q21.</li>
+<li><b>DYT12:</b> rapid-onset dystonia-parkinsonism after physiological stress over hours to weeks, bulbar-dominant and usually levodopa-unresponsive.</li>
+<li><b>DYT3 (Lubag):</b> X-linked in the Philippines; focal onset generalizing over 5 to 7 years, with parkinsonism later.</li>
+<li><b>Acquired dystonia:</b> any insult to sensorimotor circuitry, including ischemia, hypoxia, infection, neoplasm, drugs or toxins, metabolic derangement, inflammation, and trauma. Always identify treatable causes such as Wilson disease or drug exposure; tardive dystonia follows neuroleptics.</li>
+</ul>
+<h4>6. Disorders of coordination: ataxia</h4>
+<p>Ataxia is clumsy, poorly organized movement from cerebellar, vestibular, or proprioceptive deficits; it can affect speech, dexterity, or gait. Movements are poorly aimed or timed (dysmetria), and speech becomes arrhythmic and staccato. Strength and motor planning are intact in pure ataxia.</p>
+<ul>
+<li><b>Dominant ataxias (SCA):</b> mostly trinucleotide repeats with anticipation (except SCA6; maternal in SCA8). SCA types 1, 2, 3, 6, and 7 account for up to 65 percent of dominant ataxias, and SCA3 (Machado-Joseph disease) is the most common: early ataxia, hyperreflexia, nystagmus, and dysarthria progressing to ophthalmoparesis, with facial and tongue wasting; a levodopa-responsive rest tremor can occur. Definitive diagnosis is by genetic assay.</li>
+<li><b>Episodic ataxias:</b> ion channel disorders; EA1 (potassium channel) has kinesigenic attacks of myokymia and ataxia lasting seconds to minutes that abate over time; EA2 (calcium channel) has nonkinesigenic attacks of ataxia and vertigo lasting days and is lifelong.</li>
+<li><b>Friedreich ataxia:</b> the most common genetic ataxia (1 in 50,000), a GAA repeat on chromosome 9; childhood gait ataxia, weakness, and dysarthria, with cardiomyopathy and scoliosis common and more than half of deaths cardiac; spinal cord atrophy with relative cerebellar preservation.</li>
+<li><b>AVED</b> mimics Friedreich ataxia; timely vitamin E treatment can slow or reverse it, so keep it in the differential.</li>
+<li><b>Ataxia-telangiectasia:</b> the second most common recessive ataxia (1 in 100,000), a DNA-repair defect with neoplasm predisposition; early postural instability, later telangiectasias, wheelchair dependence by the second decade, and death in the fourth to fifth decade from pulmonary infection or malignancy.</li>
+<li><b>FXTAS:</b> an FMR1 premutation (55 to 200 CGG repeats) with intention tremor, gait ataxia, rigidity and bradykinesia, polyneuropathy, and autonomic features; present in 30 percent of male carriers over 50 and 75 percent over 80; symmetric middle cerebellar peduncle hyperintensities on T2 MRI.</li>
+</ul>
+<h4>7. Systemic causes: toxic and metabolic</h4>
+<ul>
+<li><b>Wilson disease:</b> autosomal recessive copper disorder (ATP7B on chromosome 13) damaging liver and basal ganglia. Onset is usually 11 to 25 years; about 40 percent neurological, 40 percent hepatic, the rest psychiatric. Patterns include an akinetic-rigid parkinsonian syndrome, generalized dystonia, or proximal postural and action tremor with ataxia and dysarthria; pure chorea is unusual. Ceruloplasmin is a screening test but can be normal; 24-hour urinary copper is the best single test short of liver biopsy, and Kayser-Fleischer rings are almost universally present with neurological symptoms. <b>Check every movement disorder before age 50 for Wilson disease.</b></li>
+<li><b>PKAN (NBIA):</b> basal ganglia iron deposition from PANK2 mutations; onset before age 6 with loss of walking in the second decade, dystonia, rigidity, corticospinal signs, and pigmentary retinopathy. The eye-of-the-tiger sign on T2 (central pallidal hyperintensity on a hypointense background) is not pathognomonic and is also reported in MSA and CBD.</li>
+<li><b>Hereditary aceruloplasminemia:</b> impaired iron transport with retinal degeneration, facial dystonia, parkinsonism, and diabetes; absent ceruloplasmin with low serum iron.</li>
+<li><b>Lesch-Nyhan disease:</b> uric acid overproduction from a purine salvage defect, X-linked recessive; infantile hypotonia and motor delay evolving to intellectual disability and action-induced dystonia on generalized hypotonia, with common self-injurious behavior.</li>
+<li><b>Neuroferritinopathy:</b> autosomal dominant iron disorder presenting in middle age as chorea (covered under chorea).</li>
+</ul>
+<h4>8. Autoimmune and paraneoplastic causes</h4>
+<p>Many movement disorders can be autoantibody-mediated paraneoplastic syndromes; chorea and ataxia are the most common, and encephalopathy is typically associated. Phenotypes are usually not specific to one antibody, so testing uses panels; both serum and CSF are recommended to maximize sensitivity and specificity, and PET can help find an underlying neoplasm. Common neoplasm sites are lung, breast, and ovary, then thymus, prostate, and testis.</p>
+<ul>
+<li><b>Anti-NMDAR encephalitis:</b> the most common autoimmune encephalitis; classically with ovarian teratoma but nonneoplastic in about 40 percent; female-to-male ratio about 3 to 1, median age 21. It evolves in stages: fluctuating consciousness with catatonia and irritability, then atypical movements, then autonomic dysregulation that can require ventilation. Early immunotherapy gives better outcomes.</li>
+<li><b>Limbic encephalitis:</b> progressive psychiatric symptoms with short-term memory loss sparing autobiographical memory, seizures, or sleep dysfunction; mesial temporal T2 hyperintensity; associated with anti-GABA-B and anti-Hu antibodies. Autoimmune cerebellar degeneration is subacute progressive ataxia (anti-Yo, anti-Hu). Paraneoplastic parkinsonism classically reflects anti-Ma2 in young men with testicular germ cell tumors; paraneoplastic chorea is most often CRMP-5 with small cell lung cancer or thymoma.</li>
+<li><b>Opsoclonus-myoclonus syndrome (OMS):</b> dancing eyes and dancing feet; continuous multidirectional saccades with multifocal myoclonus, ataxia, and encephalopathy. Typical onset is 6 to 18 months; in children 50 percent follow neuroblastoma, and in adults the involved neoplasms are ovarian, breast, and small cell lung. Antibodies are found in under 20 percent, most commonly ANNA-2 (anti-Ri).</li>
+</ul>
+<div class="pearls"><h5>Rapid differential summary</h5><ul>
+<li><b>Chorea:</b> complex, continuous, joint to joint; <b>myoclonus:</b> simple, shock-like, single muscle, no continuity; <b>tic:</b> premonitory urge, relief, suppressible; <b>dystonia:</b> cocontraction, sensory trick, sleep relief; <b>stereotypy:</b> purposeful-looking movement outside its context.</li>
+<li>New unilateral rest tremor means PD until proven otherwise; isolated head tremor without hand tremor is more likely dystonic.</li>
+<li>Movement disorder under 50: exclude Wilson disease; Friedreich-like ataxia: exclude AVED; rapid chorea or ataxia without a lesion: send a paraneoplastic panel.</li>
+</ul></div>
+<p class="refs">Source: Youmans and Winn Neurological Surgery, 8th edition, Chapter 105, Clinical Overview of Movement Disorders (Haq, Liebenow, Okun), pp. 682-694.e8. Specialized study note based on the chapter; consult the full chapter and current sources for treatment decisions.</p>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="brain-anatomy-6.html"><span class="pn-label">← Previous</span><div class="pn-title">25 · Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</div></a>
+    <span class="pn next disabled"><span class="pn-label">Next →</span><div class="pn-title">—</div></span>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="oe-linezolid.html"><span class="ri-num">16</span><span>Linezolid Indications</span></a></li>
+<li><a href="oe-l1-orders.html"><span class="ri-num">17</span><span>L1 Fracture Order Set — Evidence Review</span></a></li>
+<li><a href="oe-gose-calculation.html"><span class="ri-num">18</span><span>How to Calculate the GOSE</span></a></li>
+<li><a href="oe-cervical-collar.html"><span class="ri-num">19</span><span>Cervical Collar Criteria</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">22</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">23</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">24</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">25</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+<li><a href="youmans-105-movement-disorders.html" class="current"><span class="ri-num">26</span><span>Clinical Overview of Movement Disorders — Youmans Chapter 105</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>26 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
