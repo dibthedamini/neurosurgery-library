@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>L1 Fracture Order Set — Evidence Review — Neurosurgery Study Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink-2:#2b2b2b;
+    --muted:#5a5a5a;
+    --faint:#8a8a8a;
+    --line:#111111;
+    --hair:#d9d9d9;
+    --hair-2:#ececec;
+    --surface:#fafafa;
+    --surface-2:#f3f3f3;
+    --mark:#111111;
+    --on-mark:#ffffff;
+    --radius:2px;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f2f2f2;
+      --ink-2:#e2e2e2;
+      --muted:#a8a8a8;
+      --faint:#7c7c7c;
+      --line:#f2f2f2;
+      --hair:#2e2e2e;
+      --hair-2:#1c1c1c;
+      --surface:#121212;
+      --surface-2:#181818;
+      --mark:#f2f2f2;
+      --on-mark:#0a0a0a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Courier Prime", ui-monospace, monospace;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-weight:700; font-size:20px; letter-spacing:.2px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .brand-sub{
+    font-size:11px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase;
+  }
+  .search{flex:1 1 200px; min-width:160px}
+  .search input{
+    width:100%;
+    font:inherit; font-size:15px;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:8px 12px;
+    outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{background:var(--bg); box-shadow:2px 2px 0 var(--line)}
+
+  /* ---------- category bar ---------- */
+  .cats{
+    max-width:var(--maxw); margin:0 auto;
+    padding:12px 20px 0;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .cat-chip{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--bg);
+    transition:background .12s, color .12s;
+  }
+  .cat-chip:hover{background:var(--surface-2)}
+  .cat-chip.active{background:var(--mark); color:var(--on-mark)}
+  .cat-chip .n{font-size:12px; opacity:.75; margin-left:5px}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:8px 20px 70px}
+
+  /* ---------- index ---------- */
+  .index-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    padding:18px 0 6px;
+    border-bottom:1px solid var(--hair);
+  }
+  .index-head .count{font-size:13px; color:var(--muted); letter-spacing:1px}
+  .index-head .hint{font-size:13px; color:var(--faint)}
+  .lesson-list{list-style:none; margin:0; padding:0}
+  .lesson-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:6px 14px;
+    align-items:start;
+    padding:18px 2px;
+    border-bottom:1px dashed var(--hair);
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .lesson-row:hover{background:var(--surface)}
+  .lesson-row:hover .l-title{text-decoration:underline; text-underline-offset:4px}
+  .l-num{
+    font-size:22px; font-weight:700; line-height:1.4;
+    color:var(--ink);
+  }
+  .l-main{min-width:0}
+  .l-title{font-weight:700; font-size:18.5px; line-height:1.55; margin:0}
+  .l-excerpt{color:var(--muted); font-size:14.5px; line-height:1.75; margin:4px 0 0}
+  .l-tags{margin-top:7px; display:flex; gap:6px; flex-wrap:wrap}
+  .l-tag{
+    font-size:11px;
+    border:1px solid var(--hair); border-radius:var(--radius);
+    padding:1px 7px; color:var(--muted);
+  }
+  .l-side{text-align:right; white-space:nowrap; padding-top:4px}
+  .l-cat{
+    display:inline-block;
+    font-size:12px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:1px 9px;
+  }
+  .l-time{display:block; font-size:12px; color:var(--faint); margin-top:7px}
+  .empty{color:var(--muted); text-align:center; padding:44px 0; font-size:15px}
+
+  /* ---------- reading view ---------- */
+  .back{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:14px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:5px 14px; margin:18px 0 6px;
+    text-decoration:none; background:var(--bg);
+  }
+  .back:hover{background:var(--mark); color:var(--on-mark)}
+  .read-meta{
+    font-size:12.5px; letter-spacing:1.5px; color:var(--muted);
+    text-transform:uppercase;
+    margin-top:22px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .read-meta .dot{color:var(--faint)}
+  .read-title{
+    font-size:30px; font-weight:700; line-height:1.45;
+    margin:10px 0 4px; letter-spacing:-.2px;
+  }
+  .read-rule{border:none; border-top:2px solid var(--line); margin:16px 0 22px}
+  .read-body{font-size:17.5px; line-height:1.95}
+  .read-body p{margin:0 0 14px}
+  .read-body h4{
+    font-size:19px; font-weight:700;
+    margin:30px 0 10px; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .read-body h5{font-size:16px; font-weight:700; margin:20px 0 8px}
+  .read-body ul, .read-body ol{margin:0 0 14px; padding-left:24px}
+  .read-body li{margin-bottom:6px}
+  .read-body b{font-weight:700}
+  .read-body .ltr{direction:ltr; unicode-bidi:embed}
+  .read-body .big{font-size:1.12em; font-weight:700}
+  .read-body .hook{
+    font-size:1.06em; line-height:1.9;
+    border-left:3px solid var(--line);
+    padding-left:14px; margin-bottom:18px;
+  }
+  .read-body .table-scroll{overflow-x:auto; margin:0 0 18px; border:1px solid var(--line)}
+  .read-body table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.7; min-width:520px}
+  .read-body th{
+    background:var(--mark); color:var(--on-mark);
+    font-weight:700; text-align:left;
+    padding:8px 11px; border:1px solid var(--line);
+  }
+  .read-body td{padding:8px 11px; border:1px solid var(--hair); vertical-align:top}
+  .read-body tbody tr:nth-child(even) td{background:var(--surface)}
+  .read-body .pearls{
+    border:1.5px solid var(--line);
+    background:var(--surface);
+    padding:14px 18px 8px; margin:0 0 18px;
+    box-shadow:4px 4px 0 var(--hair);
+  }
+  .read-body .pearls h5{margin-top:0; letter-spacing:1px; font-size:13px; text-transform:uppercase}
+  .read-body .oe-text{
+    font-size:14.5px; line-height:1.85;
+    border:1px solid var(--hair); background:var(--surface);
+    padding:16px 18px; margin:0 0 18px; overflow-x:auto;
+  }
+  .read-body .oe-text p{margin-bottom:10px}
+  .read-body .refs{
+    font-size:12.5px; line-height:1.8;
+    color:var(--muted); margin:0 0 18px; overflow-wrap:anywhere;
+  }
+  .read-body .steps{margin:0 0 16px; padding:0; list-style:none}
+  .read-body .steps li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:10px 0; border-bottom:1px dashed var(--hair);
+  }
+  .read-body .step-n{
+    font-weight:700; font-size:15px;
+    border:1.5px solid var(--line); border-radius:50%;
+    width:28px; height:28px; flex:0 0 28px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:3px;
+  }
+  .read-tools{
+    display:flex; gap:8px; flex-wrap:wrap; margin-top:30px;
+    border-top:1px solid var(--hair); padding-top:16px;
+  }
+  .tool-btn{
+    font-size:13.5px; font-weight:700;
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 14px; background:var(--bg);
+  }
+  .tool-btn:hover{background:var(--mark); color:var(--on-mark)}
+  .prevnext{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    margin-top:26px;
+  }
+  .pn{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; text-decoration:none; display:block;
+    background:var(--bg);
+  }
+  .pn:hover{background:var(--surface)}
+  .pn .pn-label{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase}
+  .pn .pn-title{font-weight:700; font-size:15.5px; line-height:1.6; margin-top:5px}
+  .pn.next{text-align:right}
+  .pn.disabled{opacity:.35; pointer-events:none}
+  .read-index{
+    margin-top:34px; border-top:2px solid var(--line); padding-top:16px;
+  }
+  .read-index h3{font-size:15px; font-weight:700; margin:0 0 10px}
+  .read-index ol{list-style:none; margin:0; padding:0; columns:2; column-gap:28px}
+  .read-index li{break-inside:avoid}
+  .read-index a{
+    display:flex; gap:9px; align-items:baseline;
+    padding:6px 2px; text-decoration:none; font-size:14px;
+    border-bottom:1px dotted var(--hair);
+  }
+  .read-index a:hover{text-decoration:underline; text-underline-offset:3px}
+  .read-index a.current{font-weight:700}
+  .read-index .ri-num{font-size:12.5px; color:var(--muted); flex:0 0 auto}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto;
+    padding:22px 20px 40px;
+    border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:12px; color:var(--faint); letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .lesson-row{grid-template-columns:40px 1fr; }
+    .l-side{grid-column:2; text-align:left; padding-top:0; margin-top:2px}
+    .l-time{display:inline; margin-left:8px}
+    .read-title{font-size:24px}
+    .prevnext{grid-template-columns:1fr}
+    .pn.next{text-align:left}
+    .read-index ol{columns:1}
+    .brand{font-size:18px}
+  }
+  @media print{
+    .topbar, .cats, .back, .read-tools, .prevnext, .read-index, footer, #indexView{display:none !important}
+    body{background:#fff; color:#000}
+    main{padding:0}
+    .read-body .pearls{box-shadow:none}
+  }
+
+  /* ---------- multi-page additions ---------- */
+  .brand a{text-decoration:none}
+  .crumb{
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted); margin:20px 0 0;
+  }
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline; text-underline-offset:3px}
+  .crumb .sep{color:var(--faint); margin:0 6px}
+  .cat-cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px; margin:18px 0 8px;
+  }
+  .cat-card{
+    border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px 13px; text-decoration:none; display:block; background:var(--bg);
+  }
+  .cat-card:hover{background:var(--surface)}
+  .cat-card .cc-label{font-weight:700; font-size:17px; line-height:1.5}
+  .cat-card .cc-meta{font-size:12.5px; color:var(--muted); letter-spacing:1px; margin-top:6px; text-transform:uppercase}
+  .cat-card .cc-lessons{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7}
+  .section-head{
+    font-size:13px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    margin:26px 0 4px; color:var(--ink);
+  }
+  .cat-head-title{font-size:30px; font-weight:700; line-height:1.45; margin:12px 0 4px}
+  .cat-head-sub{color:var(--muted); font-size:14.5px; margin:0 0 6px}
+  @media print{ .crumb, .cat-cards{display:none !important} }
+</style>
+</head>
+<body class="cat-openevidence">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="../index.html">Neurosurgery Library</a> <span class="brand-sub">Study Summaries</span></div>
+    
+  </div>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../category/openevidence.html">OpenEvidence Lessons</a><span class="sep">/</span>Lesson 17</p>
+  <div class="read-meta">LESSON 17 OF 26 <span class="dot">·</span> OPENEVIDENCE LESSONS <span class="dot">·</span> ~6 MIN READ <span class="dot">·</span> OPENEVIDENCE · 28 NOVEMBER 2026</div>
+  <h1 class="read-title">L1 Fracture Order Set — Evidence Review</h1>
+  <hr class="read-rule" />
+  <div class="read-body">
+<p>Overall, this order set rests on moderate-to-weak evidence. Analgesia with acetaminophen plus an NSAID and an upright X-ray in the brace are supported. The TLSO, magnesium, and routine PPI are weakly supported or unsupported. VTE prophylaxis, early mobilization or PT, and an osteoporosis workup are missing.</p>
+<h4>Inpatient orders</h4>
+<ul>
+<li><strong>TLSO: weak or no evidence of benefit.</strong> A meta-analysis of 5 RCTs (267 patients) with acute traumatic thoracolumbar fractures found no difference in pain, kyphosis progression, or loss of anterior height. The brace group stayed in hospital 3.47 days longer. [1] The CNS Level I RCT (burst fractures, TLSO vs no brace) found no difference in disability, pain, kyphosis, or length of stay at 3 months. [2] ACS recommends early ambulation without a brace. A brace is optional, for comfort only. [3] In osteoporotic compression fractures, NASS suggests bracing based on low-quality evidence. Limit use to 8 weeks or less to avoid core weakening. [4]</li>
+<li><strong>IV paracetamol (Apotel): reasonable, low-value route.</strong> Acetaminophen is first-line alongside NSAIDs for vertebral compression fracture pain. [4] Switch to oral as soon as the patient can take it. IV has no efficacy advantage over oral.</li>
+<li><strong>"LBB" and "DIS N.B":</strong> these abbreviations are not standard. The evidence for them can't be judged without knowing what they mean. If either means bed rest or log-roll restrictions, it goes against guidance. Prolonged bed rest is not indicated for stable fractures, and early mobilization is best practice. [3][5]</li>
+<li><strong>Standing AP/lateral X-ray in TLSO: supported.</strong> Upright films are the only reliable way to detect loss of alignment once the patient is loaded. [5-6] Before committing to nonoperative care, confirm stability (TLICS of 3 or less, intact PLC, no neuro deficit) on CT ± MRI. (<a href="https://neurocamp.ir/tlics-calculator/">TLICS Calculator</a>)</li>
+</ul>
+<h4>Discharge orders</h4>
+<ul>
+<li><strong>TLSO:</strong> same caveats as above. Use it for comfort, define a stop date (8 weeks or less), and don't make it mandatory for ambulation. [3-4]</li>
+<li><strong>Calcium + vitamin D: supported only in context.</strong> Indicated if this is a fragility or osteoporotic fracture, as an adjunct to osteoporosis drug therapy. Target total intake is about 1,200 mg calcium and 800 IU vitamin D daily. [4][7] Calcium + D alone does not reduce vertebral fracture risk. [8-9] It does nothing for healing of a traumatic fracture in a young patient with normal bone. Prefer calcium from diet, given the stone risk with supplements. [7]</li>
+<li><strong>Magnifort (magnesium): no evidence.</strong> Data on magnesium for bone health are inconclusive. Drop it unless the patient is deficient. [10]</li>
+<li><strong>Acetaminophen 500 mg q6h PRN: supported, but underdosed.</strong> A 1 g dose is more typical. Keep the total at 4 g/day or less, and 2–3 g/day with liver disease or alcohol use. [11] Note that acetaminophen alone works poorly for acute nonspecific back pain. [11]</li>
+<li><strong>Meloxicam 7.5 mg q12h (15 mg/day): evidence supports the drug class, but the regimen is unusual.</strong> NSAIDs reduced pain during activity in acute vertebral compression fractures in a network meta-analysis. [12] 15 mg/day is the maximum dose. Once-daily dosing fits its long half-life. Set a duration of about 2–4 weeks. Check renal function, CV risk, and anticoagulant use. Avoid in CKD or active GI bleeding. [11]</li>
+<li><strong>Pantoprazole 40 mg daily: conditionally supported.</strong> Indicated only with GI risk factors: age over 65–70, prior ulcer, or concurrent antiplatelet, anticoagulant, steroid, or SSRI use. [13] PPIs reduce NSAID-associated upper GI bleeding. They are not routinely needed for a short course in a low-risk patient. [14] Stop the PPI when the NSAID is stopped.</li>
+<li><strong>Follow-up at 4 weeks: supported, but likely too infrequent for a traumatic L1 fracture.</strong> For osteoporotic or fragility vertebral fractures, follow-up at 2–4 weeks is endorsed. [15-16] ESTES recommends standing X-rays at 1, 3, 6, and 12 weeks for traumatic thoracolumbar fractures to catch progressive collapse or kyphosis. [5] Consider a 1–2 week standing film, especially for a burst fracture.</li>
+</ul>
+<h4>Missing elements (higher-yield than several of the current orders)</h4>
+<ul>
+<li>VTE prophylaxis: recommended as part of nonoperative inpatient care. [5-6]</li>
+<li>Early mobilization and PT: early rehab improves function and shortens hospital stay. [4][15]</li>
+<li>Osteoporosis workup if low-energy mechanism or older patient: DXA, 25-OH vitamin D, calcium, PTH, and TSH, plus SPEP if age is suggestive. Start antiresorptive therapy or teriparatide. Teriparatide had better long-term pain outcomes than bisphosphonates. [12][16]</li>
+<li>Serial neuro exams and return precautions: new deficit, bowel or bladder change, or escalating pain.</li>
+<li>Bowel regimen if opioids are used as rescue.</li>
+<li>Repeat imaging (preferably MRI) if symptoms persist at follow-up. [16]</li>
+</ul>
+<h4>References</h4>
+<ol>
+<li>Orthosis in Thoracolumbar Fractures: A Systematic Review and Meta-Analysis of Randomized Controlled Trials. Spine. 2020. Linhares D, Pinto BS, Ribeiro da Silva M, Neves N, Fonseca JA.</li>
+<li>Congress of Neurological Surgeons Systematic Review and Evidence-Based Guidelines on the Evaluation and Treatment of Patients With Thoracolumbar Spine Trauma: Nonoperative Care. Neurosurgery. 2019. Hoh DJ, Qureshi S, Anderson PA, et al.</li>
+<li>Spine Injury. American College of Surgeons.</li>
+<li>Vertebral Compression Fractures. American Family Physician. 2026. Creech-Organ J, Organ B.</li>
+<li>ESTES recommendation on thoracolumbar spine fractures. European Journal of Trauma and Emergency Surgery. 2024. Wendt K, Nau C, Jug M, et al.</li>
+<li>Thoracolumbar injuries: non operative treatment: indications, management. European Journal of Trauma and Emergency Surgery. 2024. Nau C, Pape HC, Jug M, et al.</li>
+<li>Management of Postmenopausal Osteoporosis. Obstetrics and Gynecology. 2022. Committee on Clinical Practice Guidelines–Gynecology</li>
+<li>Pharmacological Management of Osteoporosis in Postmenopausal Women: An Endocrine Society Clinical Practice Guideline. The Journal of Clinical Endocrinology and Metabolism. 2019. Eastell R, Rosen CJ, Black DM, et al.</li>
+<li>Postmenopausal Osteoporosis. The New England Journal of Medicine. 2023. Walker MD, Shane E.</li>
+<li>Calcium, Vitamin D, Vitamin K2, and Magnesium Supplementation and Skeletal Health. Maturitas. 2020. Capozzi A, Scambia G, Lello S.</li>
+<li>Low Back Pain: A Review. The Journal of the American Medical Association. 2026. Cashin AG, Chou R, Weimer MB, McAuley JH.</li>
+<li>Conservative Treatments in the Management of Acute Painful Vertebral Compression Fractures: A Systematic Review and Network Meta-Analysis. JAMA Network Open. 2024. Alimy AR, Anastasilakis AD, Carey JJ, et al.</li>
+<li>Peptic Ulcer Disease. Lancet. 2024. Almadi MA, Lu Y, Alali AA, Barkun AN.</li>
+<li>Guidelines for Prevention of NSAID-related Ulcer Complications. The American Journal of Gastroenterology. 2009. Lanza FL, Chan FK, Quigley EM, Practice Parameters Committee of the American College of Gastroenterology.</li>
+<li>ACR Appropriateness Criteria Management of Vertebral Compression Fractures: 2022 Update. Journal of the American College of Radiology. 2023. Expert Panels on Neurological Imaging, Interventional Radiology, and Musculoskeletal Imaging, Khan MA, Jennings JW, et al.</li>
+<li>Management of Vertebral Fragility Fractures: A Clinical Care Pathway Developed by a Multispecialty Panel Using the RAND/UCLA Appropriateness Method. The Spine Journal. 2018. Hirsch JA, Beall DP, Chambers MR, et al.</li>
+<li>Systematic review with network meta-analysis: comparative effectiveness and safety of strategies for preventing NSAID-associated gastrointestinal toxicity. Alimentary Pharmacology and Therapeutics. 2016. Yuan JQ, Tsoi KK, Yang M, et al.</li>
+<li>Clinical trial: the incidence of NSAID-associated endoscopic gastric ulcers in patients treated with PN 400 (naproxen plus esomeprazole magnesium) vs. enteric-coated naproxen alone. Alimentary Pharmacology and Therapeutics. 2010. Goldstein JL, Hochberg MC, Fort JG, et al.</li>
+</ol>
+<p>Source: <a href="https://www.openevidence.com/ask/1bdb174c-7932-4402-b719-10c6488c68b1">OpenEvidence</a></p>
+  </div>
+  <div class="read-tools">
+    <button class="tool-btn" id="copyLinkBtn" type="button">Copy lesson link</button>
+    <button class="tool-btn" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <nav class="prevnext">
+    <a class="pn prev" href="oe-linezolid.html"><span class="pn-label">← Previous</span><div class="pn-title">16 · Linezolid Indications</div></a>
+    <a class="pn next" href="oe-gose-calculation.html"><span class="pn-label">Next →</span><div class="pn-title">18 · How to Calculate the GOSE</div></a>
+  </nav>
+  <div class="read-index">
+    <h3>All lessons</h3>
+    <ol>
+<li><a href="mri-sequences.html"><span class="ri-num">01</span><span>Brain MRI Sequences</span></a></li>
+<li><a href="mri-physics.html"><span class="ri-num">02</span><span>MRI Physics — From Proton to Image</span></a></li>
+<li><a href="ct-how-it-works.html"><span class="ri-num">03</span><span>How Does CT Work?</span></a></li>
+<li><a href="oe-gose.html"><span class="ri-num">04</span><span>Glasgow Outcome Scale — Extended Version (GOSE)</span></a></li>
+<li><a href="oe-bcr.html"><span class="ri-num">05</span><span>Bulbocavernosus Reflex (BCR)</span></a></li>
+<li><a href="oe-chole-splen.html"><span class="ri-num">06</span><span>Cholecystectomy + Splenectomy: Diseases That Explain the Combination</span></a></li>
+<li><a href="oe-glibenclamide.html"><span class="ri-num">07</span><span>Glibenclamide Neuroprotection (Glibenclamide)</span></a></li>
+<li><a href="oe-read-mri.html"><span class="ri-num">08</span><span>How to Read MRI in Neurosurgery</span></a></li>
+<li><a href="pcoa-atlas-herniation.html"><span class="ri-num">09</span><span>The Atlas Stent Herniation Technique for Wide-Neck PCoA Aneurysms with a Fetal PCA (fPCA)</span></a></li>
+<li><a href="oe-dai.html"><span class="ri-num">10</span><span>Diffuse Axonal Injury (DAI)</span></a></li>
+<li><a href="oe-eye-scores.html"><span class="ri-num">11</span><span>Eye Scores: GCS vs FOUR</span></a></li>
+<li><a href="oe-slic.html"><span class="ri-num">12</span><span>Subaxial Injury Classification (SLIC) and Severity Score</span></a></li>
+<li><a href="oe-slic-tlics.html"><span class="ri-num">13</span><span>The Difference Between SLIC and TLICS — Both Systems Explained</span></a></li>
+<li><a href="oe-csf-leak-alarm-signs.html"><span class="ri-num">14</span><span>CSF Leak Alarm Signs</span></a></li>
+<li><a href="oe-icp-waveform-amplitude.html"><span class="ri-num">15</span><span>ICP Waveform Amplitude</span></a></li>
+<li><a href="oe-linezolid.html"><span class="ri-num">16</span><span>Linezolid Indications</span></a></li>
+<li><a href="oe-l1-orders.html" class="current"><span class="ri-num">17</span><span>L1 Fracture Order Set — Evidence Review</span></a></li>
+<li><a href="oe-gose-calculation.html"><span class="ri-num">18</span><span>How to Calculate the GOSE</span></a></li>
+<li><a href="oe-cervical-collar.html"><span class="ri-num">19</span><span>Cervical Collar Criteria</span></a></li>
+<li><a href="brain-anatomy-1.html"><span class="ri-num">20</span><span>Surgical Anatomy of the Brain — Session 1: Lateral Surface, Sylvian Fissure, Insula &amp; Lateral Ventricles</span></a></li>
+<li><a href="brain-anatomy-2.html"><span class="ri-num">21</span><span>Surgical Anatomy of the Brain — Session 2: Internal Capsule and Deep Structures</span></a></li>
+<li><a href="brain-anatomy-3.html"><span class="ri-num">22</span><span>Surgical Anatomy of the Brain — Session 3: Lateral Surface Vessels, ICA Segments and PCA</span></a></li>
+<li><a href="brain-anatomy-4.html"><span class="ri-num">23</span><span>Surgical Anatomy of the Brain — Session 4: Basal Vein of Rosenthal, Medial Surface, and the ICA–MCA–PCA Axis</span></a></li>
+<li><a href="brain-anatomy-5.html"><span class="ri-num">24</span><span>Surgical Anatomy of the Brain — Session 5: Posterior Fossa &amp; Vertebrobasilar System</span></a></li>
+<li><a href="brain-anatomy-6.html"><span class="ri-num">25</span><span>Surgical Anatomy of the Brain — Session 6: Cerebellopontine Angle and Cerebellar Arteries</span></a></li>
+<li><a href="youmans-105-movement-disorders.html"><span class="ri-num">26</span><span>Clinical Overview of Movement Disorders — Youmans Chapter 105</span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>
+  <span>NEUROSURGERY STUDY LIBRARY</span>
+  <span>26 LESSONS</span>
+</footer>
+
+<script>
+document.getElementById("copyLinkBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Link copied ✓"; setTimeout(function(){ btn.textContent = "Copy lesson link"; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
+  else done();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+</script>
+</body>
+</html>
